@@ -4,14 +4,12 @@ PLUGIN="\"install/e9IncognitOSPlugin.so\""
 E9TOOL="install/e9tool"
 TARGET=$1
 
-
-
 addopt() {
-  OPT=$1
-  CMD="$CMD --plugin=$PLUGIN:'$OPT'"
+	OPT=$1
+	CMD="$CMD --plugin=$PLUGIN:'$OPT'"
 }
 
-CMD="./$E9TOOL -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
+CMD="./$E9TOOL -O3 -CFR -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 # CMD="./$E9TOOL  -M  -P 'plugin($PLUGIN).patch()'"
 
 addopt "--debug"
@@ -23,4 +21,3 @@ CMD="$CMD $TARGET"
 echo "$CMD"
 rm -rf log
 eval "$CMD" 2>&1 | tee log
-

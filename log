@@ -1,0 +1,3509 @@
+5, 5
+
+# [32mBB_0[0m
+# size = 5
+# preds = 
+# succs = BB_2,BB_1
+2000: endbr64
+2004: sub $0x8, %rsp
+2008: [33mmovq 0xffc1(%rip), %rax[0m
+200f: test %rax, %rax
+2012: jz 0x2016
+
+# [32mBB_1[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 1
+# preds = BB_0
+# succs = BB_2
+2014: [33mcall *%rax[0m
+
+# [32mBB_2[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_0,BB_1
+# succs = indirect
+2016: add $0x8, %rsp
+201a: ret
+
+# [32mBB_3[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_8,BB_9,BB_12,BB_12,BB_12,BB_12,BB_13,BB_15,BB_17,BB_18,BB_19,BB_23,BB_26,BB_32,BB_32,BB_34,BB_34,BB_38,BB_39,BB_42,BB_45,BB_47,BB_49,BB_51,BB_52,BB_52,BB_52,BB_52,BB_52,BB_53,BB_53,BB_53,BB_53,BB_53,BB_53,BB_53,BB_53,BB_53,BB_53,BB_56,BB_56,BB_57,BB_58,BB_58,BB_61,BB_61,BB_64,BB_64,BB_67,BB_67,BB_69,BB_69,BB_71,BB_72,BB_73,BB_73,BB_76,BB_78,BB_79,BB_80,BB_84,BB_84,BB_87,BB_88,BB_89,BB_90,BB_92,BB_93,BB_94,BB_96,BB_98,BB_99,BB_101,BB_102,BB_104,BB_105,BB_106,BB_108,BB_109,BB_110,BB_111,BB_112,BB_114,BB_115,BB_117,BB_118,BB_119,BB_120,BB_121,BB_122,BB_123,BB_124,BB_125,BB_126,BB_127,BB_152,BB_163,BB_164,BB_179,BB_182,BB_204,BB_213,BB_232,BB_233,BB_259,BB_286,BB_321,BB_323,BB_324,BB_326,BB_347,BB_353,BB_355,BB_387,BB_429,BB_430,BB_438,BB_439,BB_440,BB_455,BB_558,BB_674,BB_691,BB_693,BB_873,BB_893,BB_897,BB_897,BB_898,BB_898,BB_899,BB_899,BB_901,BB_933,BB_938,BB_943,BB_1004,BB_1066,BB_1068,BB_1083,BB_1105,BB_1128,BB_1130,BB_1152,BB_1170,BB_1265,BB_1277,BB_1277,BB_1304,BB_1305,BB_1306,BB_1307,BB_1314,BB_1315,BB_1338,BB_1339,BB_1340,BB_1341,BB_1342,BB_1343,BB_1393,BB_1401,BB_1402,BB_1418,BB_1420,BB_1433,BB_1433,BB_1434,BB_1435,BB_1436,BB_1437,BB_1441,BB_1442,BB_1446,BB_1446,BB_1447,BB_1448,BB_1449,BB_1454,BB_1455,BB_1456,BB_1457,BB_1458,BB_1459,BB_1461,BB_1463,BB_1463,BB_1464,BB_1465,BB_1466,BB_1472,BB_1481,BB_1485,BB_1486,BB_1489,BB_1489,BB_1493,BB_1493,BB_1495,BB_1496,BB_1496,BB_1497,BB_1497,BB_1497,BB_1497,BB_1502,BB_1502,BB_1502,BB_1511,BB_1511,BB_1511,BB_1511,BB_1511,BB_1511,BB_1511,BB_1517,BB_1521,BB_1523,BB_1526,BB_1529,BB_1532
+# succs = BB_390
+2290: pxor %xmm0, %xmm0
+2294: jmp 0x51f0
+2299: nopl %eax, (%rax)
+
+# [32mBB_4[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 51
+# preds = indirect
+# succs = BB_28,BB_5
+22a0: push %r15
+22a2: push %r14
+22a4: push %r13
+22a6: push %r12
+22a8: push %rbp
+22a9: push %rbx
+22aa: [33msub $0xb8, %rsp[0m
+22b1: movdqax 0xd137(%rip), %xmm0
+22b9: movq %rsi, 0x18(%rsp)
+22be: movq %fs:0x28, %rax
+22c7: movq %rax, 0xa8(%rsp)
+22cf: xor %eax, %eax
+22d1: movq 0xd118(%rip), %rax
+22d8: movapsx %xmm0, 0x10f21(%rip)
+22df: movapsx %xmm0, 0x10f2a(%rip)
+22e6: movq $0x3c, 0x10aff(%rip)
+22f1: movq $0x5, 0x10aec(%rip)
+22fc: movl $0x0, 0x10ada(%rip)
+2306: movl $0x0, 0x106b8(%rip)
+2310: movl $0x8, 0x106a6(%rip)
+231a: movl $0x0, 0x106a0(%rip)
+2324: movl $0x0, 0x1053a(%rip)
+232e: movq %rax, 0x10eeb(%rip)
+2335: movq $0x5, 0x10508(%rip)
+2340: movq $0x5, 0x104bd(%rip)
+234b: movq $0x5, 0x10472(%rip)
+2356: movq $0x5, 0x10407(%rip)
+2361: movq $0x5, 0x103dc(%rip)
+236c: movq $0x5, 0x10331(%rip)
+2377: movq $0x5, 0x10306(%rip)
+2382: movl $0x0, 0x104b4(%rip)
+238c: movq $0x1faf, 0x104c9(%rip)
+2397: movl $0x0, 0x1045f(%rip)
+23a1: movq $0x1faf, 0x10474(%rip)
+23ac: movdqax 0xd04c(%rip), %xmm0
+23b4: movl $0x0, 0x10402(%rip)
+23be: movupsx %xmm0, 0x103c3(%rip)
+23c5: movdqax 0xd043(%rip), %xmm0
+23cd: movq $0x4000, 0x10408(%rip)
+23d8: movupsx %xmm0, 0x10329(%rip)
+23df: movdqax 0xd039(%rip), %xmm0
+23e7: movl $0x0, 0x1038f(%rip)
+23f1: movl $0x0, 0x10365(%rip)
+23fb: movl $0x0, 0x1033b(%rip)
+2405: movl $0x0, 0x102f1(%rip)
+240f: movl $0x0, 0x102a7(%rip)
+2419: movl $0x0, 0x1027d(%rip)
+2423: movl $0x0, 0x10253(%rip)
+242d: movupsx %xmm0, 0x10294(%rip)
+2434: cmp $0x1, %edi
+2437: jle 0x25e9
+
+# [32mBB_5[0m [[31mBAD[0m]
+# size = 6
+# preds = BB_4
+# succs = BB_6
+243d: lea -0x2(%rdi), %eax
+2440: lea 0x8(%rsi), %rbp
+2444: lea 0x10(%rsi,%rax,8), %rax
+2449: lea 0xfe90(%rip), %r12
+2450: movq %rax, (%rsp)
+2454: nopl %eax, (%rax)
+
+# [32mBB_6[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_5,BB_27
+# succs = BB_12,BB_7
+2458: movq (%rbp), %r13
+245c: [33mcmpb $0x2d, (%r13)[0m
+2461: lea 0x1(%r13), %r14
+2465: jnz 0x24a8
+
+# [32mBB_7[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_6
+# succs = BB_9
+2467: [33mxor %r15d, %r15d[0m
+246a: jmp 0x248a
+246c: nopl %eax, (%rax)
+
+# [32mBB_8[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 6
+# preds = BB_9
+# succs = BB_9
+2470: [33mcall 0x2030[0m
+2475: movsxb 0x1(%r13,%r15,1), %rbx
+247b: movq (%rax), %rax
+247e: movl (%rax,%rbx,4), %eax
+2481: movb %al, 0x1(%r13,%r15,1)
+2486: add $0x1, %r15
+
+# [32mBB_9[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_7,BB_8
+# succs = BB_8,BB_10
+248a: mov %r14, %rdi
+248d: call 0x20f0
+2492: cmp %rax, %r15
+2495: jb 0x2470
+
+# [32mBB_10[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_9
+# succs = BB_13,BB_11
+2497: movzxb 0x1(%r13), %eax
+249c: cmp $0x43, %al
+249e: jz 0x24e0
+
+# [32mBB_11[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_10
+# succs = BB_41,BB_12
+24a0: cmp $0x56, %al
+24a2: [33mjz 0x2820[0m
+
+# [32mBB_12[0m
+# size = 12
+# preds = BB_6,BB_11,BB_127
+# succs = BB_13
+24a8: [33mmovq 0x18(%rsp), %rax[0m
+24ad: lea 0xc671(%rip), %rdi
+24b4: movq (%rax), %rsi
+24b7: xor %eax, %eax
+24b9: call 0x2130
+24be: lea 0xc67b(%rip), %rdi
+24c5: call 0x2090
+24ca: lea 0xbce7(%rip), %rdi
+24d1: call 0x2090
+24d6: xor %edi, %edi
+24d8: call 0x2240
+24dd: nopl %eax, (%rax)
+
+# [32mBB_13[0m
+# size = 7
+# preds = BB_10,BB_12
+# succs = BB_127,BB_14
+24e0: add $0x2, %r13
+24e4: [33mlea 0xcb89(%rip), %rsi[0m
+24eb: mov %r13, %rdi
+24ee: call 0x2210
+24f3: mov %rax, %r14
+24f6: test %rax, %rax
+24f9: jz 0x34e5
+
+# [32mBB_14[0m [[31mBAD[0m]
+# size = 1
+# preds = BB_13
+# succs = BB_15
+24ff: lea 0x50(%rsp), %rbx
+
+# [32mBB_15[0m
+# size = 6
+# preds = BB_14,BB_42,BB_72,BB_75,BB_76,BB_77,BB_78,BB_79,BB_80,BB_83,BB_85,BB_86,BB_87,BB_88,BB_89,BB_90,BB_91,BB_92,BB_93,BB_94,BB_95,BB_96,BB_97,BB_98,BB_99,BB_100,BB_101,BB_102,BB_103,BB_104,BB_105,BB_106,BB_107,BB_108,BB_109,BB_110,BB_111,BB_112,BB_113,BB_114,BB_115,BB_116,BB_117,BB_118,BB_125
+# succs = BB_26,BB_16
+2504: mov %r14, %rdx
+2507: [33mmov $0x27, %esi[0m
+250c: mov %rbx, %rdi
+250f: call 0x2190
+2514: test %rax, %rax
+2517: jz 0x25d0
+
+# [32mBB_16[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_15
+# succs = BB_18,BB_17
+251d: cmpb $0x0, 0x50(%rsp)
+2522: jz 0x2531
+
+# [32mBB_17[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_16
+# succs = BB_18
+2524: mov %rbx, %rdi
+2527: [33mcall 0x20f0[0m
+252c: movb $0x0, 0x4f(%rsp,%rax,1)
+
+# [32mBB_18[0m
+# size = 6
+# preds = BB_16,BB_17
+# succs = BB_42,BB_19
+2531: [33mmov $0x3d, %esi[0m
+2536: mov %rbx, %rdi
+2539: call 0x2120
+253e: movq %rax, 0x8(%rsp)
+2543: test %rax, %rax
+2546: jz 0x2830
+
+# [32mBB_19[0m [[31mBAD[0m]
+# size = 8
+# preds = BB_18
+# succs = BB_20
+254c: movb $0x0, (%rax)
+254f: lea 0x1(%rax), %rcx
+2553: movq %rcx, 0x10(%rsp)
+2558: call 0x2030
+255d: mov %rbx, %rdx
+2560: movq (%rax), %r13
+2563: movsxb 0x50(%rsp), %rax
+2569: nopl %eax, (%rax)
+
+# [32mBB_20[0m
+# size = 6
+# preds = BB_19,BB_20
+# succs = BB_20,BB_21
+2570: [33mmovl (%r13,%rax,4), %eax[0m
+2575: add $0x1, %rdx
+2579: movb %al, -0x1(%rdx)
+257c: movsxb (%rdx), %rax
+2580: test %al, %al
+2582: jnz 0x2570
+
+# [32mBB_21[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_20
+# succs = BB_23
+2584: mov $0x29, %r15d
+258a: jmp 0x259a
+258c: nopl %eax, (%rax)
+
+# [32mBB_22[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_23
+# succs = BB_72,BB_23
+2590: sub $0x1, %r15
+2594: jb 0x2e2e
+
+# [32mBB_23[0m
+# size = 5
+# preds = BB_21,BB_22
+# succs = BB_22,BB_24
+259a: movq (%r12,%r15,8), %rsi
+259e: mov %rbx, %rdi
+25a1: [33mcall 0x21a0[0m
+25a6: test %eax, %eax
+25a8: jnz 0x2590
+
+# [32mBB_24[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_23
+# succs = BB_125,BB_25
+25aa: cmp $0x29, %r15d
+25ae: jnbe 0x34af
+
+# [32mBB_25[0m [[31mBAD[0m]
+# size = 5
+# preds = BB_24
+# succs = indirect
+25b4: lea 0xcc79(%rip), %rcx
+25bb: mov %r15d, %edx
+25be: movsxdl (%rcx,%rdx,4), %rax
+25c2: add %rcx, %rax
+25c5: jmp *%rax
+25c7: nopw %ax, (%rax,%rax,1)
+
+# [32mBB_26[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_15
+# succs = BB_27
+25d0: mov %r14, %rdi
+25d3: call 0x20e0
+
+# [32mBB_27[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_26,BB_41
+# succs = BB_6,BB_28
+25d8: movq (%rsp), %rax
+25dc: add $0x8, %rbp
+25e0: cmp %rax, %rbp
+25e3: jnz 0x2458
+
+# [32mBB_28[0m
+# size = 8
+# preds = BB_4,BB_27
+# succs = BB_52,BB_29
+25e9: [33mlea 0xbae8(%rip), %rdi[0m
+25f0: call 0x4da0
+25f5: lea 0xbb14(%rip), %rdi
+25fc: call 0x4da0
+2601: lea 0xbb30(%rip), %rdi
+2608: call 0x4da0
+260d: cmpl $0x0, 0x107cc(%rip)
+2614: jnz 0x293b
+
+# [32mBB_29[0m
+# size = 17
+# preds = BB_28,BB_52
+# succs = BB_31
+261a: [33mlea 0xbd9f(%rip), %rdi[0m
+2621: xor %r12d, %r12d
+2624: lea 0x10bd5(%rip), %r13
+262b: call 0x4da0
+2630: lea 0xbdd1(%rip), %rdi
+2637: lea 0xfe02(%rip), %r14
+263e: call 0x4da0
+2643: lea 0xbe06(%rip), %rdi
+264a: lea 0x107af(%rip), %rbp
+2651: call 0x4da0
+2656: movsdq 0xc3f2(%rip), %xmm4
+265e: movsdq %xmm4, 0x10(%rsp)
+2664: movsdq %xmm4, 0x18(%rsp)
+266a: movsdq %xmm4, 0x8(%rsp)
+2670: movsdq %xmm4, 0x28(%rsp)
+2676: movsdq %xmm4, 0x20(%rsp)
+267c: jmp 0x268e
+267e: nop
+
+# [32mBB_30[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_31,BB_37,BB_57
+# succs = BB_48,BB_31
+2680: add $0x1, %r12
+2684: cmp $0xa, %r12
+2688: [33mjz 0x28e4[0m
+
+# [32mBB_31[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_29,BB_30
+# succs = BB_30,BB_32
+268e: [33mmovl (%r13,%r12,4), %esi[0m
+2693: test %esi, %esi
+2695: jz 0x2680
+
+# [32mBB_32[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 12
+# preds = BB_31
+# succs = BB_47,BB_33
+2697: movq (%r14,%r12,8), %rdx
+269b: [33mlea 0xc4ac(%rip), %rsi[0m
+26a2: mov %rbp, %rdi
+26a5: xor %eax, %eax
+26a7: call 0x2230
+26ac: mov %rbp, %rsi
+26af: lea 0xc450(%rip), %rdi
+26b6: xor %eax, %eax
+26b8: call 0x2130
+26bd: movl 0x10301(%rip), %ecx
+26c3: test %ecx, %ecx
+26c5: jnz 0x28d0
+
+# [32mBB_33[0m
+# size = 8
+# preds = BB_32,BB_47
+# succs = BB_46,BB_34
+26cb: mov %r12d, %ebx
+26ce: [33mlea 0x48(%rsp), %rcx[0m
+26d3: lea 0x40(%rsp), %rdx
+26d8: lea 0x38(%rsp), %rsi
+26dd: mov %ebx, %edi
+26df: call 0x4de0
+26e4: test %eax, %eax
+26e6: jnz 0x28a0
+
+# [32mBB_34[0m
+# size = 22
+# preds = BB_33,BB_46
+# succs = BB_45,BB_35
+26ec: [33mmovsdq 0x38(%rsp), %xmm3[0m
+26f2: lea 0xfac7(%rip), %rdx
+26f9: mov %rbp, %rdi
+26fc: lea 0xc469(%rip), %rsi
+2703: lea 0xfa56(%rip), %r15
+270a: mov $0x3, %eax
+270f: movapd %xmm3, %xmm0
+2713: movapd %xmm3, %xmm2
+2717: movapd %xmm3, %xmm1
+271b: movsdq %xmm3, (%rsp)
+2720: divsdq (%rdx,%r12,8), %xmm1
+2726: divsdq (%r15,%r12,8), %xmm2
+272c: call 0x2230
+2731: xor %eax, %eax
+2733: mov %rbp, %rsi
+2736: lea 0xc3c9(%rip), %rdi
+273d: call 0x2130
+2742: movl 0x1027c(%rip), %edx
+2748: movsdq (%rsp), %xmm3
+274d: test %edx, %edx
+274f: lea 0xfa6a(%rip), %rdx
+2756: jnz 0x2880
+
+# [32mBB_35[0m
+# size = 6
+# preds = BB_34,BB_45
+# succs = BB_43,BB_36
+275c: [33mmov $0x310, %eax[0m
+2761: movapd %xmm3, %xmm1
+2765: movsdq (%r15,%r12,8), %xmm0
+276b: divsdq (%rdx,%r12,8), %xmm1
+2771: bt %rbx, %rax
+2775: jnb 0x2848
+
+# [32mBB_36[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 6
+# preds = BB_35
+# succs = BB_37
+277b: [33mmulsdq 0x10(%rsp), %xmm1[0m
+2781: movsdq %xmm1, 0x10(%rsp)
+2787: movapd %xmm3, %xmm1
+278b: divsd %xmm0, %xmm1
+278f: mulsdq 0x8(%rsp), %xmm1
+2795: movsdq %xmm1, 0x8(%rsp)
+
+# [32mBB_37[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_36,BB_44,BB_50
+# succs = BB_30,BB_38
+279b: [33mmovl 0x1063f(%rip), %eax[0m
+27a1: test %eax, %eax
+27a3: jz 0x2680
+
+# [32mBB_38[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 12
+# preds = BB_37
+# succs = BB_51,BB_39
+27a9: [33mmovq 0x40(%rsp), %r15[0m
+27ae: lea 0xbd7b(%rip), %rsi
+27b5: mov %rbp, %rdi
+27b8: mov $0x1, %eax
+27bd: movsdq %xmm3, (%rsp)
+27c2: movq %r15, %xmm0
+27c7: call 0x2230
+27cc: mov %rbp, %rdi
+27cf: call 0x4da0
+27d4: movsdq (%rsp), %xmm3
+27d9: comisdq 0xc277(%rip), %xmm3
+27e1: jnbe 0x2909
+
+# [32mBB_39[0m
+# size = 9
+# preds = BB_38,BB_51
+# succs = BB_73,BB_40
+27e7: [33mmovq 0x48(%rsp), %rdx[0m
+27ec: mov %rbp, %rdi
+27ef: xor %eax, %eax
+27f1: lea 0xc391(%rip), %rsi
+27f8: call 0x2230
+27fd: mov %rbp, %rdi
+2800: call 0x4da0
+2805: cmp $0x9, %ebx
+2808: jnbe 0x2e44
+
+# [32mBB_40[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_39
+# succs = indirect
+280e: lea 0xcac7(%rip), %rdx
+2815: movsxdl (%rdx,%rbx,4), %rax
+2819: add %rdx, %rax
+281c: jmp *%rax
+281e: nop
+
+# [32mBB_41[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_11
+# succs = BB_27
+2820: movl $0x1, 0x105b6(%rip)
+282a: jmp 0x25d8
+282f: nop
+
+# [32mBB_42[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_18
+# succs = BB_15
+2830: mov %rbx, %rsi
+2833: lea 0xb92e(%rip), %rdi
+283a: call 0x2130
+283f: jmp 0x2504
+2844: nopl %eax, (%rax)
+
+# [32mBB_43[0m [[31mBAD[0m]
+# size = 7
+# preds = BB_35
+# succs = BB_50,BB_44
+2848: mulsdq 0x18(%rsp), %xmm1
+284e: mov $0xc9, %eax
+2853: bt %r12, %rax
+2857: movsdq %xmm1, 0x18(%rsp)
+285d: movapd %xmm3, %xmm1
+2861: divsd %xmm0, %xmm1
+2865: jb 0x28f8
+
+# [32mBB_44[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_43
+# succs = BB_37
+286b: [33mmulsdq 0x20(%rsp), %xmm1[0m
+2871: movsdq %xmm1, 0x20(%rsp)
+2877: jmp 0x279b
+287c: nopl %eax, (%rax)
+
+# [32mBB_45[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 6
+# preds = BB_34
+# succs = BB_35
+2880: [33mmovq 0x10149(%rip), %rsi[0m
+2887: mov %rbp, %rdi
+288a: call 0x2150
+288f: movsdq (%rsp), %xmm3
+2894: lea 0xf925(%rip), %rdx
+289b: jmp 0x275c
+
+# [32mBB_46[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 7
+# preds = BB_33
+# succs = BB_34
+28a0: [33mlea 0xbbf1(%rip), %rdi[0m
+28a7: call 0x4da0
+28ac: lea 0xbc35(%rip), %rdi
+28b3: call 0x4da0
+28b8: lea 0xc297(%rip), %rdi
+28bf: call 0x4da0
+28c4: jmp 0x26ec
+28c9: nopl %eax, (%rax)
+
+# [32mBB_47[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_32
+# succs = BB_33
+28d0: [33mmovq 0x100f9(%rip), %rsi[0m
+28d7: mov %rbp, %rdi
+28da: call 0x2150
+28df: jmp 0x26cb
+
+# [32mBB_48[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_30
+# succs = BB_53,BB_49
+28e4: [33mcmpl $0x0, 0x100dd(%rip)[0m
+28eb: jz 0x2a72
+
+# [32mBB_49[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_48,BB_53
+# succs = BB_50
+28f1: xor %edi, %edi
+28f3: call 0x2240
+
+# [32mBB_50[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_43,BB_49
+# succs = BB_37
+28f8: mulsdq 0x28(%rsp), %xmm1
+28fe: movsdq %xmm1, 0x28(%rsp)
+2904: jmp 0x279b
+
+# [32mBB_51[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 10
+# preds = BB_38
+# succs = BB_39
+2909: [33mmovq %r15, %xmm0[0m
+290e: mov %rbp, %rdi
+2911: mov $0x1, %eax
+2916: mulsdq 0xc142(%rip), %xmm0
+291e: lea 0xbc33(%rip), %rsi
+2925: divsd %xmm3, %xmm0
+2929: call 0x2230
+292e: mov %rbp, %rdi
+2931: call 0x4da0
+2936: jmp 0x27e7
+
+# [32mBB_52[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 66
+# preds = BB_28
+# succs = BB_29
+293b: [33mlea 0xc314(%rip), %rdi[0m
+2942: lea 0x30(%rsp), %rbx
+2947: call 0x4da0
+294c: lea 0xb895(%rip), %rdi
+2953: call 0x4da0
+2958: mov %rbx, %rdi
+295b: call 0x21c0
+2960: mov %rbx, %rdi
+2963: lea 0x10496(%rip), %rbx
+296a: call 0x2050
+296f: mov %rax, %rdi
+2972: call 0x2110
+2977: lea 0xb8ba(%rip), %rsi
+297e: mov %rbx, %rdi
+2981: mov %rax, %rdx
+2984: xor %eax, %eax
+2986: call 0x2230
+298b: mov %rbx, %rdi
+298e: call 0x4da0
+2993: push $0x4
+2995: mov $0x8, %r9d
+299b: mov %rbx, %rdi
+299e: push $0x4
+29a0: mov $0x4, %r8d
+29a6: mov $0x1, %edx
+29ab: xor %eax, %eax
+29ad: push $0x2
+29af: mov $0x2, %ecx
+29b4: lea 0xb8a5(%rip), %rsi
+29bb: push $0x1
+29bd: call 0x2230
+29c2: add $0x20, %rsp
+29c6: mov %rbx, %rdi
+29c9: call 0x4da0
+29ce: movdqax 0xca5a(%rip), %xmm0
+29d6: mov %rbx, %rdi
+29d9: movapsx %xmm0, 0x10420(%rip)
+29e0: movdqax 0xca58(%rip), %xmm0
+29e8: movapsx %xmm0, 0x10421(%rip)
+29ef: call 0x4da0
+29f4: mov %rbx, %rdi
+29f7: mov $0x52, %ecx
+29fc: lea 0xb8a5(%rip), %rsi
+2a03: rep movsb
+2a05: mov %rbx, %rdi
+2a08: call 0x4da0
+2a0d: mov %rbx, %rdi
+2a10: mov $0x32, %ecx
+2a15: lea 0xb8e4(%rip), %rsi
+2a1c: rep movsb
+2a1e: mov %rbx, %rdi
+2a21: call 0x4da0
+2a26: mov %rbx, %rdi
+2a29: mov $0x203a6362696c2a2a, %rax
+2a33: movw $0xa, 0x103cc(%rip)
+2a3c: movq %rax, 0x103bd(%rip)
+2a43: call 0x4da0
+2a48: mov %rbx, %rdi
+2a4b: mov $0xe, %ecx
+2a50: lea 0xb8e1(%rip), %rsi
+2a57: rep movsd
+2a59: mov %rbx, %rdi
+2a5c: call 0x4da0
+2a61: lea 0xb908(%rip), %rdi
+2a68: call 0x4da0
+2a6d: jmp 0x261a
+
+# [32mBB_53[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 74
+# preds = BB_48
+# succs = BB_49
+2a72: [33mlea 0xbb27(%rip), %rdi[0m
+2a79: lea 0x10380(%rip), %rbx
+2a80: call 0x4da0
+2a85: movsdq 0xbfdb(%rip), %xmm1
+2a8d: movsdq 0x18(%rsp), %xmm0
+2a93: lea 0xc1be(%rip), %r12
+2a9a: lea 0xc1d3(%rip), %rbp
+2aa1: call 0x20c0
+2aa6: mov %r12, %rsi
+2aa9: mov %rbx, %rdi
+2aac: mov $0x1, %eax
+2ab1: call 0x2230
+2ab6: mov %rbx, %rdi
+2ab9: call 0x4da0
+2abe: movsdq 0xbfaa(%rip), %xmm1
+2ac6: movsdq 0x10(%rsp), %xmm0
+2acc: call 0x20c0
+2ad1: mov %rbp, %rsi
+2ad4: mov %rbx, %rdi
+2ad7: mov $0x1, %eax
+2adc: call 0x2230
+2ae1: mov %rbx, %rdi
+2ae4: call 0x4da0
+2ae9: lea 0xbb00(%rip), %rdi
+2af0: call 0x4da0
+2af5: lea 0xbb44(%rip), %rdi
+2afc: call 0x4da0
+2b01: movq 0xfec8(%rip), %rsi
+2b08: movl 0xfeb6(%rip), %edi
+2b0e: call 0xcca0
+2b13: mov %rbx, %rdi
+2b16: mov $0x3a, %ecx
+2b1b: lea 0xbb6e(%rip), %rsi
+2b22: rep movsb
+2b24: mov %rbx, %rdi
+2b27: call 0x4da0
+2b2c: movdqax 0xc91c(%rip), %xmm0
+2b34: mov %rbx, %rdi
+2b37: mov $0xa203a20202020, %rax
+2b41: movq %rax, 0x102c8(%rip)
+2b48: movapsx %xmm0, 0x102b1(%rip)
+2b4f: call 0x4da0
+2b54: movsdq 0xbf1c(%rip), %xmm1
+2b5c: movsdq 0x20(%rsp), %xmm0
+2b62: call 0x20c0
+2b67: lea 0xc122(%rip), %rsi
+2b6e: mov %rbx, %rdi
+2b71: mov $0x1, %eax
+2b76: call 0x2230
+2b7b: mov %rbx, %rdi
+2b7e: call 0x4da0
+2b83: movsdq 0xbef5(%rip), %xmm1
+2b8b: movsdq 0x28(%rsp), %xmm0
+2b91: call 0x20c0
+2b96: mov %r12, %rsi
+2b99: mov %rbx, %rdi
+2b9c: mov $0x1, %eax
+2ba1: call 0x2230
+2ba6: mov %rbx, %rdi
+2ba9: call 0x4da0
+2bae: movsdq 0xbec2(%rip), %xmm1
+2bb6: movsdq 0x8(%rsp), %xmm0
+2bbc: call 0x20c0
+2bc1: mov %rbp, %rsi
+2bc4: mov %rbx, %rdi
+2bc7: mov $0x1, %eax
+2bcc: call 0x2230
+2bd1: mov %rbx, %rdi
+2bd4: call 0x4da0
+2bd9: lea 0xbaf0(%rip), %rdi
+2be0: call 0x4da0
+2be5: lea 0xbb34(%rip), %rdi
+2bec: call 0x4da0
+2bf1: jmp 0x28f1
+
+# [32mBB_54[0m [[31mBAD[0m]
+# size = 2
+# preds = 
+# succs = BB_55
+2bf6: movq 0xfa93(%rip), %rdx
+2bfd: lea 0x50(%rsp), %rbx
+
+# [32mBB_55[0m [[31mBAD[0m]
+# size = 1
+# preds = BB_54,BB_60
+# succs = BB_56
+2c02: lea 0xc027(%rip), %rsi
+
+# [32mBB_56[0m
+# size = 9
+# preds = BB_55,BB_59,BB_62,BB_63,BB_65,BB_66,BB_68,BB_70,BB_74
+# succs = BB_71,BB_57
+2c09: mov %rbx, %rdi
+2c0c: xor %eax, %eax
+2c0e: [33mcall 0x2230[0m
+2c13: xor %eax, %eax
+2c15: mov %rbx, %rsi
+2c18: lea 0xbee7(%rip), %rdi
+2c1f: call 0x2130
+2c24: cmpl $0x0, 0xfd99(%rip)
+2c2b: jnz 0x2e1a
+
+# [32mBB_57[0m
+# size = 8
+# preds = BB_56,BB_71
+# succs = BB_30
+2c31: movq (%r14,%r12,8), %rdx
+2c35: mov %rbp, %rdi
+2c38: [33mlea 0xc00a(%rip), %rsi[0m
+2c3f: xor %eax, %eax
+2c41: call 0x2230
+2c46: mov %rbp, %rdi
+2c49: call 0x4da0
+2c4e: jmp 0x2680
+
+# [32mBB_58[0m
+# size = 12
+# preds = 
+# succs = BB_123,BB_59
+2c53: [33mmovzxw 0xfbbe(%rip), %edx[0m
+2c5a: lea 0x50(%rsp), %rbx
+2c5f: lea 0xbf3a(%rip), %rsi
+2c66: xor %eax, %eax
+2c68: mov %rbx, %rdi
+2c6b: call 0x2230
+2c70: xor %eax, %eax
+2c72: mov %rbx, %rsi
+2c75: lea 0xbe8a(%rip), %rdi
+2c7c: call 0x2130
+2c81: cmpl $0x0, 0xfd3c(%rip)
+2c88: jnz 0x3487
+
+# [32mBB_59[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_58,BB_123
+# succs = BB_56
+2c8e: movq 0xfb8b(%rip), %rdx
+2c95: lea 0xbf1c(%rip), %rsi
+2c9c: jmp 0x2c09
+
+# [32mBB_60[0m [[31mBAD[0m]
+# size = 3
+# preds = 
+# succs = BB_55
+2ca1: movq 0xfaa8(%rip), %rdx
+2ca8: lea 0x50(%rsp), %rbx
+2cad: jmp 0x2c02
+
+# [32mBB_61[0m
+# size = 12
+# preds = 
+# succs = BB_122,BB_62
+2cb2: [33mmovq 0xfadf(%rip), %rdx[0m
+2cb9: lea 0x50(%rsp), %rbx
+2cbe: lea 0xbf40(%rip), %rsi
+2cc5: xor %eax, %eax
+2cc7: mov %rbx, %rdi
+2cca: call 0x2230
+2ccf: xor %eax, %eax
+2cd1: mov %rbx, %rsi
+2cd4: lea 0xbe2b(%rip), %rdi
+2cdb: call 0x2130
+2ce0: cmpl $0x0, 0xfcdd(%rip)
+2ce7: jnz 0x3473
+
+# [32mBB_62[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_61,BB_122
+# succs = BB_56
+2ced: movq 0xfa9c(%rip), %rdx
+2cf4: lea 0xbf22(%rip), %rsi
+2cfb: jmp 0x2c09
+
+# [32mBB_63[0m [[31mBAD[0m]
+# size = 4
+# preds = 
+# succs = BB_56
+2d00: movq 0xfa69(%rip), %rdx
+2d07: lea 0x50(%rsp), %rbx
+2d0c: lea 0xb86d(%rip), %rsi
+2d13: jmp 0x2c09
+
+# [32mBB_64[0m
+# size = 12
+# preds = 
+# succs = BB_121,BB_65
+2d18: [33mmovq 0xf9b1(%rip), %rdx[0m
+2d1f: lea 0x50(%rsp), %rbx
+2d24: lea 0xbef2(%rip), %rsi
+2d2b: xor %eax, %eax
+2d2d: mov %rbx, %rdi
+2d30: call 0x2230
+2d35: xor %eax, %eax
+2d37: mov %rbx, %rsi
+2d3a: lea 0xbdc5(%rip), %rdi
+2d41: call 0x2130
+2d46: cmpl $0x0, 0xfc77(%rip)
+2d4d: jnz 0x345f
+
+# [32mBB_65[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_64,BB_121
+# succs = BB_56
+2d53: movq 0xf97e(%rip), %rdx
+2d5a: lea 0xbea4(%rip), %rsi
+2d61: jmp 0x2c09
+
+# [32mBB_66[0m [[31mBAD[0m]
+# size = 4
+# preds = 
+# succs = BB_56
+2d66: movq 0xf943(%rip), %rdx
+2d6d: lea 0x50(%rsp), %rbx
+2d72: lea 0xbe8c(%rip), %rsi
+2d79: jmp 0x2c09
+
+# [32mBB_67[0m
+# size = 12
+# preds = 
+# succs = BB_120,BB_68
+2d7e: [33mmovq 0xf98b(%rip), %rdx[0m
+2d85: lea 0x50(%rsp), %rbx
+2d8a: lea 0xbe8c(%rip), %rsi
+2d91: xor %eax, %eax
+2d93: mov %rbx, %rdi
+2d96: call 0x2230
+2d9b: xor %eax, %eax
+2d9d: mov %rbx, %rsi
+2da0: lea 0xbd5f(%rip), %rdi
+2da7: call 0x2130
+2dac: cmpl $0x0, 0xfc11(%rip)
+2db3: jnz 0x344b
+
+# [32mBB_68[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_67,BB_120
+# succs = BB_56
+2db9: movq 0xf958(%rip), %rdx
+2dc0: lea 0xbe3f(%rip), %rsi
+2dc7: jmp 0x2c09
+
+# [32mBB_69[0m
+# size = 12
+# preds = 
+# succs = BB_119,BB_70
+2dcc: [33mmovq 0xfa05(%rip), %rdx[0m
+2dd3: lea 0x50(%rsp), %rbx
+2dd8: lea 0xbdec(%rip), %rsi
+2ddf: xor %eax, %eax
+2de1: mov %rbx, %rdi
+2de4: call 0x2230
+2de9: xor %eax, %eax
+2deb: mov %rbx, %rsi
+2dee: lea 0xbd11(%rip), %rdi
+2df5: call 0x2130
+2dfa: cmpl $0x0, 0xfbc3(%rip)
+2e01: jnz 0x3437
+
+# [32mBB_70[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_69,BB_119
+# succs = BB_56
+2e07: movq 0xf9d2(%rip), %rdx
+2e0e: lea 0xbdd4(%rip), %rsi
+2e15: jmp 0x2c09
+
+# [32mBB_71[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_56
+# succs = BB_57
+2e1a: [33mmovq 0xfbaf(%rip), %rsi[0m
+2e21: mov %rbx, %rdi
+2e24: call 0x2150
+2e29: jmp 0x2c31
+
+# [32mBB_72[0m [[31mBAD[0m]
+# size = 5
+# preds = BB_22
+# succs = BB_15
+2e2e: mov %rbx, %rsi
+2e31: lea 0xb920(%rip), %rdi
+2e38: xor %eax, %eax
+2e3a: call 0x2130
+2e3f: jmp 0x2504
+
+# [32mBB_73[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 12
+# preds = BB_39
+# succs = BB_124,BB_74
+2e44: [33mmovzxw 0xfa0d(%rip), %edx[0m
+2e4b: lea 0x50(%rsp), %rbx
+2e50: lea 0xbd49(%rip), %rsi
+2e57: xor %eax, %eax
+2e59: mov %rbx, %rdi
+2e5c: call 0x2230
+2e61: xor %eax, %eax
+2e63: mov %rbx, %rsi
+2e66: lea 0xbc99(%rip), %rdi
+2e6d: call 0x2130
+2e72: cmpl $0x0, 0xfb4b(%rip)
+2e79: jnz 0x349b
+
+# [32mBB_74[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_73,BB_124
+# succs = BB_56
+2e7f: movq 0xf9da(%rip), %rdx
+2e86: lea 0xbd2b(%rip), %rsi
+2e8d: jmp 0x2c09
+
+# [32mBB_75[0m
+# size = 7
+# preds = 
+# succs = BB_15
+2e92: [33mmovq 0x8(%rsp), %rax[0m
+2e97: movsxb 0x1(%rax), %rax
+2e9c: cmpl $0x54, (%r13,%rax,4)
+2ea2: setz %al
+2ea5: movzx %al, %eax
+2ea8: movl %eax, 0x1035a(%rip)
+2eae: jmp 0x2504
+
+# [32mBB_76[0m
+# size = 6
+# preds = 
+# succs = BB_15
+2eb3: [33mmovq 0x10(%rsp), %rdi[0m
+2eb8: mov $0xa, %edx
+2ebd: xor %esi, %esi
+2ebf: call 0x21b0
+2ec4: movq %rax, 0xf805(%rip)
+2ecb: jmp 0x2504
+
+# [32mBB_77[0m
+# size = 7
+# preds = 
+# succs = BB_15
+2ed0: [33mmovq 0x8(%rsp), %rax[0m
+2ed5: movsxb 0x1(%rax), %rax
+2eda: cmpl $0x54, (%r13,%rax,4)
+2ee0: setz %al
+2ee3: movzx %al, %eax
+2ee6: movl %eax, 0x10330(%rip)
+2eec: jmp 0x2504
+
+# [32mBB_78[0m
+# size = 6
+# preds = 
+# succs = BB_15
+2ef1: [33mmovq 0x10(%rsp), %rdi[0m
+2ef6: mov $0xa, %edx
+2efb: xor %esi, %esi
+2efd: call 0x21b0
+2f02: movq %rax, 0xf7ff(%rip)
+2f09: jmp 0x2504
+
+# [32mBB_79[0m
+# size = 6
+# preds = 
+# succs = BB_15
+2f0e: [33mmovq 0x10(%rsp), %rdi[0m
+2f13: mov $0xa, %edx
+2f18: xor %esi, %esi
+2f1a: call 0x21b0
+2f1f: movq %rax, 0xf7f2(%rip)
+2f26: jmp 0x2504
+
+# [32mBB_80[0m
+# size = 6
+# preds = 
+# succs = BB_15
+2f2b: [33mmovq 0x10(%rsp), %rdi[0m
+2f30: mov $0xa, %edx
+2f35: xor %esi, %esi
+2f37: call 0x21b0
+2f3c: movl %eax, 0xfa7e(%rip)
+2f42: jmp 0x2504
+
+# [32mBB_81[0m
+# size = 9
+# preds = 
+# succs = BB_82
+2f47: [33mmovq 0x8(%rsp), %rax[0m
+2f4c: movsxb 0x1(%rax), %rax
+2f51: movl (%r13,%rax,4), %ecx
+2f56: xor %eax, %eax
+2f58: cmp $0x54, %ecx
+2f5b: setz %al
+2f5e: movl %eax, 0xfa64(%rip)
+2f64: lea 0x10295(%rip), %rax
+2f6b: lea 0x28(%rax), %rsi
+
+# [32mBB_82[0m
+# size = 7
+# preds = BB_81,BB_82
+# succs = BB_82,BB_83
+2f6f: xor %edx, %edx
+2f71: cmp $0x54, %ecx
+2f74: setnz %dl
+2f77: [33madd $0x4, %rax[0m
+2f7b: movl %edx, -0x4(%rax)
+2f7e: cmp %rsi, %rax
+2f81: jnz 0x2f6f
+
+# [32mBB_83[0m [[31mBAD[0m]
+# size = 1
+# preds = BB_82
+# succs = BB_15
+2f83: jmp 0x2504
+
+# [32mBB_84[0m
+# size = 10
+# preds = 
+# succs = BB_126,BB_85
+2f88: [33mmovq 0x10(%rsp), %rsi[0m
+2f8d: lea 0xfa4c(%rip), %r13
+2f94: mov %r13, %rdi
+2f97: call 0x2070
+2f9c: lea 0xbb80(%rip), %rsi
+2fa3: mov %r13, %rdi
+2fa6: call 0x2210
+2fab: movq %rax, 0xfa1e(%rip)
+2fb2: test %rax, %rax
+2fb5: jz 0x34cc
+
+# [32mBB_85[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_84,BB_126
+# succs = BB_15
+2fbb: movl $-0x1, 0xf9ff(%rip)
+2fc5: jmp 0x2504
+
+# [32mBB_86[0m
+# size = 7
+# preds = 
+# succs = BB_15
+2fca: [33mmovq 0x8(%rsp), %rax[0m
+2fcf: movsxb 0x1(%rax), %rax
+2fd4: cmpl $0x54, (%r13,%rax,4)
+2fda: setz %al
+2fdd: movzx %al, %eax
+2fe0: movl %eax, 0xfdfa(%rip)
+2fe6: jmp 0x2504
+
+# [32mBB_87[0m
+# size = 16
+# preds = 
+# succs = BB_15
+2feb: [33mmovq 0x10(%rsp), %rdi[0m
+2ff0: mov $0xa, %edx
+2ff5: xor %esi, %esi
+2ff7: call 0x21b0
+2ffc: movq %rax, 0xfde5(%rip)
+3003: movq %rax, 0xf83e(%rip)
+300a: movq %rax, 0xf7f7(%rip)
+3011: movq %rax, 0xf7b0(%rip)
+3018: movq %rax, 0xf769(%rip)
+301f: movq %rax, 0xf742(%rip)
+3026: movq %rax, 0xf71b(%rip)
+302d: movq %rax, 0xf6d4(%rip)
+3034: movq %rax, 0xf68d(%rip)
+303b: movq %rax, 0xf666(%rip)
+3042: movq %rax, 0xf63f(%rip)
+3049: jmp 0x2504
+
+# [32mBB_88[0m
+# size = 6
+# preds = 
+# succs = BB_15
+304e: [33mmovq 0x10(%rsp), %rdi[0m
+3053: mov $0xa, %edx
+3058: xor %esi, %esi
+305a: call 0x21b0
+305f: movq %rax, 0xf7a2(%rip)
+3066: jmp 0x2504
+
+# [32mBB_89[0m
+# size = 7
+# preds = 
+# succs = BB_15
+306b: [33mmovq 0x10(%rsp), %rdi[0m
+3070: mov $0xa, %edx
+3075: xor %esi, %esi
+3077: call 0x21b0
+307c: movl $0x1, 0xf77a(%rip)
+3086: movw %ax, 0xf78b(%rip)
+308d: jmp 0x2504
+
+# [32mBB_90[0m
+# size = 6
+# preds = 
+# succs = BB_15
+3092: [33mmovq 0x10(%rsp), %rdi[0m
+3097: mov $0xa, %edx
+309c: xor %esi, %esi
+309e: call 0x21b0
+30a3: movq %rax, 0xf776(%rip)
+30aa: jmp 0x2504
+
+# [32mBB_91[0m
+# size = 7
+# preds = 
+# succs = BB_15
+30af: [33mmovq 0x8(%rsp), %rax[0m
+30b4: movsxb 0x1(%rax), %rax
+30b9: cmpl $0x54, (%r13,%rax,4)
+30bf: setz %al
+30c2: movzx %al, %eax
+30c5: movl %eax, 0x10139(%rip)
+30cb: jmp 0x2504
+
+# [32mBB_92[0m
+# size = 6
+# preds = 
+# succs = BB_15
+30d0: [33mmovq 0x10(%rsp), %rdi[0m
+30d5: mov $0xa, %edx
+30da: xor %esi, %esi
+30dc: call 0x21b0
+30e1: movq %rax, 0xf760(%rip)
+30e8: jmp 0x2504
+
+# [32mBB_93[0m
+# size = 6
+# preds = 
+# succs = BB_15
+30ed: [33mmovq 0x10(%rsp), %rdi[0m
+30f2: mov $0xa, %edx
+30f7: xor %esi, %esi
+30f9: call 0x21b0
+30fe: movq %rax, 0xf75b(%rip)
+3105: jmp 0x2504
+
+# [32mBB_94[0m
+# size = 7
+# preds = 
+# succs = BB_15
+310a: [33mmovq 0x10(%rsp), %rdi[0m
+310f: mov $0xa, %edx
+3114: xor %esi, %esi
+3116: call 0x21b0
+311b: movl $0x1, 0xf71b(%rip)
+3125: movw %ax, 0xf72c(%rip)
+312c: jmp 0x2504
+
+# [32mBB_95[0m
+# size = 7
+# preds = 
+# succs = BB_15
+3131: [33mmovq 0x8(%rsp), %rax[0m
+3136: movsxb 0x1(%rax), %rax
+313b: cmpl $0x54, (%r13,%rax,4)
+3141: setz %al
+3144: movzx %al, %eax
+3147: movl %eax, 0x100b3(%rip)
+314d: jmp 0x2504
+
+# [32mBB_96[0m
+# size = 6
+# preds = 
+# succs = BB_15
+3152: [33mmovq 0x10(%rsp), %rdi[0m
+3157: mov $0xa, %edx
+315c: xor %esi, %esi
+315e: call 0x21b0
+3163: movq %rax, 0xf5a6(%rip)
+316a: jmp 0x2504
+
+# [32mBB_97[0m
+# size = 7
+# preds = 
+# succs = BB_15
+316f: [33mmovq 0x8(%rsp), %rax[0m
+3174: movsxb 0x1(%rax), %rax
+3179: cmpl $0x54, (%r13,%rax,4)
+317f: setz %al
+3182: movzx %al, %eax
+3185: movl %eax, 0x1008d(%rip)
+318b: jmp 0x2504
+
+# [32mBB_98[0m
+# size = 6
+# preds = 
+# succs = BB_15
+3190: [33mmovq 0x10(%rsp), %rdi[0m
+3195: mov $0xa, %edx
+319a: xor %esi, %esi
+319c: call 0x21b0
+31a1: movq %rax, 0xf5a0(%rip)
+31a8: jmp 0x2504
+
+# [32mBB_99[0m
+# size = 6
+# preds = 
+# succs = BB_15
+31ad: [33mmovq 0x10(%rsp), %rdi[0m
+31b2: mov $0xa, %edx
+31b7: xor %esi, %esi
+31b9: call 0x21b0
+31be: movq %rax, 0xf58b(%rip)
+31c5: jmp 0x2504
+
+# [32mBB_100[0m
+# size = 7
+# preds = 
+# succs = BB_15
+31ca: [33mmovq 0x8(%rsp), %rax[0m
+31cf: movsxb 0x1(%rax), %rax
+31d4: cmpl $0x54, (%r13,%rax,4)
+31da: setz %al
+31dd: movzx %al, %eax
+31e0: movl %eax, 0x1002e(%rip)
+31e6: jmp 0x2504
+
+# [32mBB_101[0m
+# size = 6
+# preds = 
+# succs = BB_15
+31eb: [33mmovq 0x10(%rsp), %rdi[0m
+31f0: mov $0xa, %edx
+31f5: xor %esi, %esi
+31f7: call 0x21b0
+31fc: movq %rax, 0xf565(%rip)
+3203: jmp 0x2504
+
+# [32mBB_102[0m
+# size = 7
+# preds = 
+# succs = BB_15
+3208: [33mmovq 0x10(%rsp), %rdi[0m
+320d: mov $0xa, %edx
+3212: xor %esi, %esi
+3214: call 0x21b0
+3219: movl $0x1, 0xf53d(%rip)
+3223: movq %rax, 0xf546(%rip)
+322a: jmp 0x2504
+
+# [32mBB_103[0m
+# size = 7
+# preds = 
+# succs = BB_15
+322f: [33mmovq 0x8(%rsp), %rax[0m
+3234: movsxb 0x1(%rax), %rax
+3239: cmpl $0x54, (%r13,%rax,4)
+323f: setz %al
+3242: movzx %al, %eax
+3245: movl %eax, 0xffc5(%rip)
+324b: jmp 0x2504
+
+# [32mBB_104[0m
+# size = 6
+# preds = 
+# succs = BB_15
+3250: [33mmovq 0x10(%rsp), %rdi[0m
+3255: mov $0xa, %edx
+325a: xor %esi, %esi
+325c: call 0x21b0
+3261: movq %rax, 0xf520(%rip)
+3268: jmp 0x2504
+
+# [32mBB_105[0m
+# size = 6
+# preds = 
+# succs = BB_15
+326d: [33mmovq 0x10(%rsp), %rdi[0m
+3272: mov $0xa, %edx
+3277: xor %esi, %esi
+3279: call 0x21b0
+327e: movq %rax, 0xf513(%rip)
+3285: jmp 0x2504
+
+# [32mBB_106[0m
+# size = 6
+# preds = 
+# succs = BB_15
+328a: [33mmovq 0x10(%rsp), %rdi[0m
+328f: mov $0xa, %edx
+3294: xor %esi, %esi
+3296: call 0x21b0
+329b: movq %rax, 0xf4ee(%rip)
+32a2: jmp 0x2504
+
+# [32mBB_107[0m
+# size = 7
+# preds = 
+# succs = BB_15
+32a7: [33mmovq 0x8(%rsp), %rax[0m
+32ac: movsxb 0x1(%rax), %rax
+32b1: cmpl $0x54, (%r13,%rax,4)
+32b7: setz %al
+32ba: movzx %al, %eax
+32bd: movl %eax, 0xff49(%rip)
+32c3: jmp 0x2504
+
+# [32mBB_108[0m
+# size = 6
+# preds = 
+# succs = BB_15
+32c8: [33mmovq 0x10(%rsp), %rdi[0m
+32cd: mov $0xa, %edx
+32d2: xor %esi, %esi
+32d4: call 0x21b0
+32d9: movq %rax, 0xf4e8(%rip)
+32e0: jmp 0x2504
+
+# [32mBB_109[0m
+# size = 6
+# preds = 
+# succs = BB_15
+32e5: [33mmovq 0x10(%rsp), %rdi[0m
+32ea: mov $0xa, %edx
+32ef: xor %esi, %esi
+32f1: call 0x21b0
+32f6: movq %rax, 0xf4e3(%rip)
+32fd: jmp 0x2504
+
+# [32mBB_110[0m
+# size = 7
+# preds = 
+# succs = BB_15
+3302: [33mmovq 0x10(%rsp), %rdi[0m
+3307: mov $0xa, %edx
+330c: xor %esi, %esi
+330e: call 0x21b0
+3313: movl $0x1, 0xf4a3(%rip)
+331d: movq %rax, 0xf4b4(%rip)
+3324: jmp 0x2504
+
+# [32mBB_111[0m
+# size = 6
+# preds = 
+# succs = BB_15
+3329: [33mmovq 0x10(%rsp), %rdi[0m
+332e: mov $0xa, %edx
+3333: xor %esi, %esi
+3335: call 0x21b0
+333a: movq %rax, 0xf347(%rip)
+3341: jmp 0x2504
+
+# [32mBB_112[0m
+# size = 7
+# preds = 
+# succs = BB_15
+3346: [33mmovq 0x10(%rsp), %rdi[0m
+334b: mov $0xa, %edx
+3350: xor %esi, %esi
+3352: call 0x21b0
+3357: movl $0x1, 0xf31f(%rip)
+3361: movq %rax, 0xf328(%rip)
+3368: jmp 0x2504
+
+# [32mBB_113[0m
+# size = 7
+# preds = 
+# succs = BB_15
+336d: [33mmovq 0x8(%rsp), %rax[0m
+3372: movsxb 0x1(%rax), %rax
+3377: cmpl $0x54, (%r13,%rax,4)
+337d: setz %al
+3380: movzx %al, %eax
+3383: movl %eax, 0xfe9b(%rip)
+3389: jmp 0x2504
+
+# [32mBB_114[0m
+# size = 6
+# preds = 
+# succs = BB_15
+338e: [33mmovq 0x10(%rsp), %rdi[0m
+3393: mov $0xa, %edx
+3398: xor %esi, %esi
+339a: call 0x21b0
+339f: movq %rax, 0xf302(%rip)
+33a6: jmp 0x2504
+
+# [32mBB_115[0m
+# size = 7
+# preds = 
+# succs = BB_15
+33ab: [33mmovq 0x10(%rsp), %rdi[0m
+33b0: mov $0xa, %edx
+33b5: xor %esi, %esi
+33b7: call 0x21b0
+33bc: movl $0x1, 0xf2da(%rip)
+33c6: movq %rax, 0xf2e3(%rip)
+33cd: jmp 0x2504
+
+# [32mBB_116[0m
+# size = 7
+# preds = 
+# succs = BB_15
+33d2: [33mmovq 0x8(%rsp), %rax[0m
+33d7: movsxb 0x1(%rax), %rax
+33dc: cmpl $0x54, (%r13,%rax,4)
+33e2: setz %al
+33e5: movzx %al, %eax
+33e8: movl %eax, 0xfe32(%rip)
+33ee: jmp 0x2504
+
+# [32mBB_117[0m
+# size = 6
+# preds = 
+# succs = BB_15
+33f3: [33mmovq 0x10(%rsp), %rdi[0m
+33f8: mov $0xa, %edx
+33fd: xor %esi, %esi
+33ff: call 0x21b0
+3404: movq %rax, 0xf2bd(%rip)
+340b: jmp 0x2504
+
+# [32mBB_118[0m
+# size = 7
+# preds = 
+# succs = BB_15
+3410: [33mmovq 0x10(%rsp), %rdi[0m
+3415: mov $0xa, %edx
+341a: xor %esi, %esi
+341c: call 0x21b0
+3421: movl $0x1, 0xf295(%rip)
+342b: movq %rax, 0xf2a6(%rip)
+3432: jmp 0x2504
+
+# [32mBB_119[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_69
+# succs = BB_70
+3437: [33mmovq 0xf592(%rip), %rsi[0m
+343e: mov %rbx, %rdi
+3441: call 0x2150
+3446: jmp 0x2e07
+
+# [32mBB_120[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_67
+# succs = BB_68
+344b: [33mmovq 0xf57e(%rip), %rsi[0m
+3452: mov %rbx, %rdi
+3455: call 0x2150
+345a: jmp 0x2db9
+
+# [32mBB_121[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_64
+# succs = BB_65
+345f: [33mmovq 0xf56a(%rip), %rsi[0m
+3466: mov %rbx, %rdi
+3469: call 0x2150
+346e: jmp 0x2d53
+
+# [32mBB_122[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_61
+# succs = BB_62
+3473: [33mmovq 0xf556(%rip), %rsi[0m
+347a: mov %rbx, %rdi
+347d: call 0x2150
+3482: jmp 0x2ced
+
+# [32mBB_123[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_58
+# succs = BB_59
+3487: [33mmovq 0xf542(%rip), %rsi[0m
+348e: mov %rbx, %rdi
+3491: call 0x2150
+3496: jmp 0x2c8e
+
+# [32mBB_124[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_73
+# succs = BB_74
+349b: [33mmovq 0xf52e(%rip), %rsi[0m
+34a2: mov %rbx, %rdi
+34a5: call 0x2150
+34aa: jmp 0x2e7f
+
+# [32mBB_125[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 6
+# preds = BB_24
+# succs = BB_15
+34af: [33mmovq 0x10(%rsp), %rdi[0m
+34b4: mov $0xa, %edx
+34b9: xor %esi, %esi
+34bb: call 0x21b0
+34c0: movq %rax, 0xf929(%rip)
+34c7: jmp 0x2504
+
+# [32mBB_126[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 5
+# preds = BB_84
+# succs = BB_85
+34cc: mov %r13, %rsi
+34cf: [33mlea 0xacba(%rip), %rdi[0m
+34d6: call 0x2130
+34db: call 0xcc00
+34e0: jmp 0x2fbb
+
+# [32mBB_127[0m [[31mBAD[0m]
+# size = 5
+# preds = BB_13
+# succs = BB_12
+34e5: mov %r13, %rsi
+34e8: lea 0xb61a(%rip), %rdi
+34ef: xor %eax, %eax
+34f1: call 0x2130
+34f6: jmp 0x24a8
+34fb: nopl %eax, (%rax,%rax,1)
+
+# [32mBB_128[0m
+# size = 14
+# preds = 
+# succs = BB_129
+3500: endbr64
+3504: xor %ebp, %ebp
+3506: mov %rdx, %r9
+3509: pop %rsi
+350a: mov %rsp, %rdx
+350d: and $-0x10, %rsp
+3511: push %rax
+3512: push %rsp
+3513: xor %r8d, %r8d
+3516: xor %ecx, %ecx
+3518: [33mlea -0x127f(%rip), %rdi[0m
+351f: callq *0xea9b(%rip)
+3525: hlt
+3526: nopw %ax, (%rax,%rax,1)
+
+# [32mBB_129[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_128,BB_140
+# succs = BB_132,BB_130
+3530: lea 0xf121(%rip), %rdi
+3537: lea 0xf11a(%rip), %rax
+353e: cmp %rdi, %rax
+3541: jz 0x3558
+
+# [32mBB_130[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_129
+# succs = BB_132,BB_131
+3543: [33mmovq 0xea7e(%rip), %rax[0m
+354a: test %rax, %rax
+354d: jz 0x3558
+
+# [32mBB_131[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 1
+# preds = BB_130
+# succs = indirect
+354f: [33mjmp *%rax[0m
+3551: nopl %eax, (%rax)
+
+# [32mBB_132[0m [[31mBAD[0m]
+# size = 1
+# preds = BB_129,BB_130
+# succs = indirect
+3558: ret
+3559: nopl %eax, (%rax)
+
+# [32mBB_133[0m [[31mBAD[0m]
+# size = 9
+# preds = BB_142
+# succs = BB_136,BB_134
+3560: lea 0xf0f1(%rip), %rdi
+3567: lea 0xf0ea(%rip), %rsi
+356e: sub %rdi, %rsi
+3571: mov %rsi, %rax
+3574: shr $0x3f, %rsi
+3578: sar $0x3, %rax
+357c: add %rax, %rsi
+357f: sar $0x1, %rsi
+3582: jz 0x3598
+
+# [32mBB_134[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_133
+# succs = BB_136,BB_135
+3584: [33mmovq 0xea4d(%rip), %rax[0m
+358b: test %rax, %rax
+358e: jz 0x3598
+
+# [32mBB_135[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 1
+# preds = BB_134
+# succs = indirect
+3590: [33mjmp *%rax[0m
+3592: nopw %ax, (%rax,%rax,1)
+
+# [32mBB_136[0m [[31mBAD[0m]
+# size = 1
+# preds = BB_133,BB_134
+# succs = indirect
+3598: ret
+3599: nopl %eax, (%rax)
+
+# [32mBB_137[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = indirect
+# succs = BB_141,BB_138
+35a0: endbr64
+35a4: [33mcmpb $0x0, 0xf0b5(%rip)[0m
+35ab: jnz 0x35e0
+
+# [32mBB_138[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_137
+# succs = BB_140,BB_139
+35ad: push %rbp
+35ae: cmpq $0x0, 0xea2a(%rip)
+35b6: mov %rsp, %rbp
+35b9: jz 0x35c8
+
+# [32mBB_139[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_138
+# succs = BB_140
+35bb: [33mmovq 0xeb86(%rip), %rdi[0m
+35c2: callq *0xea18(%rip)
+
+# [32mBB_140[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_138,BB_139
+# succs = indirect
+35c8: [33mcall 0x3530[0m
+35cd: movb $0x1, 0xf08c(%rip)
+35d4: pop %rbp
+35d5: ret
+35d6: nopw %ax, (%rax,%rax,1)
+
+# [32mBB_141[0m [[31mBAD[0m]
+# size = 1
+# preds = BB_137
+# succs = indirect
+35e0: ret
+35e1: nopw %ax, (%rax,%rax,1)
+35ec: nopl %eax, (%rax)
+
+# [32mBB_142[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = indirect
+# succs = BB_133
+35f0: endbr64
+35f4: [33mjmp 0x3560[0m
+35f9: nopl %eax, (%rax)
+
+# [32mBB_143[0m
+# size = 19
+# preds = BB_292,BB_306
+# succs = BB_153,BB_144
+3600: push %r15
+3602: push %r14
+3604: push %r13
+3606: push %r12
+3608: push %rbp
+3609: mov %rdx, %rbp
+360c: push %rbx
+360d: mov %rcx, %rbx
+3610: sub $0x38, %rsp
+3614: movzxb (%rdx), %edx
+3617: [33mmovq %fs:0x28, %rax[0m
+3620: movq %rax, 0x28(%rsp)
+3625: xor %eax, %eax
+3627: movzxb (%rsi), %eax
+362a: mov %eax, %ecx
+362c: lea (%rax,%rax,4), %eax
+362f: add %edx, %eax
+3631: cmp $0x18, %eax
+3634: jnbe 0x36b0
+
+# [32mBB_144[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 7
+# preds = BB_143
+# succs = indirect
+3636: mov %edi, %r12d
+3639: mov %rsi, %rdi
+363c: mov %edx, %esi
+363e: [33mlea 0xb2eb(%rip), %rdx[0m
+3645: movsxdl (%rdx,%rax,4), %rax
+3649: add %rdx, %rax
+364c: jmp *%rax
+364e: nop
+
+# [32mBB_145[0m [[31mBAD[0m]
+# size = 4
+# preds = 
+# succs = BB_163,BB_146
+3650: movzxw 0x4(%rdi), %edx
+3654: movzxw 0x4(%rbp), %eax
+3658: cmp %dx, %ax
+365b: jb 0x38a0
+
+# [32mBB_146[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_145
+# succs = BB_152,BB_147
+3661: cmp %ax, %dx
+3664: jb 0x36a0
+
+# [32mBB_147[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_146
+# succs = BB_163,BB_148
+3666: movzxw 0x6(%rdi), %edx
+366a: movzxw 0x6(%rbp), %eax
+366e: cmp %dx, %ax
+3671: jb 0x38a0
+
+# [32mBB_148[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_147
+# succs = BB_152,BB_149
+3677: cmp %ax, %dx
+367a: jb 0x36a0
+
+# [32mBB_149[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_148
+# succs = BB_163,BB_150
+367c: movzxw 0x8(%rdi), %edx
+3680: movzxw 0x8(%rbp), %eax
+3684: cmp %dx, %ax
+3687: jb 0x38a0
+
+# [32mBB_150[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_149
+# succs = BB_152,BB_151
+368d: cmp %ax, %dx
+3690: jb 0x36a0
+
+# [32mBB_151[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_150
+# succs = BB_163,BB_152
+3692: movzxw 0xa(%rdi), %eax
+3696: cmpw %ax, 0xa(%rbp)
+369a: jb 0x38a0
+
+# [32mBB_152[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_146,BB_148,BB_150,BB_151
+# succs = BB_153
+36a0: mov $0xc, %edx
+36a5: mov %rbx, %rsi
+36a8: mov %rbp, %rdi
+36ab: call 0x21f0
+
+# [32mBB_153[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 4
+# preds = BB_143,BB_152,BB_163,BB_164,BB_173,BB_174,BB_178,BB_182,BB_183,BB_200
+# succs = BB_158,BB_154
+36b0: movzxb (%rbx), %eax
+36b3: sub $0x1, %eax
+36b6: cmp $0x1, %al
+36b8: [33mjbe 0x37f8[0m
+
+# [32mBB_154[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_153,BB_160,BB_162,BB_180,BB_184,BB_192
+# succs = BB_204,BB_155
+36be: movq 0x28(%rsp), %rax
+36c3: subq %fs:0x28, %rax
+36cc: jnz 0x3d88
+
+# [32mBB_155[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 8
+# preds = BB_154
+# succs = indirect
+36d2: [33madd $0x38, %rsp[0m
+36d6: pop %rbx
+36d7: pop %rbp
+36d8: pop %r12
+36da: pop %r13
+36dc: pop %r14
+36de: pop %r15
+36e0: ret
+36e1: nopl %eax, (%rax)
+
+# [32mBB_156[0m [[31mBAD[0m]
+# size = 37
+# preds = BB_168
+# succs = BB_200,BB_157
+36e8: movzxw 0x12(%rsp), %ecx
+36ed: movzxw 0x22(%rsp), %edx
+36f2: movzxw 0x10(%rsp), %esi
+36f7: movzxw 0xe(%rsp), %r8d
+36fd: mov %edx, %edi
+36ff: mov %ecx, %eax
+3701: add %ecx, %edx
+3703: movzxw 0x20(%rsp), %ecx
+3708: shr $0x10, %edx
+370b: add %edi, %eax
+370d: movzxw 0xc(%rsp), %r9d
+3713: add %esi, %ecx
+3715: movzx %ax, %eax
+3718: add %edx, %ecx
+371a: movzxw 0x1e(%rsp), %edx
+371f: shl $0x10, %rax
+3723: mov %ecx, %esi
+3725: movzx %cx, %ecx
+3728: shr $0x10, %esi
+372b: add %r8d, %edx
+372e: or %rcx, %rax
+3731: add %esi, %edx
+3733: movzxw 0x1c(%rsp), %esi
+3738: shl $0x10, %rax
+373c: mov %edx, %r8d
+373f: movzx %dx, %edx
+3742: shr $0x10, %r8d
+3746: add %r9d, %esi
+3749: or %rdx, %rax
+374c: add %r8d, %esi
+374f: shl $0x10, %rax
+3753: movzx %si, %edx
+3756: or %rdx, %rax
+3759: movq %rax, 0x4(%rbx)
+375d: mov %esi, %eax
+375f: shr $0x10, %eax
+3762: jz 0x3d58
+
+# [32mBB_157[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 31
+# preds = BB_156
+# succs = BB_158
+3768: [33mmovdl 0x4(%rbx), %xmm2[0m
+376d: pxor %xmm0, %xmm0
+3771: movb $0x2, (%rbx)
+3774: movdl 0xa888(%rip), %xmm6
+377c: movdqa %xmm0, %xmm3
+3780: movdqa %xmm0, %xmm1
+3784: movdl 0xa87c(%rip), %xmm7
+378c: addw $0x1, 0x2(%rbx)
+3791: pand %xmm6, %xmm2
+3795: punpcklwd %xmm2, %xmm3
+3799: pshuflw $0xe6, %xmm3, %xmm3
+379e: psubw %xmm3, %xmm1
+37a2: movdl 0x4(%rbx), %xmm3
+37a7: psrlw $0x1, %xmm3
+37ac: pand %xmm7, %xmm1
+37b0: por %xmm3, %xmm1
+37b4: movdl 0x8(%rbx), %xmm3
+37b9: pextrw $0x0, %xmm1, %eax
+37be: movdl %xmm1, 0x4(%rbx)
+37c3: pand %xmm6, %xmm3
+37c7: or $-0x8000, %ax
+37cb: punpcklwd %xmm3, %xmm2
+37cf: movw %ax, 0x4(%rbx)
+37d3: pshuflw $0xe6, %xmm2, %xmm2
+37d8: psubw %xmm2, %xmm0
+37dc: movdl 0x8(%rbx), %xmm2
+37e1: psrlw $0x1, %xmm2
+37e6: pand %xmm7, %xmm0
+37ea: por %xmm2, %xmm0
+37ee: movdl %xmm0, 0x8(%rbx)
+37f3: nopl %eax, (%rax,%rax,1)
+
+# [32mBB_158[0m
+# size = 12
+# preds = BB_153,BB_157,BB_201
+# succs = BB_179,BB_159
+37f8: [33mmovqq 0x4(%rbx), %xmm0[0m
+37fd: pxor %xmm1, %xmm1
+3801: movdqa %xmm0, %xmm2
+3805: punpcklwd %xmm1, %xmm0
+3809: punpcklwd %xmm1, %xmm2
+380d: pshufd $0x4e, %xmm2, %xmm2
+3812: por %xmm2, %xmm0
+3816: movd %xmm0, %eax
+381a: pshufd $0xe5, %xmm0, %xmm4
+381f: movd %xmm4, %edx
+3823: or %eax, %edx
+3825: jz 0x3b40
+
+# [32mBB_159[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_158
+# succs = BB_181,BB_160
+382b: [33mcmpw $-0x8000, 0x2(%rbx)[0m
+3831: jnz 0x3b68
+
+# [32mBB_160[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_159,BB_179
+# succs = BB_154,BB_161
+3837: mov $0xffff8001, %eax
+383c: cmpb $0x0, (%rbx)
+383f: movw %ax, 0x2(%rbx)
+3843: jz 0x36be
+
+# [32mBB_161[0m [[31mBAD[0m]
+# size = 23
+# preds = BB_160
+# succs = BB_162
+3849: movzxw 0x4(%rbx), %eax
+384d: mov %eax, %edx
+384f: shl $0xf, %eax
+3852: shr $0x1, %dx
+3855: movw %dx, 0x4(%rbx)
+3859: movzxw 0x6(%rbx), %edx
+385d: mov %edx, %ecx
+385f: shl $0xf, %edx
+3862: shr $0x1, %cx
+3865: or %ecx, %eax
+3867: movw %ax, 0x6(%rbx)
+386b: movzxw 0x8(%rbx), %eax
+386f: mov %eax, %ecx
+3871: shl $0xf, %eax
+3874: shr $0x1, %cx
+3877: or %ecx, %edx
+3879: movw %dx, 0x8(%rbx)
+387d: movzxw 0xa(%rbx), %edx
+3881: mov %edx, %ecx
+3883: and $0x1, %edx
+3886: shr $0x1, %cx
+3889: or %ecx, %eax
+388b: or %edx, %eax
+
+# [32mBB_162[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_161,BB_181
+# succs = BB_154
+388d: and $-0x8, %eax
+3890: movw %ax, 0xa(%rbx)
+3894: [33mjmp 0x36be[0m
+3899: nopl %eax, (%rax)
+
+# [32mBB_163[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_145,BB_147,BB_149,BB_151
+# succs = BB_153
+38a0: mov $0xc, %edx
+38a5: mov %rbx, %rsi
+38a8: call 0x21f0
+38ad: jmp 0x36b0
+38b2: nopw %ax, (%rax,%rax,1)
+
+# [32mBB_164[0m
+# size = 6
+# preds = 
+# succs = BB_153
+38b8: [33mmov $0xc, %edx[0m
+38bd: mov %rbx, %rsi
+38c0: mov %rbp, %rdi
+38c3: call 0x21f0
+38c8: xorb %r12b, 0x1(%rbx)
+38cc: jmp 0x36b0
+38d1: nopl %eax, (%rax)
+
+# [32mBB_165[0m
+# size = 20
+# preds = 
+# succs = BB_185,BB_166
+38d8: movq (%rdi), %rdx
+38db: mov %edx, %eax
+38dd: [33mmovq %rdx, 0x8(%rsp)[0m
+38e2: movl 0x8(%rdi), %edx
+38e5: movq (%rbp), %rdi
+38e9: shr $0x10, %eax
+38ec: movl %edx, 0x10(%rsp)
+38f0: mov %eax, %r14d
+38f3: mov %edi, %edx
+38f5: movq %rdi, 0x18(%rsp)
+38fa: movl 0x8(%rbp), %edi
+38fd: shr $0x10, %edx
+3900: movl %edi, 0x20(%rsp)
+3904: movsx %ax, %edi
+3907: movsx %dx, %r8d
+390b: mov %edi, %r11d
+390e: mov %r8d, %r15d
+3911: sub %r8d, %r11d
+3914: test %r11d, %r11d
+3917: jnz 0x3bc0
+
+# [32mBB_166[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 10
+# preds = BB_165
+# succs = BB_167
+391d: xor %edi, %edi
+391f: cmp $0x1, %sil
+3923: [33mmovzxb 0x9(%rsp), %edx[0m
+3928: setz %r8b
+392c: cmp $0x1, %cl
+392f: setz %r9b
+3933: or %r9d, %r8d
+3936: mov $0x2, %r9d
+393c: mov %r9b, %dil
+393f: sub %r8b, %dil
+
+# [32mBB_167[0m
+# size = 5
+# preds = BB_166,BB_191
+# succs = BB_168
+3942: mov %edi, %eax
+3944: [33mmovw %r14w, 0x2(%rbx)[0m
+3949: movzxb 0x19(%rsp), %r10d
+394f: mov %dl, %ah
+3951: movw %ax, (%rbx)
+
+# [32mBB_168[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_167,BB_199
+# succs = BB_156,BB_169
+3954: xor %r10d, %edx
+3957: cmp %r12b, %dl
+395a: jz 0x36e8
+
+# [32mBB_169[0m [[31mBAD[0m]
+# size = 41
+# preds = BB_168
+# succs = BB_171,BB_170
+3960: movzxw 0x22(%rsp), %edi
+3965: movzxw 0x12(%rsp), %edx
+396a: movzxw 0x20(%rsp), %r8d
+3970: movzxw 0x10(%rsp), %r9d
+3976: mov %edx, %eax
+3978: sub %edi, %edx
+397a: mov %edi, %ebp
+397c: movzxw 0x1e(%rsp), %r11d
+3982: mov %edx, %edi
+3984: sub %r8d, %r9d
+3987: movzxw 0xe(%rsp), %r8d
+398d: sub %ebp, %eax
+398f: shr $0x10, %edi
+3992: movzxw 0x1c(%rsp), %r13d
+3998: movzx %ax, %eax
+399b: and $0x1, %edi
+399e: sub %r11d, %r8d
+39a1: shl $0x10, %rax
+39a5: sub %edi, %r9d
+39a8: mov %r9d, %edi
+39ab: shr $0x10, %edi
+39ae: and $0x1, %edi
+39b1: sub %edi, %r8d
+39b4: movzxw 0xc(%rsp), %edi
+39b9: mov %r8d, %r11d
+39bc: shr $0x10, %r11d
+39c0: sub %r13d, %edi
+39c3: and $0x1, %r11d
+39c7: sub %r11d, %edi
+39ca: movzx %r9w, %r11d
+39ce: or %r11, %rax
+39d1: movzx %r8w, %r11d
+39d5: shl $0x10, %rax
+39d9: or %r11, %rax
+39dc: movzx %di, %r11d
+39e0: shl $0x10, %rax
+39e4: or %r11, %rax
+39e7: movq %rax, 0x4(%rbx)
+39eb: mov %edi, %eax
+39ed: shr $0x10, %eax
+39f0: jz 0x3a56
+
+# [32mBB_170[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 31
+# preds = BB_169
+# succs = BB_171
+39f2: movzx %dx, %edx
+39f5: xor %r12d, %r10d
+39f8: [33mmovzx %r9w, %r9d[0m
+39fc: movzx %r8w, %r8d
+3a00: neg %edx
+3a02: movb %r10b, 0x1(%rbx)
+3a06: movzx %di, %edi
+3a09: mov %edx, %r10d
+3a0c: sar $0x1f, %r10d
+3a10: sub %r9d, %r10d
+3a13: mov %r10d, %eax
+3a16: movzx %r10w, %r10d
+3a1a: shr $0x10, %eax
+3a1d: and $0x1, %eax
+3a20: add %eax, %r8d
+3a23: neg %r8d
+3a26: mov %r8d, %eax
+3a29: movzx %r8w, %r8d
+3a2d: shr $0x10, %eax
+3a30: and $0x1, %eax
+3a33: add %eax, %edi
+3a35: movzx %dx, %eax
+3a38: shl $0x10, %rax
+3a3c: neg %edi
+3a3e: or %r10, %rax
+3a41: movzx %di, %edx
+3a44: shl $0x10, %rax
+3a48: or %r8, %rax
+3a4b: shl $0x10, %rax
+3a4f: or %rdx, %rax
+3a52: movq %rax, 0x4(%rbx)
+
+# [32mBB_171[0m
+# size = 12
+# preds = BB_169,BB_170
+# succs = BB_192,BB_172
+3a56: [33mmovqq 0x4(%rbx), %xmm0[0m
+3a5b: pxor %xmm1, %xmm1
+3a5f: movdqa %xmm0, %xmm2
+3a63: punpcklwd %xmm1, %xmm0
+3a67: punpcklwd %xmm1, %xmm2
+3a6b: pshufd $0x4e, %xmm2, %xmm2
+3a70: por %xmm2, %xmm0
+3a74: movd %xmm0, %eax
+3a78: pshufd $0xe5, %xmm0, %xmm5
+3a7d: movd %xmm5, %edx
+3a81: or %eax, %edx
+3a83: jz 0x3c70
+
+# [32mBB_172[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_171
+# succs = BB_174,BB_173
+3a89: cmp $0x2, %cl
+3a8c: jz 0x3a98
+
+# [32mBB_173[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_172
+# succs = BB_153,BB_174
+3a8e: cmp $0x2, %sil
+3a92: [33mjnz 0x36b0[0m
+
+# [32mBB_174[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_172,BB_173
+# succs = BB_153,BB_175
+3a98: movzxw 0x4(%rbx), %eax
+3a9c: test %ax, %ax
+3a9f: [33mjs 0x36b0[0m
+
+# [32mBB_175[0m [[31mBAD[0m]
+# size = 6
+# preds = BB_174
+# succs = BB_177
+3aa5: movzxw 0x2(%rbx), %ecx
+3aa9: movzxw 0xa(%rbx), %esi
+3aad: movzxw 0x8(%rbx), %r9d
+3ab2: movzxw 0x6(%rbx), %r8d
+3ab7: lea -0x1(%rcx), %edi
+3aba: jmp 0x3ac9
+3abc: nopl %eax, (%rax)
+
+# [32mBB_176[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_177
+# succs = BB_177
+3ac0: mov %r8d, %edi
+3ac3: mov %ecx, %r9d
+3ac6: mov %edx, %r8d
+
+# [32mBB_177[0m
+# size = 20
+# preds = BB_175,BB_176
+# succs = BB_176,BB_178
+3ac9: [33mlea (%r9,%r9,1), %ecx[0m
+3acd: mov %esi, %r10d
+3ad0: add %esi, %esi
+3ad2: mov %ecx, %edx
+3ad4: or $0x1, %edx
+3ad7: test %r10w, %r10w
+3adb: cmovs %edx, %ecx
+3ade: lea (%r8,%r8,1), %edx
+3ae2: mov %edx, %r10d
+3ae5: or $0x1, %r10d
+3ae9: test %r9w, %r9w
+3aed: cmovs %r10d, %edx
+3af1: add %eax, %eax
+3af3: mov %eax, %r9d
+3af6: or $0x1, %r9d
+3afa: test %r8w, %r8w
+3afe: lea -0x1(%rdi), %r8d
+3b02: cmovs %r9d, %eax
+3b06: test %ax, %ax
+3b09: jns 0x3ac0
+
+# [32mBB_178[0m [[31mBAD[0m]
+# size = 13
+# preds = BB_177
+# succs = BB_153
+3b0b: movzx %si, %esi
+3b0e: movzx %cx, %ecx
+3b11: movzx %dx, %edx
+3b14: movzx %ax, %eax
+3b17: shl $0x10, %rsi
+3b1b: movw %di, 0x2(%rbx)
+3b1f: or %rsi, %rcx
+3b22: shl $0x10, %rcx
+3b26: or %rcx, %rdx
+3b29: shl $0x10, %rdx
+3b2d: or %rdx, %rax
+3b30: movq %rax, 0x4(%rbx)
+3b34: jmp 0x36b0
+3b39: nopl %eax, (%rax)
+
+# [32mBB_179[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_158
+# succs = BB_160,BB_180
+3b40: lea 0xa4d1(%rip), %rdi
+3b47: call 0x2090
+3b4c: cmpw $-0x8000, 0x2(%rbx)
+3b52: jz 0x3837
+
+# [32mBB_180[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_179
+# succs = BB_154,BB_181
+3b58: cmpb $0x0, (%rbx)
+3b5b: [33mjz 0x36be[0m
+3b61: nopl %eax, (%rax)
+
+# [32mBB_181[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_159,BB_180
+# succs = BB_162
+3b68: movzxw 0xa(%rbx), %eax
+3b6c: [33mjmp 0x388d[0m
+3b71: nopl %eax, (%rax)
+
+# [32mBB_182[0m
+# size = 7
+# preds = 
+# succs = BB_153,BB_183
+3b78: [33mmov $0xc, %edx[0m
+3b7d: mov %rbx, %rsi
+3b80: call 0x21f0
+3b85: movzxb 0x1(%rax), %eax
+3b89: xorb 0x1(%rbp), %al
+3b8c: cmp %r12b, %al
+3b8f: jz 0x36b0
+
+# [32mBB_183[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_182
+# succs = BB_153
+3b95: movb $0x0, 0x1(%rbx)
+3b99: [33mjmp 0x36b0[0m
+3b9e: nop
+
+# [32mBB_184[0m [[31mBAD[0m]
+# size = 4
+# preds = 
+# succs = BB_154
+3ba0: mov $0x40007fff0104, %rax
+3baa: movl $0x0, 0x8(%rbx)
+3bb1: movq %rax, (%rbx)
+3bb4: jmp 0x36be
+3bb9: nopl %eax, (%rax)
+
+# [32mBB_185[0m [[31mBAD[0m]
+# size = 1
+# preds = BB_165
+# succs = BB_193,BB_186
+3bc0: jle 0x3c80
+
+# [32mBB_186[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_185
+# succs = BB_191,BB_187
+3bc6: test %sil, %sil
+3bc9: jz 0x3c63
+
+# [32mBB_187[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_186
+# succs = BB_202,BB_188
+3bcf: cmp $0x3f, %r11d
+3bd3: jnle 0x3d69
+
+# [32mBB_188[0m [[31mBAD[0m]
+# size = 6
+# preds = BB_187
+# succs = BB_189
+3bd9: movzxw 0x1c(%rsp), %r8d
+3bdf: movzxw 0x1e(%rsp), %r9d
+3be5: xor %r13d, %r13d
+3be8: movzxw 0x20(%rsp), %r10d
+3bee: movzxw 0x22(%rsp), %edx
+3bf3: nopl %eax, (%rax,%rax,1)
+
+# [32mBB_189[0m
+# size = 22
+# preds = BB_188,BB_189
+# succs = BB_189,BB_190
+3bf8: mov %r8d, %edi
+3bfb: mov %r9d, %ebp
+3bfe: [33mshr $0x1, %r9w[0m
+3c02: add $0x1, %r13d
+3c06: and $0x1, %edi
+3c09: and $0x1, %ebp
+3c0c: shr $0x1, %r8w
+3c10: shl $0xf, %edi
+3c13: shl $0xf, %ebp
+3c16: or %edi, %r9d
+3c19: mov %r10d, %edi
+3c1c: shr $0x1, %r10w
+3c20: and $0x1, %edi
+3c23: or %ebp, %r10d
+3c26: mov %edx, %ebp
+3c28: and $0x1, %edx
+3c2b: shl $0xf, %edi
+3c2e: shr $0x1, %bp
+3c31: or %ebp, %edi
+3c33: or %edi, %edx
+3c35: cmp %r13d, %r11d
+3c38: jnz 0x3bf8
+
+# [32mBB_190[0m [[31mBAD[0m]
+# size = 11
+# preds = BB_189
+# succs = BB_191
+3c3a: movzx %dx, %edx
+3c3d: movzx %r10w, %r10d
+3c41: movzx %r9w, %r9d
+3c45: movzx %r8w, %r8d
+3c49: shl $0x10, %rdx
+3c4d: or %r10, %rdx
+3c50: shl $0x10, %rdx
+3c54: or %r9, %rdx
+3c57: shl $0x10, %rdx
+3c5b: or %r8, %rdx
+3c5e: movq %rdx, 0x1c(%rsp)
+
+# [32mBB_191[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_186,BB_190,BB_202
+# succs = BB_167
+3c63: movzxb 0x9(%rsp), %edx
+3c68: movzx %cl, %edi
+3c6b: jmp 0x3942
+
+# [32mBB_192[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_171
+# succs = BB_154
+3c70: xor %edx, %edx
+3c72: movw %dx, (%rbx)
+3c75: jmp 0x36be
+3c7a: nopw %ax, (%rax,%rax,1)
+
+# [32mBB_193[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_185
+# succs = BB_199,BB_194
+3c80: test %cl, %cl
+3c82: jz 0x3d2c
+
+# [32mBB_194[0m [[31mBAD[0m]
+# size = 3
+# preds = BB_193
+# succs = BB_203,BB_195
+3c88: sub %edi, %r8d
+3c8b: cmp $0x3f, %r8d
+3c8f: jnle 0x3d7a
+
+# [32mBB_195[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_194
+# succs = BB_199,BB_196
+3c95: [33mmovzxw 0x12(%rsp), %r9d[0m
+3c9b: test %r8d, %r8d
+3c9e: jle 0x3d2c
+
+# [32mBB_196[0m [[31mBAD[0m]
+# size = 5
+# preds = BB_195
+# succs = BB_197
+3ca4: movzxw 0xc(%rsp), %edi
+3ca9: movzxw 0xe(%rsp), %r10d
+3caf: xor %r13d, %r13d
+3cb2: movzxw 0x10(%rsp), %r11d
+3cb8: nopl %eax, (%rax,%rax,1)
+
+# [32mBB_197[0m
+# size = 22
+# preds = BB_196,BB_197
+# succs = BB_197,BB_198
+3cc0: mov %edi, %eax
+3cc2: mov %r10d, %ebp
+3cc5: [33mshr $0x1, %r10w[0m
+3cc9: add $0x1, %r13d
+3ccd: and $0x1, %eax
+3cd0: and $0x1, %ebp
+3cd3: shr $0x1, %di
+3cd6: shl $0xf, %eax
+3cd9: shl $0xf, %ebp
+3cdc: or %eax, %r10d
+3cdf: mov %r11d, %eax
+3ce2: shr $0x1, %r11w
+3ce6: and $0x1, %eax
+3ce9: or %ebp, %r11d
+3cec: mov %r9d, %ebp
+3cef: and $0x1, %r9d
+3cf3: shl $0xf, %eax
+3cf6: shr $0x1, %bp
+3cf9: or %ebp, %eax
+3cfb: or %eax, %r9d
+3cfe: cmp %r13d, %r8d
+3d01: jnz 0x3cc0
+
+# [32mBB_198[0m [[31mBAD[0m]
+# size = 11
+# preds = BB_197
+# succs = BB_199
+3d03: movzx %r9w, %eax
+3d07: movzx %r11w, %r11d
+3d0b: movzx %r10w, %r10d
+3d0f: movzx %di, %edi
+3d12: shl $0x10, %rax
+3d16: or %r11, %rax
+3d19: shl $0x10, %rax
+3d1d: or %r10, %rax
+3d20: shl $0x10, %rax
+3d24: or %rdi, %rax
+3d27: movq %rax, 0xc(%rsp)
+
+# [32mBB_199[0m
+# size = 10
+# preds = BB_193,BB_195,BB_198,BB_203
+# succs = BB_168
+3d2c: [33mmovzxb 0x19(%rsp), %r10d[0m
+3d32: movzx %sil, %eax
+3d36: movw %r15w, 0x2(%rbx)
+3d3b: mov %r10d, %edi
+3d3e: xor %r12d, %edi
+3d41: mov %edi, %edx
+3d43: mov %dl, %ah
+3d45: movzxb 0x9(%rsp), %edx
+3d4a: movw %ax, (%rbx)
+3d4d: jmp 0x3954
+3d52: nopw %ax, (%rax,%rax,1)
+
+# [32mBB_200[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_156
+# succs = BB_153,BB_201
+3d58: test %si, %si
+3d5b: jns 0x36b0
+
+# [32mBB_201[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_200
+# succs = BB_158
+3d61: movb $0x2, (%rbx)
+3d64: [33mjmp 0x37f8[0m
+
+# [32mBB_202[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_187
+# succs = BB_191
+3d69: [33mmovq 0xacc0(%rip), %rdx[0m
+3d70: movq %rdx, 0x1c(%rsp)
+3d75: jmp 0x3c63
+
+# [32mBB_203[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 3
+# preds = BB_194
+# succs = BB_199
+3d7a: [33mmovq 0xacaf(%rip), %rax[0m
+3d81: movq %rax, 0xc(%rsp)
+3d86: jmp 0x3d2c
+
+# [32mBB_204[0m [[31mBAD[0m]
+# size = 2
+# preds = BB_154
+# succs = BB_205
+3d88: call 0x2100
+3d8d: nopl %eax, (%rax)
+
+# [32mBB_205[0m [[31mBAD[0m]
+# size = 4
+# preds = BB_204,BB_223,BB_305
+# succs = BB_207,BB_206
+3d90: movzxb (%rdi), %eax
+3d93: sub $0x1, %eax
+3d96: cmp $0x1, %al
+3d98: jbe 0x3da0
+
+# [32mBB_206[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 1
+# preds = BB_205
+# succs = indirect
+3d9a: [33mret[0m
+3d9b: nopl %eax, (%rax,%rax,1)
+
+# [32mBB_207[0m [[31mBAD[0m]
+# size = 14
+# preds = BB_205
+# succs = BB_213,BB_208
+3da0: push %rbx
+3da1: movqq 0x4(%rdi), %xmm0
+3da6: pxor %xmm1, %xmm1
+3daa: mov %rdi, %rbx
+3dad: movdqa %xmm0, %xmm2
+3db1: punpcklwd %xmm1, %xmm0
+3db5: punpcklwd %xmm1, %xmm2
+3db9: pshufd $0x4e, %xmm2, %xmm2
+3dbe: por %xmm2, %xmm0
+3dc2: movd %xmm0, %eax
+3dc6: pshufd $0xe5, %xmm0, %xmm3
+3dcb: movd %xmm3, %edx
+3dcf: or %eax, %edx
+3dd1: jz 0x3e38
+
+# [32mBB_208[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_207
+# succs = BB_215,BB_209
+3dd3: [33mcmpw $-0x8000, 0x2(%rdi)[0m
+3dd9: jnz 0x3e58
+
+# [32mBB_209[0m [[31mBAD[0m] [[31mUNOPTIMIZED[0m]
+# size = 2
+# preds = BB_208
+# succs = BB_210
+3ddb: [33mmov $0xffff8001, %eax[0m
+3de0: movw %ax, 0x2(%rdi)
+
+# [32mBB_210[0m
+# size = 23
+# preds = BB_209,BB_216
+# succs = BB_211
+3de4: [33mmovzxw 0x4(%rbx), %eax[0m
+Optimized blocks: 77
+size[0]: 0
+size[1]: 11
+size[2]: 33
+size[3]: 29
+size[4]: 28
+size[5]: 8
+size[6]: 32
+size[7]: 24
+size[8]: 5
+size[9]: 4
+size[10]: 4
+size[11]: 2
+size[12]: 11
+size[13]: 1
+size[14]: 2
+size[15]: 0
+size[16]: 1
+size[17]: 1
+size[18]: 0
+size[19]: 1
+size[20]: 2
+size[21]: 0
+size[22]: 3
+size[23]: 2
+size[24]: 0
+size[25]: 0
+size[26]: 0
+size[27]: 0
+size[28]: 0
+size[29]: 0
+size[30]: 0
+size[31]: 2
+size[32]: 0
+size[33]: 0
+size[34]: 0
+size[35]: 0
+size[36]: 0
+size[37]: 1
+size[38]: 0
+size[39]: 0
+size[40]: 0
+size[41]: 1
+size[42]: 0
+size[43]: 0
+size[44]: 0
+size[45]: 0
+size[46]: 0
+size[47]: 0
+size[48]: 0
+size[49]: 0
+size[50]: 0
+size[51]: 1
+size[52]: 0
+size[53]: 0
+size[54]: 0
+size[55]: 0
+size[56]: 0
+size[57]: 0
+size[58]: 0
+size[59]: 0
+size[60]: 0
+size[61]: 0
+size[62]: 0
+size[63]: 0
+size[64]: 0
+size[65]: 0
+size[66]: 1
+size[67]: 0
+size[68]: 0
+size[69]: 0
+size[70]: 0
+size[71]: 0
+size[72]: 0
+size[73]: 0
+size[74]: 1
+size[75]: 0
+size[76]: 0
+size[77]: 0
+size[78]: 0
+size[79]: 0
+size[80]: 0
+size[81]: 0
+size[82]: 0
+size[83]: 0
+size[84]: 0
+size[85]: 0
+size[86]: 0
+size[87]: 0
+size[88]: 0
+size[89]: 0
+size[90]: 0
+size[91]: 0
+size[92]: 0
+size[93]: 0
+size[94]: 0
+size[95]: 0
+size[96]: 0
+size[97]: 0
+size[98]: 0
+size[99]: 0
+
+[32mVERIFY[0m BB_0: BB_0->BB_2 BB_2->indirect BB_0->BB_1
+[32mVERIFY[0m BB_1: BB_1->BB_2 BB_2->indirect
+[32mVERIFY[0m BB_4: BB_4->BB_28 BB_4->BB_5 BB_5->BB_6
+[32mVERIFY[0m BB_6: BB_6->BB_12 BB_6->BB_7
+[32mVERIFY[0m BB_7: BB_7->BB_9 BB_9->BB_8 BB_9->BB_10 BB_10->BB_13 BB_10->BB_11
+[32mVERIFY[0m BB_8: BB_8->BB_9 BB_9->BB_8 BB_9->BB_10 BB_10->BB_13 BB_10->BB_11
+[32mVERIFY[0m BB_11: BB_11->BB_41 BB_41->BB_27 BB_27->BB_6 BB_27->BB_28 BB_11->BB_12
+[32mVERIFY[0m BB_12: BB_12->BB_13
+[32mVERIFY[0m BB_13: BB_13->BB_127 BB_127->BB_12 BB_13->BB_14 BB_14->BB_15
+[32mVERIFY[0m BB_15: BB_15->BB_26 BB_26->BB_27 BB_27->BB_6 BB_27->BB_28 BB_15->BB_16 BB_16->BB_18 BB_16->BB_17
+[32mVERIFY[0m BB_17: BB_17->BB_18
+[32mVERIFY[0m BB_18: BB_18->BB_42 BB_42->BB_15 BB_18->BB_19 BB_19->BB_20
+[32mVERIFY[0m BB_20: BB_20->BB_20 BB_20->BB_21 BB_21->BB_23
+[32mVERIFY[0m BB_23: BB_23->BB_22 BB_22->BB_72 BB_72->BB_15 BB_22->BB_23 BB_23->BB_24 BB_24->BB_125 BB_24->BB_25 BB_25->indirect
+[32mVERIFY[0m BB_28: BB_28->BB_52 BB_28->BB_29
+[32mVERIFY[0m BB_29: BB_29->BB_31
+[32mVERIFY[0m BB_30: BB_30->BB_48 BB_30->BB_31
+[32mVERIFY[0m BB_31: BB_31->BB_30 BB_31->BB_32
+[32mVERIFY[0m BB_32: BB_32->BB_47 BB_32->BB_33
+[32mVERIFY[0m BB_33: BB_33->BB_46 BB_33->BB_34
+[32mVERIFY[0m BB_34: BB_34->BB_45 BB_34->BB_35
+[32mVERIFY[0m BB_35: BB_35->BB_43 BB_43->BB_50 BB_50->BB_37 BB_43->BB_44 BB_35->BB_36
+[32mVERIFY[0m BB_36: BB_36->BB_37
+[32mVERIFY[0m BB_37: BB_37->BB_30 BB_37->BB_38
+[32mVERIFY[0m BB_38: BB_38->BB_51 BB_38->BB_39
+[32mVERIFY[0m BB_39: BB_39->BB_73 BB_39->BB_40 BB_40->indirect
+[32mVERIFY[0m BB_44: BB_44->BB_37
+[32mVERIFY[0m BB_45: BB_45->BB_35
+[32mVERIFY[0m BB_46: BB_46->BB_34
+[32mVERIFY[0m BB_47: BB_47->BB_33
+[32mVERIFY[0m BB_48: BB_48->BB_53 BB_48->BB_49 BB_49->BB_50 BB_50->BB_37
+[32mVERIFY[0m BB_51: BB_51->BB_39
+[32mVERIFY[0m BB_52: BB_52->BB_29
+[32mVERIFY[0m BB_53: BB_53->BB_49 BB_49->BB_50 BB_50->BB_37
+[32mVERIFY[0m BB_56: BB_56->BB_71 BB_56->BB_57
+[32mVERIFY[0m BB_57: BB_57->BB_30
+[32mVERIFY[0m BB_58: BB_58->BB_123 BB_58->BB_59 BB_59->BB_56
+[32mVERIFY[0m BB_61: BB_61->BB_122 BB_61->BB_62 BB_62->BB_56
+[32mVERIFY[0m BB_64: BB_64->BB_121 BB_64->BB_65 BB_65->BB_56
+[32mVERIFY[0m BB_67: BB_67->BB_120 BB_67->BB_68 BB_68->BB_56
+[32mVERIFY[0m BB_69: BB_69->BB_119 BB_69->BB_70 BB_70->BB_56
+[32mVERIFY[0m BB_71: BB_71->BB_57
+[32mVERIFY[0m BB_73: BB_73->BB_124 BB_73->BB_74 BB_74->BB_56
+[32mVERIFY[0m BB_75: BB_75->BB_15
+[32mVERIFY[0m BB_76: BB_76->BB_15
+[32mVERIFY[0m BB_77: BB_77->BB_15
+[32mVERIFY[0m BB_78: BB_78->BB_15
+[32mVERIFY[0m BB_79: BB_79->BB_15
+[32mVERIFY[0m BB_80: BB_80->BB_15
+[32mVERIFY[0m BB_81: BB_81->BB_82
+[32mVERIFY[0m BB_82: BB_82->BB_82 BB_82->BB_83 BB_83->BB_15
+[32mVERIFY[0m BB_84: BB_84->BB_126 BB_84->BB_85 BB_85->BB_15
+[32mVERIFY[0m BB_86: BB_86->BB_15
+[32mVERIFY[0m BB_87: BB_87->BB_15
+[32mVERIFY[0m BB_88: BB_88->BB_15
+[32mVERIFY[0m BB_89: BB_89->BB_15
+[32mVERIFY[0m BB_90: BB_90->BB_15
+[32mVERIFY[0m BB_91: BB_91->BB_15
+[32mVERIFY[0m BB_92: BB_92->BB_15
+[32mVERIFY[0m BB_93: BB_93->BB_15
+[32mVERIFY[0m BB_94: BB_94->BB_15
+[32mVERIFY[0m BB_95: BB_95->BB_15
+[32mVERIFY[0m BB_96: BB_96->BB_15
+[32mVERIFY[0m BB_97: BB_97->BB_15
+[32mVERIFY[0m BB_98: BB_98->BB_15
+[32mVERIFY[0m BB_99: BB_99->BB_15
+[32mVERIFY[0m BB_100: BB_100->BB_15
+[32mVERIFY[0m BB_101: BB_101->BB_15
+[32mVERIFY[0m BB_102: BB_102->BB_15
+[32mVERIFY[0m BB_103: BB_103->BB_15
+[32mVERIFY[0m BB_104: BB_104->BB_15
+[32mVERIFY[0m BB_105: BB_105->BB_15
+[32mVERIFY[0m BB_106: BB_106->BB_15
+[32mVERIFY[0m BB_107: BB_107->BB_15
+[32mVERIFY[0m BB_108: BB_108->BB_15
+[32mVERIFY[0m BB_109: BB_109->BB_15
+[32mVERIFY[0m BB_110: BB_110->BB_15
+[32mVERIFY[0m BB_111: BB_111->BB_15
+[32mVERIFY[0m BB_112: BB_112->BB_15
+[32mVERIFY[0m BB_113: BB_113->BB_15
+[32mVERIFY[0m BB_114: BB_114->BB_15
+[32mVERIFY[0m BB_115: BB_115->BB_15
+[32mVERIFY[0m BB_116: BB_116->BB_15
+[32mVERIFY[0m BB_117: BB_117->BB_15
+[32mVERIFY[0m BB_118: BB_118->BB_15
+[32mVERIFY[0m BB_119: BB_119->BB_70 BB_70->BB_56
+[32mVERIFY[0m BB_120: BB_120->BB_68 BB_68->BB_56
+[32mVERIFY[0m BB_121: BB_121->BB_65 BB_65->BB_56
+[32mVERIFY[0m BB_122: BB_122->BB_62 BB_62->BB_56
+[32mVERIFY[0m BB_123: BB_123->BB_59 BB_59->BB_56
+[32mVERIFY[0m BB_124: BB_124->BB_74 BB_74->BB_56
+[32mVERIFY[0m BB_125: BB_125->BB_15
+[32mVERIFY[0m BB_126: BB_126->BB_85 BB_85->BB_15
+[32mVERIFY[0m BB_128: BB_128->BB_129 BB_129->BB_132 BB_132->indirect BB_129->BB_130
+[32mVERIFY[0m BB_130: BB_130->BB_132 BB_132->indirect BB_130->BB_131
+[32mVERIFY[0m BB_131: BB_131->indirect
+[32mVERIFY[0m BB_134: BB_134->BB_136 BB_136->indirect BB_134->BB_135
+[32mVERIFY[0m BB_135: BB_135->indirect
+[32mVERIFY[0m BB_137: BB_137->BB_141 BB_141->indirect BB_137->BB_138 BB_138->BB_140 BB_138->BB_139
+[32mVERIFY[0m BB_139: BB_139->BB_140
+[32mVERIFY[0m BB_140: BB_140->indirect
+[32mVERIFY[0m BB_142: BB_142->BB_133 BB_133->BB_136 BB_136->indirect BB_133->BB_134
+[32mVERIFY[0m BB_143: BB_143->BB_153 BB_143->BB_144
+[32mVERIFY[0m BB_144: BB_144->indirect
+[32mVERIFY[0m BB_153: BB_153->BB_158 BB_153->BB_154 BB_154->BB_204 BB_204->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_154->BB_155
+[32mVERIFY[0m BB_155: BB_155->indirect
+[32mVERIFY[0m BB_157: BB_157->BB_158
+[32mVERIFY[0m BB_158: BB_158->BB_179 BB_179->BB_160 BB_160->BB_154 BB_154->BB_204 BB_204->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_154->BB_155 BB_160->BB_161 BB_161->BB_162 BB_179->BB_180 BB_158->BB_159
+[32mVERIFY[0m BB_159: BB_159->BB_181 BB_159->BB_160 BB_160->BB_154 BB_154->BB_204 BB_204->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_154->BB_155 BB_160->BB_161 BB_161->BB_162
+[32mVERIFY[0m BB_162: BB_162->BB_154 BB_154->BB_204 BB_204->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_154->BB_155
+[32mVERIFY[0m BB_164: BB_164->BB_153
+[32mVERIFY[0m BB_165: BB_165->BB_185 BB_185->BB_193 BB_193->BB_199 BB_193->BB_194 BB_194->BB_203 BB_194->BB_195 BB_185->BB_186 BB_186->BB_191 BB_191->BB_167 BB_186->BB_187 BB_187->BB_202 BB_187->BB_188 BB_188->BB_189 BB_165->BB_166
+[32mVERIFY[0m BB_166: BB_166->BB_167
+[32mVERIFY[0m BB_167: BB_167->BB_168 BB_168->BB_156 BB_156->BB_200 BB_200->BB_153 BB_200->BB_201 BB_156->BB_157 BB_168->BB_169 BB_169->BB_171 BB_169->BB_170
+[32mVERIFY[0m BB_170: BB_170->BB_171
+[32mVERIFY[0m BB_171: BB_171->BB_192 BB_192->BB_154 BB_154->BB_204 BB_204->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_154->BB_155 BB_171->BB_172 BB_172->BB_174 BB_172->BB_173
+[32mVERIFY[0m BB_173: BB_173->BB_153 BB_173->BB_174
+[32mVERIFY[0m BB_174: BB_174->BB_153 BB_174->BB_175 BB_175->BB_177
+[32mVERIFY[0m BB_177: BB_177->BB_176 BB_176->BB_177 BB_177->BB_178 BB_178->BB_153
+[32mVERIFY[0m BB_180: BB_180->BB_154 BB_154->BB_204 BB_204->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_154->BB_155 BB_180->BB_181
+[32mVERIFY[0m BB_181: BB_181->BB_162
+[32mVERIFY[0m BB_182: BB_182->BB_153 BB_182->BB_183
+[32mVERIFY[0m BB_183: BB_183->BB_153
+[32mVERIFY[0m BB_189: BB_189->BB_189 BB_189->BB_190 BB_190->BB_191 BB_191->BB_167
+[32mVERIFY[0m BB_195: BB_195->BB_199 BB_195->BB_196 BB_196->BB_197
+[32mVERIFY[0m BB_197: BB_197->BB_197 BB_197->BB_198 BB_198->BB_199
+[32mVERIFY[0m BB_199: BB_199->BB_168 BB_168->BB_156 BB_156->BB_200 BB_200->BB_153 BB_200->BB_201 BB_156->BB_157 BB_168->BB_169 BB_169->BB_171 BB_169->BB_170
+[32mVERIFY[0m BB_201: BB_201->BB_158
+[32mVERIFY[0m BB_202: BB_202->BB_191 BB_191->BB_167
+[32mVERIFY[0m BB_203: BB_203->BB_199
+[32mVERIFY[0m BB_206: BB_206->indirect
+[32mVERIFY[0m BB_208: BB_208->BB_215 BB_215->BB_211 BB_208->BB_209
+[32mVERIFY[0m BB_209: BB_209->BB_210
+[32mVERIFY[0m BB_210: BB_210->BB_211
+[32mVERIFY[0m BB_211: BB_211->BB_212
+[32mVERIFY[0m BB_212: BB_212->indirect
+[32mVERIFY[0m BB_218: BB_218->BB_222 BB_222->BB_259 BB_259->BB_260 BB_222->BB_223 BB_223->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_218->BB_219
+[32mVERIFY[0m BB_219: BB_219->indirect
+[32mVERIFY[0m BB_220: BB_220->BB_237 BB_237->BB_222 BB_222->BB_259 BB_259->BB_260 BB_222->BB_223 BB_223->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_220->BB_221
+[32mVERIFY[0m BB_221: BB_221->BB_222 BB_222->BB_259 BB_259->BB_260 BB_222->BB_223 BB_223->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206
+[32mVERIFY[0m BB_232: BB_232->BB_222 BB_222->BB_259 BB_259->BB_260 BB_222->BB_223 BB_223->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206
+[32mVERIFY[0m BB_234: BB_234->BB_240 BB_240->BB_254 BB_254->BB_222 BB_222->BB_259 BB_259->BB_260 BB_222->BB_223 BB_223->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_240->BB_241 BB_241->BB_252 BB_234->BB_235 BB_235->BB_221 BB_235->BB_236
+[32mVERIFY[0m BB_236: BB_236->BB_222 BB_222->BB_259 BB_259->BB_260 BB_222->BB_223 BB_223->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206
+[32mVERIFY[0m BB_238: BB_238->BB_221 BB_238->BB_239 BB_239->BB_222 BB_222->BB_259 BB_259->BB_260 BB_222->BB_223 BB_223->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206
+[32mVERIFY[0m BB_244: BB_244->BB_256 BB_244->BB_245 BB_245->BB_258 BB_245->BB_246
+[32mVERIFY[0m BB_246: BB_246->BB_256 BB_246->BB_247
+[32mVERIFY[0m BB_247: BB_247->BB_249 BB_247->BB_248
+[32mVERIFY[0m BB_248: BB_248->BB_256 BB_248->BB_249
+[32mVERIFY[0m BB_249: BB_249->BB_250
+[32mVERIFY[0m BB_250: BB_250->BB_255 BB_255->BB_222 BB_222->BB_259 BB_259->BB_260 BB_222->BB_223 BB_223->BB_205 BB_205->BB_207 BB_207->BB_213 BB_213->BB_216 BB_216->BB_210 BB_216->BB_217 BB_217->indirect BB_213->BB_214 BB_214->BB_212 BB_214->BB_215 BB_215->BB_211 BB_207->BB_208 BB_205->BB_206 BB_250->BB_251 BB_251->BB_252
+[32mVERIFY[0m BB_252: BB_252->BB_242 BB_242->BB_256 BB_242->BB_243 BB_243->BB_257 BB_257->BB_249 BB_243->BB_244 BB_252->BB_253
+[32mVERIFY[0m BB_253: BB_253->BB_249
+[32mVERIFY[0m BB_256: BB_256->BB_250
+[32mVERIFY[0m BB_258: BB_258->BB_249
+[32mVERIFY[0m BB_260: BB_260->BB_284 BB_284->BB_286 BB_286->BB_287 BB_284->BB_285 BB_285->indirect BB_260->BB_261 BB_261->BB_271 BB_271->BB_262 BB_262->BB_273 BB_273->BB_274 BB_262->BB_263 BB_263->BB_264 BB_271->BB_272
+[32mVERIFY[0m BB_264: BB_264->BB_276 BB_276->BB_277 BB_277->BB_278 BB_264->BB_265
+[32mVERIFY[0m BB_265: BB_265->BB_277 BB_277->BB_278 BB_265->BB_266 BB_266->BB_267
+[32mVERIFY[0m BB_267: BB_267->BB_280 BB_280->BB_281 BB_281->BB_282 BB_267->BB_268
+[32mVERIFY[0m BB_268: BB_268->BB_281 BB_281->BB_282 BB_268->BB_269 BB_269->BB_270
+[32mVERIFY[0m BB_270: BB_270->BB_284 BB_284->BB_286 BB_286->BB_287 BB_284->BB_285 BB_285->indirect BB_270->BB_271 BB_271->BB_262 BB_262->BB_273 BB_273->BB_274 BB_262->BB_263 BB_263->BB_264 BB_271->BB_272
+[32mVERIFY[0m BB_272: BB_272->BB_273 BB_273->BB_274
+[32mVERIFY[0m BB_274: BB_274->BB_274 BB_274->BB_275 BB_275->BB_264
+[32mVERIFY[0m BB_278: BB_278->BB_278 BB_278->BB_279 BB_279->BB_267
+[32mVERIFY[0m BB_282: BB_282->BB_282 BB_282->BB_283 BB_283->BB_270
+[32mVERIFY[0m BB_287: BB_287->BB_309 BB_309->BB_347 BB_347->BB_348 BB_309->BB_310 BB_310->BB_1449 BB_287->BB_288
+[32mVERIFY[0m BB_288: BB_288->BB_309 BB_309->BB_347 BB_347->BB_348 BB_309->BB_310 BB_310->BB_1449 BB_288->BB_289 BB_289->BB_290
+[32mVERIFY[0m BB_290: BB_290->BB_295 BB_295->BB_299 BB_299->BB_305 BB_305->BB_293 BB_299->BB_300 BB_300->BB_311 BB_311->BB_324 BB_311->BB_312 BB_312->indirect BB_300->BB_301 BB_301->BB_322 BB_322->BB_325 BB_322->BB_323 BB_301->BB_302 BB_302->BB_327 BB_327->BB_337 BB_327->BB_328 BB_302->BB_303 BB_303->BB_326 BB_303->BB_304 BB_295->BB_296 BB_296->BB_291 BB_291->BB_306 BB_291->BB_292 BB_296->BB_297
+[32mVERIFY[0m BB_292: BB_292->BB_293
+[32mVERIFY[0m BB_293: BB_293->BB_307 BB_307->BB_290 BB_307->BB_308 BB_308->BB_309 BB_309->BB_347 BB_347->BB_348 BB_309->BB_310 BB_310->BB_1449 BB_293->BB_294 BB_294->BB_295 BB_295->BB_299 BB_299->BB_305 BB_305->BB_293 BB_299->BB_300 BB_300->BB_311 BB_311->BB_324 BB_311->BB_312 BB_312->indirect BB_300->BB_301 BB_301->BB_322 BB_322->BB_325 BB_322->BB_323 BB_301->BB_302 BB_302->BB_327 BB_327->BB_337 BB_327->BB_328 BB_302->BB_303 BB_303->BB_326 BB_303->BB_304 BB_295->BB_296 BB_296->BB_291 BB_291->BB_306 BB_291->BB_292 BB_296->BB_297
+[32mVERIFY[0m BB_297: BB_297->BB_293 BB_297->BB_298
+[32mVERIFY[0m BB_298: BB_298->BB_293
+[32mVERIFY[0m BB_304: BB_304->BB_324 BB_304->BB_305 BB_305->BB_293
+[32mVERIFY[0m BB_306: BB_306->BB_293
+[32mVERIFY[0m BB_321: BB_321->BB_305 BB_305->BB_293
+[32mVERIFY[0m BB_323: BB_323->BB_305 BB_305->BB_293
+[32mVERIFY[0m BB_324: BB_324->BB_305 BB_305->BB_293
+[32mVERIFY[0m BB_325: BB_325->BB_305 BB_305->BB_293
+[32mVERIFY[0m BB_326: BB_326->BB_305 BB_305->BB_293
+[32mVERIFY[0m BB_328: BB_328->BB_337 BB_328->BB_329 BB_329->BB_338 BB_338->BB_331 BB_329->BB_330
+[32mVERIFY[0m BB_330: BB_330->BB_331
+[32mVERIFY[0m BB_331: BB_331->BB_335
+[32mVERIFY[0m BB_333: BB_333->BB_339 BB_339->BB_346 BB_346->BB_344 BB_344->BB_305 BB_305->BB_293 BB_344->BB_345 BB_339->BB_340 BB_340->BB_342 BB_333->BB_334 BB_334->BB_335
+[32mVERIFY[0m BB_335: BB_335->BB_332 BB_332->BB_333 BB_335->BB_336
+[32mVERIFY[0m BB_336: BB_336->BB_333
+[32mVERIFY[0m BB_337: BB_337->BB_330 BB_337->BB_338 BB_338->BB_331
+[32mVERIFY[0m BB_342: BB_342->BB_341 BB_341->BB_342 BB_342->BB_343 BB_343->BB_344 BB_344->BB_305 BB_305->BB_293 BB_344->BB_345
+[32mVERIFY[0m BB_345: BB_345->BB_305 BB_305->BB_293
+[32mVERIFY[0m BB_348: BB_348->indirect
+[32mVERIFY[0m BB_349: BB_349->indirect
+[32mVERIFY[0m BB_353: BB_353->BB_355 BB_355->BB_3 BB_3->BB_390 BB_390->BB_363 BB_353->BB_354 BB_354->indirect
+[32mVERIFY[0m BB_359: BB_359->BB_361 BB_361->BB_359 BB_361->BB_362 BB_362->BB_363 BB_359->BB_360 BB_360->indirect
+[32mVERIFY[0m BB_363: BB_363->BB_429 BB_429->BB_431 BB_429->BB_430 BB_363->BB_364 BB_364->BB_400 BB_400->BB_379 BB_400->BB_401 BB_364->BB_365
+[32mVERIFY[0m BB_365: BB_365->BB_400 BB_400->BB_379 BB_400->BB_401 BB_365->BB_366
+[32mVERIFY[0m BB_366: BB_366->BB_400 BB_400->BB_379 BB_400->BB_401 BB_366->BB_367
+[32mVERIFY[0m BB_367: BB_367->BB_400 BB_400->BB_379 BB_400->BB_401 BB_367->BB_368
+[32mVERIFY[0m BB_368: BB_368->BB_400 BB_400->BB_379 BB_400->BB_401 BB_368->BB_369
+[32mVERIFY[0m BB_369: BB_369->BB_400 BB_400->BB_379 BB_400->BB_401 BB_369->BB_370
+[32mVERIFY[0m BB_370: BB_370->BB_400 BB_400->BB_379 BB_400->BB_401 BB_370->BB_371
+[32mVERIFY[0m BB_371: BB_371->BB_400 BB_400->BB_379 BB_400->BB_401 BB_371->BB_372
+[32mVERIFY[0m BB_372: BB_372->BB_400 BB_400->BB_379 BB_400->BB_401 BB_372->BB_373
+[32mVERIFY[0m BB_373: BB_373->BB_400 BB_400->BB_379 BB_400->BB_401 BB_373->BB_374
+[32mVERIFY[0m BB_374: BB_374->BB_400 BB_400->BB_379 BB_400->BB_401 BB_374->BB_375
+[32mVERIFY[0m BB_375: BB_375->BB_400 BB_400->BB_379 BB_400->BB_401 BB_375->BB_376
+[32mVERIFY[0m BB_376: BB_376->BB_400 BB_400->BB_379 BB_400->BB_401 BB_376->BB_377
+[32mVERIFY[0m BB_377: BB_377->BB_400 BB_400->BB_379 BB_400->BB_401 BB_377->BB_378
+[32mVERIFY[0m BB_378: BB_378->BB_379
+[32mVERIFY[0m BB_379: BB_379->BB_380
+[32mVERIFY[0m BB_380: BB_380->BB_380 BB_380->BB_381 BB_381->BB_439 BB_439->BB_383 BB_381->BB_382
+[32mVERIFY[0m BB_382: BB_382->BB_383
+[32mVERIFY[0m BB_383: BB_383->BB_438 BB_438->BB_385 BB_383->BB_384
+[32mVERIFY[0m BB_384: BB_384->BB_385
+[32mVERIFY[0m BB_385: BB_385->BB_426 BB_426->BB_427 BB_427->BB_440 BB_440->BB_441 BB_427->BB_428 BB_428->indirect BB_385->BB_386 BB_386->BB_431 BB_386->BB_387 BB_387->BB_3 BB_3->BB_390 BB_390->BB_363 BB_387->BB_388
+[32mVERIFY[0m BB_388: BB_388->indirect
+[32mVERIFY[0m BB_401: BB_401->BB_379
+[32mVERIFY[0m BB_430: BB_430->BB_431
+[32mVERIFY[0m BB_431: BB_431->BB_427 BB_427->BB_440 BB_440->BB_441 BB_427->BB_428 BB_428->indirect
+[32mVERIFY[0m BB_433: BB_433->BB_433 BB_433->BB_434 BB_434->BB_362 BB_362->BB_363
+[32mVERIFY[0m BB_436: BB_436->BB_436 BB_436->BB_437 BB_437->BB_362 BB_362->BB_363
+[32mVERIFY[0m BB_441: BB_441->BB_442
+[32mVERIFY[0m BB_442: BB_442->BB_444 BB_442->BB_443
+[32mVERIFY[0m BB_443: BB_443->BB_445 BB_445->BB_446 BB_443->BB_444
+[32mVERIFY[0m BB_444: BB_444->BB_444 BB_444->BB_445 BB_445->BB_446
+[32mVERIFY[0m BB_446: BB_446->BB_446 BB_446->BB_447 BB_447->BB_442 BB_447->BB_448 BB_448->BB_449
+[32mVERIFY[0m BB_449: BB_449->BB_451 BB_449->BB_450
+[32mVERIFY[0m BB_450: BB_450->BB_452 BB_450->BB_451
+[32mVERIFY[0m BB_451: BB_451->BB_451 BB_451->BB_452
+[32mVERIFY[0m BB_452: BB_452->BB_513 BB_513->BB_515 BB_513->BB_514 BB_452->BB_453 BB_453->BB_449 BB_453->BB_454 BB_454->BB_455
+[32mVERIFY[0m BB_455: BB_455->BB_456
+[32mVERIFY[0m BB_456: BB_456->BB_457 BB_457->BB_458 BB_458->BB_461 BB_458->BB_459
+[32mVERIFY[0m BB_459: BB_459->BB_461 BB_459->BB_460
+[32mVERIFY[0m BB_460: BB_460->BB_461
+[32mVERIFY[0m BB_461: BB_461->BB_458 BB_458->BB_461 BB_458->BB_459 BB_461->BB_462 BB_462->BB_523 BB_523->BB_524 BB_524->BB_527 BB_524->BB_525 BB_462->BB_463
+[32mVERIFY[0m BB_463: BB_463->BB_457 BB_457->BB_458 BB_458->BB_461 BB_458->BB_459 BB_463->BB_464 BB_464->BB_465
+[32mVERIFY[0m BB_465: BB_465->BB_466 BB_466->BB_469 BB_466->BB_467
+[32mVERIFY[0m BB_467: BB_467->BB_469 BB_467->BB_468
+[32mVERIFY[0m BB_468: BB_468->BB_469
+[32mVERIFY[0m BB_469: BB_469->BB_466 BB_466->BB_469 BB_466->BB_467 BB_469->BB_470
+[32mVERIFY[0m BB_470: BB_470->BB_517 BB_517->BB_518 BB_518->BB_521 BB_518->BB_519 BB_470->BB_471
+[32mVERIFY[0m BB_471: BB_471->BB_465 BB_471->BB_472 BB_472->BB_456 BB_472->BB_473 BB_473->BB_529 BB_529->BB_558 BB_558->BB_559 BB_529->BB_530 BB_530->indirect BB_473->BB_474 BB_474->BB_475 BB_475->BB_477 BB_477->BB_476 BB_477->BB_478
+[32mVERIFY[0m BB_476: BB_476->BB_489 BB_476->BB_477 BB_477->BB_476 BB_477->BB_478
+[32mVERIFY[0m BB_478: BB_478->BB_476 BB_478->BB_479 BB_479->BB_480 BB_480->BB_483 BB_480->BB_481
+[32mVERIFY[0m BB_481: BB_481->BB_483 BB_481->BB_482
+[32mVERIFY[0m BB_482: BB_482->BB_483
+[32mVERIFY[0m BB_483: BB_483->BB_480 BB_480->BB_483 BB_480->BB_481 BB_483->BB_484 BB_484->BB_485 BB_485->BB_488 BB_485->BB_486
+[32mVERIFY[0m BB_486: BB_486->BB_488 BB_486->BB_487
+[32mVERIFY[0m BB_487: BB_487->BB_488
+[32mVERIFY[0m BB_488: BB_488->BB_485 BB_485->BB_488 BB_485->BB_486 BB_488->BB_489
+[32mVERIFY[0m BB_489: BB_489->BB_475 BB_475->BB_477 BB_477->BB_476 BB_477->BB_478 BB_489->BB_490 BB_490->BB_529 BB_529->BB_558 BB_558->BB_559 BB_529->BB_530 BB_530->indirect BB_490->BB_491 BB_491->BB_492
+[32mVERIFY[0m BB_492: BB_492->BB_494 BB_494->BB_493 BB_494->BB_495
+[32mVERIFY[0m BB_493: BB_493->BB_531 BB_493->BB_494 BB_494->BB_493 BB_494->BB_495
+[32mVERIFY[0m BB_495: BB_495->BB_492 BB_495->BB_496 BB_496->BB_497 BB_497->BB_499 BB_499->BB_498 BB_499->BB_500
+[32mVERIFY[0m BB_498: BB_498->BB_505 BB_505->BB_507 BB_507->BB_506 BB_507->BB_508 BB_508->BB_510 BB_510->BB_509 BB_510->BB_511 BB_498->BB_499 BB_499->BB_498 BB_499->BB_500
+[32mVERIFY[0m BB_500: BB_500->BB_501 BB_501->BB_503 BB_501->BB_502
+[32mVERIFY[0m BB_502: BB_502->BB_503
+[32mVERIFY[0m BB_503: BB_503->BB_501 BB_501->BB_503 BB_501->BB_502 BB_503->BB_504
+[32mVERIFY[0m BB_504: BB_504->BB_499 BB_499->BB_498 BB_499->BB_500 BB_504->BB_505 BB_505->BB_507 BB_507->BB_506 BB_507->BB_508 BB_508->BB_510 BB_510->BB_509 BB_510->BB_511
+[32mVERIFY[0m BB_506: BB_506->BB_533 BB_506->BB_507 BB_507->BB_506 BB_507->BB_508 BB_508->BB_510 BB_510->BB_509 BB_510->BB_511
+[32mVERIFY[0m BB_509: BB_509->BB_506 BB_509->BB_510 BB_510->BB_509 BB_510->BB_511
+[32mVERIFY[0m BB_511: BB_511->BB_509 BB_511->BB_512
+[32mVERIFY[0m BB_512: BB_512->BB_509
+[32mVERIFY[0m BB_514: BB_514->BB_453 BB_453->BB_449 BB_453->BB_454 BB_454->BB_455 BB_514->BB_515
+[32mVERIFY[0m BB_515: BB_515->BB_515 BB_515->BB_516 BB_516->BB_453 BB_453->BB_449 BB_453->BB_454 BB_454->BB_455
+[32mVERIFY[0m BB_519: BB_519->BB_521 BB_519->BB_520
+[32mVERIFY[0m BB_520: BB_520->BB_521
+[32mVERIFY[0m BB_521: BB_521->BB_518 BB_518->BB_521 BB_518->BB_519 BB_521->BB_522 BB_522->BB_471
+[32mVERIFY[0m BB_525: BB_525->BB_527 BB_525->BB_526
+[32mVERIFY[0m BB_526: BB_526->BB_527
+[32mVERIFY[0m BB_527: BB_527->BB_524 BB_524->BB_527 BB_524->BB_525 BB_527->BB_528 BB_528->BB_463
+[32mVERIFY[0m BB_531: BB_531->BB_492 BB_531->BB_532
+[32mVERIFY[0m BB_532: BB_532->BB_496 BB_496->BB_497 BB_497->BB_499 BB_499->BB_498 BB_499->BB_500
+[32mVERIFY[0m BB_533: BB_533->BB_497 BB_497->BB_499 BB_499->BB_498 BB_499->BB_500 BB_533->BB_534 BB_534->BB_536 BB_536->BB_535 BB_536->BB_537
+[32mVERIFY[0m BB_535: BB_535->BB_542 BB_542->BB_544 BB_544->BB_543 BB_544->BB_545 BB_535->BB_536 BB_536->BB_535 BB_536->BB_537
+[32mVERIFY[0m BB_537: BB_537->BB_538 BB_538->BB_540 BB_538->BB_539
+[32mVERIFY[0m BB_539: BB_539->BB_540
+[32mVERIFY[0m BB_540: BB_540->BB_538 BB_538->BB_540 BB_538->BB_539 BB_540->BB_541
+[32mVERIFY[0m BB_541: BB_541->BB_536 BB_536->BB_535 BB_536->BB_537 BB_541->BB_542 BB_542->BB_544 BB_544->BB_543 BB_544->BB_545
+[32mVERIFY[0m BB_543: BB_543->BB_550 BB_550->BB_552 BB_552->BB_551 BB_552->BB_553 BB_553->BB_554 BB_554->BB_556 BB_554->BB_555 BB_543->BB_544 BB_544->BB_543 BB_544->BB_545
+[32mVERIFY[0m BB_545: BB_545->BB_546 BB_546->BB_548 BB_546->BB_547
+[32mVERIFY[0m BB_547: BB_547->BB_548
+[32mVERIFY[0m BB_548: BB_548->BB_546 BB_546->BB_548 BB_546->BB_547 BB_548->BB_549
+[32mVERIFY[0m BB_549: BB_549->BB_544 BB_544->BB_543 BB_544->BB_545 BB_549->BB_550 BB_550->BB_552 BB_552->BB_551 BB_552->BB_553 BB_553->BB_554 BB_554->BB_556 BB_554->BB_555
+[32mVERIFY[0m BB_551: BB_551->BB_455 BB_551->BB_552 BB_552->BB_551 BB_552->BB_553 BB_553->BB_554 BB_554->BB_556 BB_554->BB_555
+[32mVERIFY[0m BB_555: BB_555->BB_556
+[32mVERIFY[0m BB_556: BB_556->BB_554 BB_554->BB_556 BB_554->BB_555 BB_556->BB_557
+[32mVERIFY[0m BB_557: BB_557->BB_551
+[32mVERIFY[0m BB_559: BB_559->BB_561 BB_559->BB_560
+[32mVERIFY[0m BB_560: BB_560->BB_560 BB_560->BB_561
+[32mVERIFY[0m BB_561: BB_561->BB_579 BB_579->BB_574 BB_561->BB_562
+[32mVERIFY[0m BB_562: BB_562->BB_562 BB_562->BB_563 BB_563->BB_564
+[32mVERIFY[0m BB_564: BB_564->BB_575 BB_575->BB_568 BB_568->BB_574 BB_568->BB_569 BB_569->BB_564 BB_575->BB_576 BB_576->BB_577 BB_564->BB_565 BB_565->BB_570 BB_565->BB_566
+[32mVERIFY[0m BB_566: BB_566->BB_568 BB_568->BB_574 BB_568->BB_569 BB_569->BB_564 BB_566->BB_567
+[32mVERIFY[0m BB_567: BB_567->BB_567 BB_567->BB_568 BB_568->BB_574 BB_568->BB_569 BB_569->BB_564
+[32mVERIFY[0m BB_570: BB_570->BB_568 BB_568->BB_574 BB_568->BB_569 BB_569->BB_564 BB_570->BB_571 BB_571->BB_572
+[32mVERIFY[0m BB_572: BB_572->BB_572 BB_572->BB_573 BB_573->BB_569 BB_569->BB_564 BB_573->BB_574
+[32mVERIFY[0m BB_574: BB_574->BB_1449
+[32mVERIFY[0m BB_577: BB_577->BB_577 BB_577->BB_578 BB_578->BB_568 BB_568->BB_574 BB_568->BB_569 BB_569->BB_564
+[32mVERIFY[0m BB_580: BB_580->BB_581
+[32mVERIFY[0m BB_581: BB_581->BB_582
+[32mVERIFY[0m BB_582: BB_582->BB_582 BB_582->BB_583 BB_583->BB_581 BB_583->BB_584 BB_584->BB_597 BB_597->BB_594 BB_597->BB_598 BB_584->BB_585 BB_585->BB_586
+[32mVERIFY[0m BB_586: BB_586->BB_587
+[32mVERIFY[0m BB_587: BB_587->BB_595 BB_587->BB_588
+[32mVERIFY[0m BB_588: BB_588->BB_588 BB_588->BB_589 BB_589->BB_590 BB_590->BB_587 BB_590->BB_591 BB_591->BB_586 BB_591->BB_592 BB_592->BB_593
+[32mVERIFY[0m BB_593: BB_593->BB_593 BB_593->BB_594
+[32mVERIFY[0m BB_594: BB_594->BB_1449
+[32mVERIFY[0m BB_595: BB_595->BB_595 BB_595->BB_596 BB_596->BB_590 BB_590->BB_587 BB_590->BB_591 BB_591->BB_586 BB_591->BB_592 BB_592->BB_593
+[32mVERIFY[0m BB_598: BB_598->BB_594
+[32mVERIFY[0m BB_599: BB_599->BB_615 BB_615->indirect BB_599->BB_600 BB_600->BB_608 BB_600->BB_601 BB_601->BB_609 BB_609->BB_614 BB_609->BB_610 BB_610->BB_611 BB_601->BB_602 BB_602->BB_607 BB_602->BB_603 BB_603->BB_604
+[32mVERIFY[0m BB_604: BB_604->BB_604 BB_604->BB_605 BB_605->BB_608 BB_605->BB_606 BB_606->BB_607
+[32mVERIFY[0m BB_607: BB_607->BB_608
+[32mVERIFY[0m BB_608: BB_608->indirect
+[32mVERIFY[0m BB_611: BB_611->BB_611 BB_611->BB_612 BB_612->BB_608 BB_612->BB_613 BB_613->BB_614
+[32mVERIFY[0m BB_614: BB_614->BB_608
+[32mVERIFY[0m BB_616: BB_616->BB_672 BB_672->BB_674 BB_674->BB_675 BB_672->BB_673 BB_673->BB_1449 BB_616->BB_617 BB_617->BB_618 BB_618->BB_619
+[32mVERIFY[0m BB_619: BB_619->BB_619 BB_619->BB_620 BB_620->BB_622 BB_622->BB_623 BB_623->BB_625 BB_623->BB_624 BB_620->BB_621
+[32mVERIFY[0m BB_621: BB_621->BB_621 BB_621->BB_622 BB_622->BB_623 BB_623->BB_625 BB_623->BB_624
+[32mVERIFY[0m BB_624: BB_624->BB_626 BB_624->BB_625
+[32mVERIFY[0m BB_625: BB_625->BB_626
+[32mVERIFY[0m BB_626: BB_626->BB_623 BB_623->BB_625 BB_623->BB_624 BB_626->BB_627 BB_627->BB_628 BB_628->BB_630 BB_628->BB_629
+[32mVERIFY[0m BB_629: BB_629->BB_644 BB_629->BB_630
+[32mVERIFY[0m BB_630: BB_630->BB_628 BB_628->BB_630 BB_628->BB_629 BB_630->BB_631 BB_631->BB_632
+[32mVERIFY[0m BB_632: BB_632->BB_633 BB_633->BB_635 BB_633->BB_634
+[32mVERIFY[0m BB_634: BB_634->BB_635
+[32mVERIFY[0m BB_635: BB_635->BB_633 BB_633->BB_635 BB_633->BB_634 BB_635->BB_636 BB_636->BB_646 BB_636->BB_637 BB_637->BB_638 BB_638->BB_641 BB_638->BB_639
+[32mVERIFY[0m BB_639: BB_639->BB_641 BB_639->BB_640
+[32mVERIFY[0m BB_640: BB_640->BB_641
+[32mVERIFY[0m BB_641: BB_641->BB_638 BB_638->BB_641 BB_638->BB_639 BB_641->BB_642
+[32mVERIFY[0m BB_642: BB_642->BB_646 BB_642->BB_643 BB_643->BB_632
+[32mVERIFY[0m BB_644: BB_644->BB_628 BB_628->BB_630 BB_628->BB_629 BB_644->BB_645 BB_645->BB_631 BB_631->BB_632
+[32mVERIFY[0m BB_646: BB_646->BB_662 BB_646->BB_647 BB_647->BB_648
+[32mVERIFY[0m BB_648: BB_648->BB_660 BB_660->BB_648 BB_660->BB_661 BB_661->BB_662 BB_648->BB_649 BB_649->BB_652
+[32mVERIFY[0m BB_652: BB_652->BB_650 BB_650->BB_654 BB_650->BB_651 BB_651->BB_652 BB_652->BB_653
+[32mVERIFY[0m BB_653: BB_653->BB_651 BB_651->BB_652 BB_653->BB_654
+[32mVERIFY[0m BB_654: BB_654->BB_657
+[32mVERIFY[0m BB_657: BB_657->BB_655 BB_655->BB_659 BB_659->BB_660 BB_660->BB_648 BB_660->BB_661 BB_661->BB_662 BB_655->BB_656 BB_656->BB_657 BB_657->BB_658
+[32mVERIFY[0m BB_658: BB_658->BB_656 BB_656->BB_657 BB_658->BB_659 BB_659->BB_660 BB_660->BB_648 BB_660->BB_661 BB_661->BB_662
+[32mVERIFY[0m BB_662: BB_662->BB_663 BB_663->BB_669 BB_663->BB_664 BB_664->BB_665
+[32mVERIFY[0m BB_665: BB_665->BB_667 BB_665->BB_666
+[32mVERIFY[0m BB_666: BB_666->BB_667
+[32mVERIFY[0m BB_667: BB_667->BB_665 BB_667->BB_668 BB_668->BB_669
+[32mVERIFY[0m BB_669: BB_669->BB_663 BB_663->BB_669 BB_663->BB_664 BB_664->BB_665 BB_669->BB_670 BB_670->BB_618 BB_618->BB_619 BB_670->BB_671 BB_671->BB_672 BB_672->BB_674 BB_674->BB_675 BB_672->BB_673 BB_673->BB_1449
+[32mVERIFY[0m BB_675: BB_675->BB_726 BB_675->BB_676 BB_676->BB_677 BB_677->BB_678
+[32mVERIFY[0m BB_678: BB_678->BB_679
+[32mVERIFY[0m BB_679: BB_679->BB_679 BB_679->BB_680 BB_680->BB_678 BB_680->BB_681 BB_681->BB_682
+[32mVERIFY[0m BB_682: BB_682->BB_683
+[32mVERIFY[0m BB_683: BB_683->BB_683 BB_683->BB_684 BB_684->BB_682 BB_684->BB_685 BB_685->BB_781 BB_781->BB_766 BB_685->BB_686 BB_686->BB_687
+[32mVERIFY[0m BB_687: BB_687->BB_688
+[32mVERIFY[0m BB_688: BB_688->BB_689
+[32mVERIFY[0m BB_689: BB_689->BB_689 BB_689->BB_690 BB_690->BB_691
+[32mVERIFY[0m BB_691: BB_691->BB_691 BB_691->BB_692 BB_692->BB_693
+[32mVERIFY[0m BB_693: BB_693->BB_693 BB_693->BB_694 BB_694->BB_727 BB_727->BB_728 BB_728->BB_697 BB_697->BB_698 BB_728->BB_729 BB_694->BB_695
+[32mVERIFY[0m BB_695: BB_695->BB_728 BB_728->BB_697 BB_697->BB_698 BB_728->BB_729 BB_695->BB_696
+[32mVERIFY[0m BB_696: BB_696->BB_736 BB_696->BB_697 BB_697->BB_698
+[32mVERIFY[0m BB_698: BB_698->BB_735 BB_735->BB_700 BB_698->BB_699
+[32mVERIFY[0m BB_699: BB_699->BB_700
+[32mVERIFY[0m BB_700: BB_700->BB_734 BB_734->BB_702 BB_700->BB_701
+[32mVERIFY[0m BB_701: BB_701->BB_702
+[32mVERIFY[0m BB_702: BB_702->BB_733 BB_733->BB_704 BB_702->BB_703
+[32mVERIFY[0m BB_703: BB_703->BB_704
+[32mVERIFY[0m BB_704: BB_704->BB_732 BB_732->BB_706 BB_704->BB_705
+[32mVERIFY[0m BB_705: BB_705->BB_706
+[32mVERIFY[0m BB_706: BB_706->BB_731 BB_731->BB_708 BB_706->BB_707
+[32mVERIFY[0m BB_707: BB_707->BB_708
+[32mVERIFY[0m BB_708: BB_708->BB_730 BB_730->BB_710 BB_708->BB_709
+[32mVERIFY[0m BB_709: BB_709->BB_710
+[32mVERIFY[0m BB_710: BB_710->BB_711
+[32mVERIFY[0m BB_711: BB_711->BB_711 BB_711->BB_712 BB_712->BB_713
+[32mVERIFY[0m BB_713: BB_713->BB_713 BB_713->BB_714 BB_714->BB_737 BB_737->BB_739 BB_737->BB_738 BB_714->BB_715 BB_715->BB_688
+[32mVERIFY[0m BB_717: BB_717->BB_718
+[32mVERIFY[0m BB_718: BB_718->BB_765 BB_718->BB_719 BB_719->BB_761 BB_719->BB_720
+[32mVERIFY[0m BB_720: BB_720->BB_765 BB_720->BB_721
+[32mVERIFY[0m BB_721: BB_721->BB_724 BB_724->BB_725 BB_721->BB_722 BB_722->BB_765 BB_722->BB_723
+[32mVERIFY[0m BB_723: BB_723->BB_765 BB_723->BB_724 BB_724->BB_725
+[32mVERIFY[0m BB_725: BB_725->BB_677 BB_677->BB_678 BB_725->BB_726
+[32mVERIFY[0m BB_726: BB_726->BB_1449
+[32mVERIFY[0m BB_729: BB_729->BB_698
+[32mVERIFY[0m BB_736: BB_736->BB_698
+[32mVERIFY[0m BB_738: BB_738->BB_739
+[32mVERIFY[0m BB_739: BB_739->BB_774 BB_739->BB_740 BB_740->BB_773 BB_740->BB_741
+[32mVERIFY[0m BB_741: BB_741->BB_774 BB_741->BB_742 BB_742->BB_749 BB_742->BB_743
+[32mVERIFY[0m BB_743: BB_743->BB_749 BB_743->BB_744 BB_744->BB_782 BB_744->BB_745
+[32mVERIFY[0m BB_745: BB_745->BB_749 BB_745->BB_746
+[32mVERIFY[0m BB_746: BB_746->BB_749 BB_746->BB_747
+[32mVERIFY[0m BB_747: BB_747->BB_749 BB_747->BB_748
+[32mVERIFY[0m BB_748: BB_748->BB_749
+[32mVERIFY[0m BB_749: BB_749->BB_716 BB_716->BB_718 BB_716->BB_717 BB_749->BB_750 BB_750->BB_752 BB_750->BB_751
+[32mVERIFY[0m BB_751: BB_751->BB_752
+[32mVERIFY[0m BB_752: BB_752->BB_758 BB_752->BB_753 BB_753->BB_768 BB_768->BB_769 BB_753->BB_754
+[32mVERIFY[0m BB_754: BB_754->BB_758 BB_754->BB_755
+[32mVERIFY[0m BB_755: BB_755->BB_767 BB_767->BB_724 BB_724->BB_725 BB_755->BB_756 BB_756->BB_758 BB_756->BB_757
+[32mVERIFY[0m BB_757: BB_757->BB_767 BB_767->BB_724 BB_724->BB_725 BB_757->BB_758
+[32mVERIFY[0m BB_758: BB_758->BB_767 BB_767->BB_724 BB_724->BB_725 BB_758->BB_759 BB_759->BB_687
+[32mVERIFY[0m BB_761: BB_761->BB_724 BB_724->BB_725 BB_761->BB_762
+[32mVERIFY[0m BB_762: BB_762->BB_724 BB_724->BB_725 BB_762->BB_763 BB_763->BB_723 BB_763->BB_764
+[32mVERIFY[0m BB_764: BB_764->BB_724 BB_724->BB_725
+[32mVERIFY[0m BB_765: BB_765->BB_724 BB_724->BB_725 BB_765->BB_766
+[32mVERIFY[0m BB_766: BB_766->BB_725
+[32mVERIFY[0m BB_769: BB_769->BB_767 BB_767->BB_724 BB_724->BB_725 BB_769->BB_770
+[32mVERIFY[0m BB_770: BB_770->BB_767 BB_767->BB_724 BB_724->BB_725 BB_770->BB_771
+[32mVERIFY[0m BB_771: BB_771->BB_767 BB_767->BB_724 BB_724->BB_725 BB_771->BB_772 BB_772->BB_757
+[32mVERIFY[0m BB_773: BB_773->BB_774
+[32mVERIFY[0m BB_774: BB_774->BB_778 BB_778->BB_783 BB_783->BB_769 BB_778->BB_779 BB_779->BB_759 BB_759->BB_687 BB_779->BB_780 BB_780->BB_755 BB_774->BB_775 BB_775->BB_760 BB_760->BB_761 BB_775->BB_776 BB_776->BB_766 BB_776->BB_777 BB_777->BB_721
+[32mVERIFY[0m BB_782: BB_782->BB_749
+[32mVERIFY[0m BB_786: BB_786->BB_786 BB_786->BB_787 BB_787->BB_789 BB_787->BB_788
+[32mVERIFY[0m BB_788: BB_788->BB_802 BB_802->BB_873 BB_873->BB_874 BB_874->BB_864 BB_802->BB_803 BB_803->indirect BB_788->BB_789
+[32mVERIFY[0m BB_789: BB_789->BB_785 BB_785->BB_786 BB_789->BB_790 BB_790->BB_791
+[32mVERIFY[0m BB_791: BB_791->BB_795 BB_795->BB_792 BB_795->BB_796 BB_796->BB_846 BB_846->BB_801 BB_796->BB_797 BB_797->BB_798
+[32mVERIFY[0m BB_792: BB_792->BB_794 BB_794->BB_804 BB_804->BB_839 BB_839->BB_841 BB_841->BB_842 BB_839->BB_840 BB_804->BB_805 BB_794->BB_795 BB_795->BB_792 BB_795->BB_796 BB_796->BB_846 BB_846->BB_801 BB_796->BB_797 BB_797->BB_798 BB_792->BB_793
+[32mVERIFY[0m BB_793: BB_793->BB_794 BB_794->BB_804 BB_804->BB_839 BB_839->BB_841 BB_841->BB_842 BB_839->BB_840 BB_804->BB_805 BB_794->BB_795 BB_795->BB_792 BB_795->BB_796 BB_796->BB_846 BB_846->BB_801 BB_796->BB_797 BB_797->BB_798
+[32mVERIFY[0m BB_798: BB_798->BB_798 BB_798->BB_799 BB_799->BB_792 BB_799->BB_800 BB_800->BB_801
+[32mVERIFY[0m BB_801: BB_801->BB_792
+[32mVERIFY[0m BB_805: BB_805->BB_808 BB_808->BB_824 BB_824->BB_825 BB_808->BB_809 BB_809->BB_871 BB_871->BB_814 BB_809->BB_810 BB_810->BB_811 BB_805->BB_806
+[32mVERIFY[0m BB_806: BB_806->BB_808 BB_808->BB_824 BB_824->BB_825 BB_808->BB_809 BB_809->BB_871 BB_871->BB_814 BB_809->BB_810 BB_810->BB_811 BB_806->BB_807
+[32mVERIFY[0m BB_807: BB_807->BB_808 BB_808->BB_824 BB_824->BB_825 BB_808->BB_809 BB_809->BB_871 BB_871->BB_814 BB_809->BB_810 BB_810->BB_811
+[32mVERIFY[0m BB_811: BB_811->BB_811 BB_811->BB_812 BB_812->BB_815 BB_812->BB_813 BB_813->BB_814
+[32mVERIFY[0m BB_814: BB_814->BB_815
+[32mVERIFY[0m BB_815: BB_815->BB_816
+[32mVERIFY[0m BB_816: BB_816->BB_845 BB_845->BB_791 BB_816->BB_817 BB_817->BB_847 BB_847->BB_822 BB_817->BB_818 BB_818->BB_819
+[32mVERIFY[0m BB_819: BB_819->BB_819 BB_819->BB_820 BB_820->BB_823 BB_823->BB_816 BB_820->BB_821 BB_821->BB_822
+[32mVERIFY[0m BB_822: BB_822->BB_823 BB_823->BB_816
+[32mVERIFY[0m BB_825: BB_825->BB_849 BB_849->BB_856 BB_856->BB_830 BB_856->BB_857 BB_857->BB_858 BB_849->BB_850 BB_850->BB_872 BB_872->BB_855 BB_850->BB_851 BB_851->BB_852 BB_825->BB_826 BB_826->BB_828 BB_826->BB_827
+[32mVERIFY[0m BB_827: BB_827->BB_829 BB_827->BB_828
+[32mVERIFY[0m BB_828: BB_828->BB_829
+[32mVERIFY[0m BB_829: BB_829->BB_848 BB_848->BB_825 BB_829->BB_830
+[32mVERIFY[0m BB_830: BB_830->BB_831
+[32mVERIFY[0m BB_831: BB_831->BB_802 BB_802->BB_873 BB_873->BB_874 BB_874->BB_864 BB_802->BB_803 BB_803->indirect BB_831->BB_832 BB_832->BB_867 BB_867->BB_837 BB_832->BB_833 BB_833->BB_834
+[32mVERIFY[0m BB_834: BB_834->BB_834 BB_834->BB_835 BB_835->BB_838 BB_838->BB_831 BB_835->BB_836 BB_836->BB_837
+[32mVERIFY[0m BB_837: BB_837->BB_838 BB_838->BB_831
+[32mVERIFY[0m BB_840: BB_840->BB_868 BB_868->BB_869 BB_840->BB_841 BB_841->BB_842
+[32mVERIFY[0m BB_842: BB_842->BB_842 BB_842->BB_843 BB_843->BB_844
+[32mVERIFY[0m BB_844: BB_844->BB_805
+[32mVERIFY[0m BB_852: BB_852->BB_852 BB_852->BB_853 BB_853->BB_856 BB_856->BB_830 BB_856->BB_857 BB_857->BB_858 BB_853->BB_854 BB_854->BB_855
+[32mVERIFY[0m BB_855: BB_855->BB_856 BB_856->BB_830 BB_856->BB_857 BB_857->BB_858
+[32mVERIFY[0m BB_858: BB_858->BB_865 BB_858->BB_859 BB_859->BB_874 BB_874->BB_864 BB_859->BB_860 BB_860->BB_861
+[32mVERIFY[0m BB_861: BB_861->BB_861 BB_861->BB_862 BB_862->BB_865 BB_862->BB_863 BB_863->BB_864
+[32mVERIFY[0m BB_864: BB_864->BB_865
+[32mVERIFY[0m BB_865: BB_865->BB_858 BB_865->BB_866 BB_866->BB_830
+[32mVERIFY[0m BB_869: BB_869->BB_869 BB_869->BB_870 BB_870->BB_844
+[32mVERIFY[0m BB_875: BB_875->BB_891 BB_891->BB_1449 BB_875->BB_876 BB_876->BB_877 BB_877->BB_887 BB_877->BB_878
+[32mVERIFY[0m BB_878: BB_878->BB_878 BB_878->BB_879 BB_879->BB_880 BB_880->BB_889 BB_880->BB_881
+[32mVERIFY[0m BB_881: BB_881->BB_881 BB_881->BB_882 BB_882->BB_883
+[32mVERIFY[0m BB_883: BB_883->BB_877 BB_877->BB_887 BB_877->BB_878 BB_883->BB_884 BB_884->BB_885
+[32mVERIFY[0m BB_885: BB_885->BB_885 BB_885->BB_886 BB_886->BB_1449
+[32mVERIFY[0m BB_887: BB_887->BB_887 BB_887->BB_888 BB_888->BB_880 BB_880->BB_889 BB_880->BB_881
+[32mVERIFY[0m BB_889: BB_889->BB_889 BB_889->BB_890 BB_890->BB_883
+[32mVERIFY[0m BB_892: BB_892->BB_893
+[32mVERIFY[0m BB_893: BB_893->BB_893 BB_893->BB_894 BB_894->BB_902 BB_894->BB_895 BB_895->BB_896
+[32mVERIFY[0m BB_896: BB_896->BB_897
+[32mVERIFY[0m BB_897: BB_897->BB_897 BB_897->BB_898 BB_898->BB_899
+[32mVERIFY[0m BB_899: BB_899->BB_899 BB_899->BB_900 BB_900->BB_902 BB_900->BB_901 BB_901->BB_896
+[32mVERIFY[0m BB_902: BB_902->BB_1449
+[32mVERIFY[0m BB_903: BB_903->BB_904
+[32mVERIFY[0m BB_904: BB_904->BB_907 BB_904->BB_905
+[32mVERIFY[0m BB_905: BB_905->BB_907 BB_905->BB_906
+[32mVERIFY[0m BB_906: BB_906->BB_907
+[32mVERIFY[0m BB_907: BB_907->BB_910 BB_907->BB_908
+[32mVERIFY[0m BB_908: BB_908->BB_910 BB_908->BB_909
+[32mVERIFY[0m BB_909: BB_909->BB_910
+[32mVERIFY[0m BB_910: BB_910->BB_913 BB_910->BB_911
+[32mVERIFY[0m BB_911: BB_911->BB_913 BB_911->BB_912
+[32mVERIFY[0m BB_912: BB_912->BB_913
+[32mVERIFY[0m BB_913: BB_913->BB_916 BB_913->BB_914
+[32mVERIFY[0m BB_914: BB_914->BB_916 BB_914->BB_915
+[32mVERIFY[0m BB_915: BB_915->BB_916
+[32mVERIFY[0m BB_916: BB_916->BB_904 BB_916->BB_917 BB_917->BB_924 BB_924->BB_920 BB_917->BB_918 BB_918->BB_923 BB_918->BB_919
+[32mVERIFY[0m BB_919: BB_919->BB_920
+[32mVERIFY[0m BB_920: BB_920->BB_925 BB_925->indirect BB_920->BB_921 BB_921->BB_926 BB_921->BB_922
+[32mVERIFY[0m BB_922: BB_922->indirect
+[32mVERIFY[0m BB_923: BB_923->BB_920
+[32mVERIFY[0m BB_926: BB_926->indirect
+[32mVERIFY[0m BB_927: BB_927->BB_936 BB_936->BB_943 BB_943->BB_944 BB_936->BB_937 BB_937->indirect BB_927->BB_928 BB_928->BB_931 BB_931->BB_938 BB_938->BB_941 BB_941->BB_940 BB_940->BB_933 BB_941->BB_942 BB_938->BB_939 BB_931->BB_932
+[32mVERIFY[0m BB_930: BB_930->BB_936 BB_936->BB_943 BB_943->BB_944 BB_936->BB_937 BB_937->indirect BB_930->BB_931 BB_931->BB_938 BB_938->BB_941 BB_941->BB_940 BB_940->BB_933 BB_941->BB_942 BB_938->BB_939 BB_931->BB_932
+[32mVERIFY[0m BB_932: BB_932->BB_933
+[32mVERIFY[0m BB_933: BB_933->BB_929 BB_929->BB_935 BB_935->BB_931 BB_931->BB_938 BB_938->BB_941 BB_941->BB_940 BB_940->BB_933 BB_941->BB_942 BB_938->BB_939 BB_931->BB_932 BB_935->BB_936 BB_936->BB_943 BB_943->BB_944 BB_936->BB_937 BB_937->indirect BB_929->BB_930 BB_933->BB_934
+[32mVERIFY[0m BB_934: BB_934->BB_930 BB_934->BB_935 BB_935->BB_931 BB_931->BB_938 BB_938->BB_941 BB_941->BB_940 BB_940->BB_933 BB_941->BB_942 BB_938->BB_939 BB_931->BB_932 BB_935->BB_936 BB_936->BB_943 BB_943->BB_944 BB_936->BB_937 BB_937->indirect
+[32mVERIFY[0m BB_939: BB_939->BB_942 BB_939->BB_940 BB_940->BB_933
+[32mVERIFY[0m BB_942: BB_942->BB_933
+[32mVERIFY[0m BB_944: BB_944->BB_945
+[32mVERIFY[0m BB_945: BB_945->BB_951 BB_951->BB_954 BB_954->BB_955 BB_955->BB_961 BB_955->BB_956 BB_951->BB_952 BB_952->BB_947 BB_947->BB_948 BB_945->BB_946
+[32mVERIFY[0m BB_946: BB_946->BB_953 BB_953->BB_950 BB_950->BB_945 BB_946->BB_947 BB_947->BB_948
+[32mVERIFY[0m BB_948: BB_948->BB_948 BB_948->BB_949 BB_949->BB_998 BB_998->BB_955 BB_955->BB_961 BB_955->BB_956 BB_949->BB_950 BB_950->BB_945
+[32mVERIFY[0m BB_956: BB_956->BB_961 BB_956->BB_957 BB_957->BB_958
+[32mVERIFY[0m BB_958: BB_958->BB_959
+[32mVERIFY[0m BB_959: BB_959->BB_959 BB_959->BB_960 BB_960->BB_958 BB_960->BB_961
+[32mVERIFY[0m BB_961: BB_961->BB_999 BB_999->BB_963 BB_999->BB_1000 BB_1000->BB_1002 BB_1000->BB_1001 BB_1001->BB_970 BB_961->BB_962
+[32mVERIFY[0m BB_962: BB_962->BB_1000 BB_1000->BB_1002 BB_1000->BB_1001 BB_1001->BB_970 BB_962->BB_963
+[32mVERIFY[0m BB_963: BB_963->BB_964
+[32mVERIFY[0m BB_964: BB_964->BB_964 BB_964->BB_965 BB_965->BB_1002 BB_965->BB_966
+[32mVERIFY[0m BB_966: BB_966->BB_967
+[32mVERIFY[0m BB_967: BB_967->BB_967 BB_967->BB_968 BB_968->BB_966 BB_968->BB_969 BB_969->BB_970
+[32mVERIFY[0m BB_970: BB_970->BB_971
+[32mVERIFY[0m BB_971: BB_971->BB_996 BB_996->BB_984 BB_996->BB_997 BB_997->BB_973 BB_971->BB_972
+[32mVERIFY[0m BB_972: BB_972->BB_972 BB_972->BB_973
+[32mVERIFY[0m BB_973: BB_973->BB_974
+[32mVERIFY[0m BB_974: BB_974->BB_982 BB_974->BB_975 BB_975->BB_988 BB_988->BB_995 BB_995->BB_993 BB_988->BB_989 BB_989->BB_990 BB_975->BB_976 BB_976->BB_994 BB_994->BB_981 BB_976->BB_977 BB_977->BB_978
+[32mVERIFY[0m BB_978: BB_978->BB_978 BB_978->BB_979 BB_979->BB_982 BB_979->BB_980 BB_980->BB_981
+[32mVERIFY[0m BB_981: BB_981->BB_982
+[32mVERIFY[0m BB_982: BB_982->BB_974 BB_982->BB_983 BB_983->BB_984
+[32mVERIFY[0m BB_984: BB_984->BB_971 BB_984->BB_985 BB_985->BB_986
+[32mVERIFY[0m BB_986: BB_986->BB_1004 BB_1004->BB_1005 BB_986->BB_987 BB_987->indirect
+[32mVERIFY[0m BB_990: BB_990->BB_990 BB_990->BB_991 BB_991->BB_982 BB_991->BB_992 BB_992->BB_993
+[32mVERIFY[0m BB_993: BB_993->BB_982
+[32mVERIFY[0m BB_1002: BB_1002->BB_986 BB_1002->BB_1003 BB_1003->BB_970
+[32mVERIFY[0m BB_1005: BB_1005->BB_1050 BB_1050->BB_1013 BB_1050->BB_1051 BB_1051->BB_1014 BB_1005->BB_1006
+[32mVERIFY[0m BB_1006: BB_1006->BB_1006 BB_1006->BB_1007 BB_1007->BB_1051 BB_1051->BB_1014 BB_1007->BB_1008 BB_1008->BB_1009
+[32mVERIFY[0m BB_1009: BB_1009->BB_1037 BB_1009->BB_1010 BB_1010->BB_1011
+[32mVERIFY[0m BB_1011: BB_1011->BB_1011 BB_1011->BB_1012 BB_1012->BB_1009 BB_1012->BB_1013
+[32mVERIFY[0m BB_1013: BB_1013->BB_1046 BB_1013->BB_1014
+[32mVERIFY[0m BB_1014: BB_1014->BB_1015 BB_1015->BB_1047 BB_1047->BB_1052 BB_1047->BB_1048 BB_1015->BB_1016 BB_1016->BB_1017 BB_1017->BB_1018 BB_1018->BB_1024 BB_1018->BB_1019 BB_1019->BB_1041 BB_1019->BB_1020
+[32mVERIFY[0m BB_1020: BB_1020->BB_1041 BB_1020->BB_1021 BB_1021->BB_1022
+[32mVERIFY[0m BB_1022: BB_1022->BB_1018 BB_1018->BB_1024 BB_1018->BB_1019 BB_1019->BB_1041 BB_1019->BB_1020 BB_1022->BB_1023
+[32mVERIFY[0m BB_1023: BB_1023->BB_1019 BB_1019->BB_1041 BB_1019->BB_1020 BB_1023->BB_1024
+[32mVERIFY[0m BB_1024: BB_1024->BB_1017 BB_1017->BB_1018 BB_1018->BB_1024 BB_1018->BB_1019 BB_1019->BB_1041 BB_1019->BB_1020 BB_1024->BB_1025
+[32mVERIFY[0m BB_1025: BB_1025->BB_1026
+[32mVERIFY[0m BB_1026: BB_1026->BB_1027
+[32mVERIFY[0m BB_1027: BB_1027->BB_1029 BB_1027->BB_1028
+[32mVERIFY[0m BB_1028: BB_1028->BB_1030 BB_1030->BB_1042 BB_1030->BB_1031 BB_1028->BB_1029
+[32mVERIFY[0m BB_1029: BB_1029->BB_1030 BB_1030->BB_1042 BB_1030->BB_1031
+[32mVERIFY[0m BB_1031: BB_1031->BB_1044 BB_1031->BB_1032 BB_1032->BB_1028 BB_1032->BB_1033
+[32mVERIFY[0m BB_1033: BB_1033->BB_1029
+[32mVERIFY[0m BB_1035: BB_1035->BB_1036 BB_1036->BB_1013 BB_1036->BB_1037
+[32mVERIFY[0m BB_1037: BB_1037->BB_1010 BB_1010->BB_1011 BB_1037->BB_1038 BB_1038->BB_1039
+[32mVERIFY[0m BB_1039: BB_1039->BB_1039 BB_1039->BB_1040 BB_1040->BB_1034 BB_1034->BB_1036 BB_1036->BB_1013 BB_1036->BB_1037 BB_1034->BB_1035
+[32mVERIFY[0m BB_1041: BB_1041->BB_1022
+[32mVERIFY[0m BB_1042: BB_1042->BB_1044 BB_1042->BB_1043
+[32mVERIFY[0m BB_1043: BB_1043->BB_1027
+[32mVERIFY[0m BB_1044: BB_1044->BB_1026 BB_1044->BB_1045 BB_1045->BB_1015 BB_1015->BB_1047 BB_1047->BB_1052 BB_1047->BB_1048 BB_1015->BB_1016 BB_1016->BB_1017 BB_1017->BB_1018 BB_1018->BB_1024 BB_1018->BB_1019 BB_1019->BB_1041 BB_1019->BB_1020 BB_1045->BB_1046
+[32mVERIFY[0m BB_1046: BB_1046->BB_1449
+[32mVERIFY[0m BB_1048: BB_1048->BB_1048 BB_1048->BB_1049 BB_1049->BB_1046
+[32mVERIFY[0m BB_1052: BB_1052->BB_1026
+[32mVERIFY[0m BB_1053: BB_1053->BB_1059 BB_1053->BB_1054 BB_1054->BB_1057
+[32mVERIFY[0m BB_1055: BB_1055->BB_1060 BB_1060->BB_1061 BB_1055->BB_1056
+[32mVERIFY[0m BB_1056: BB_1056->BB_1066 BB_1056->BB_1057
+[32mVERIFY[0m BB_1057: BB_1057->BB_1055 BB_1057->BB_1058
+[32mVERIFY[0m BB_1058: BB_1058->BB_1055
+[32mVERIFY[0m BB_1059: BB_1059->BB_1067 BB_1059->BB_1060 BB_1060->BB_1061
+[32mVERIFY[0m BB_1061: BB_1061->BB_1061 BB_1061->BB_1062 BB_1062->BB_1064 BB_1064->BB_1068 BB_1068->BB_1069 BB_1064->BB_1065 BB_1065->indirect BB_1062->BB_1063
+[32mVERIFY[0m BB_1063: BB_1063->BB_1064 BB_1064->BB_1068 BB_1068->BB_1069 BB_1064->BB_1065 BB_1065->indirect
+[32mVERIFY[0m BB_1066: BB_1066->BB_1057
+[32mVERIFY[0m BB_1067: BB_1067->BB_1060 BB_1060->BB_1061
+[32mVERIFY[0m BB_1069: BB_1069->BB_1075 BB_1069->BB_1070 BB_1070->BB_1073
+[32mVERIFY[0m BB_1071: BB_1071->BB_1076 BB_1076->BB_1077 BB_1071->BB_1072 BB_1072->BB_1073
+[32mVERIFY[0m BB_1073: BB_1073->BB_1071 BB_1073->BB_1074
+[32mVERIFY[0m BB_1074: BB_1074->BB_1071
+[32mVERIFY[0m BB_1075: BB_1075->BB_1082 BB_1075->BB_1076 BB_1076->BB_1077
+[32mVERIFY[0m BB_1077: BB_1077->BB_1077 BB_1077->BB_1078 BB_1078->BB_1080 BB_1080->BB_1083 BB_1083->BB_1084 BB_1080->BB_1081 BB_1081->indirect BB_1078->BB_1079
+[32mVERIFY[0m BB_1079: BB_1079->BB_1080 BB_1080->BB_1083 BB_1083->BB_1084 BB_1080->BB_1081 BB_1081->indirect
+[32mVERIFY[0m BB_1082: BB_1082->BB_1076 BB_1076->BB_1077
+[32mVERIFY[0m BB_1084: BB_1084->BB_1091 BB_1084->BB_1085
+[32mVERIFY[0m BB_1085: BB_1085->BB_1103 BB_1085->BB_1086 BB_1086->BB_1089
+[32mVERIFY[0m BB_1087: BB_1087->BB_1093 BB_1093->BB_1096 BB_1087->BB_1088 BB_1088->BB_1089
+[32mVERIFY[0m BB_1089: BB_1089->BB_1087 BB_1089->BB_1090
+[32mVERIFY[0m BB_1090: BB_1090->BB_1087
+[32mVERIFY[0m BB_1091: BB_1091->BB_1104 BB_1091->BB_1092
+[32mVERIFY[0m BB_1092: BB_1092->BB_1102 BB_1092->BB_1093 BB_1093->BB_1096
+[32mVERIFY[0m BB_1095: BB_1095->BB_1098 BB_1098->BB_1100 BB_1100->BB_1105 BB_1105->BB_1106 BB_1100->BB_1101 BB_1101->indirect BB_1098->BB_1099 BB_1095->BB_1096
+[32mVERIFY[0m BB_1096: BB_1096->BB_1094 BB_1094->BB_1095 BB_1096->BB_1097
+[32mVERIFY[0m BB_1097: BB_1097->BB_1095
+[32mVERIFY[0m BB_1099: BB_1099->BB_1100 BB_1100->BB_1105 BB_1105->BB_1106 BB_1100->BB_1101 BB_1101->indirect
+[32mVERIFY[0m BB_1102: BB_1102->BB_1093 BB_1093->BB_1096
+[32mVERIFY[0m BB_1103: BB_1103->BB_1086 BB_1086->BB_1089
+[32mVERIFY[0m BB_1104: BB_1104->BB_1092
+[32mVERIFY[0m BB_1106: BB_1106->BB_1126 BB_1106->BB_1107
+[32mVERIFY[0m BB_1107: BB_1107->BB_1125 BB_1107->BB_1108
+[32mVERIFY[0m BB_1108: BB_1108->BB_1127 BB_1108->BB_1109
+[32mVERIFY[0m BB_1109: BB_1109->BB_1114 BB_1109->BB_1110 BB_1110->BB_1112
+[32mVERIFY[0m BB_1112: BB_1112->BB_1111 BB_1111->BB_1129 BB_1129->BB_1114 BB_1111->BB_1112 BB_1112->BB_1113
+[32mVERIFY[0m BB_1113: BB_1113->BB_1114
+[32mVERIFY[0m BB_1114: BB_1114->BB_1128 BB_1114->BB_1115 BB_1115->BB_1117
+[32mVERIFY[0m BB_1117: BB_1117->BB_1116 BB_1116->BB_1117 BB_1117->BB_1118 BB_1118->BB_1124 BB_1124->BB_1120 BB_1118->BB_1119
+[32mVERIFY[0m BB_1119: BB_1119->BB_1120
+[32mVERIFY[0m BB_1120: BB_1120->BB_1122 BB_1122->BB_1130 BB_1130->BB_1131 BB_1122->BB_1123 BB_1123->indirect BB_1120->BB_1121
+[32mVERIFY[0m BB_1121: BB_1121->BB_1122 BB_1122->BB_1130 BB_1130->BB_1131 BB_1122->BB_1123 BB_1123->indirect
+[32mVERIFY[0m BB_1125: BB_1125->BB_1108
+[32mVERIFY[0m BB_1126: BB_1126->BB_1107
+[32mVERIFY[0m BB_1127: BB_1127->BB_1109
+[32mVERIFY[0m BB_1128: BB_1128->BB_1115 BB_1115->BB_1117
+[32mVERIFY[0m BB_1131: BB_1131->BB_1139 BB_1131->BB_1132 BB_1132->BB_1136
+[32mVERIFY[0m BB_1133: BB_1133->BB_1138 BB_1133->BB_1134
+[32mVERIFY[0m BB_1134: BB_1134->BB_1141 BB_1141->BB_1144 BB_1134->BB_1135 BB_1135->BB_1136
+[32mVERIFY[0m BB_1136: BB_1136->BB_1133 BB_1136->BB_1137
+[32mVERIFY[0m BB_1137: BB_1137->BB_1133
+[32mVERIFY[0m BB_1138: BB_1138->BB_1134
+[32mVERIFY[0m BB_1139: BB_1139->BB_1151 BB_1139->BB_1140
+[32mVERIFY[0m BB_1140: BB_1140->BB_1150 BB_1140->BB_1141 BB_1141->BB_1144
+[32mVERIFY[0m BB_1143: BB_1143->BB_1146 BB_1146->BB_1148 BB_1148->BB_1152 BB_1152->BB_1153 BB_1148->BB_1149 BB_1149->indirect BB_1146->BB_1147 BB_1143->BB_1144
+[32mVERIFY[0m BB_1144: BB_1144->BB_1142 BB_1142->BB_1143 BB_1144->BB_1145
+[32mVERIFY[0m BB_1145: BB_1145->BB_1143
+[32mVERIFY[0m BB_1147: BB_1147->BB_1148 BB_1148->BB_1152 BB_1152->BB_1153 BB_1148->BB_1149 BB_1149->indirect
+[32mVERIFY[0m BB_1150: BB_1150->BB_1141 BB_1141->BB_1144
+[32mVERIFY[0m BB_1151: BB_1151->BB_1140
+[32mVERIFY[0m BB_1153: BB_1153->BB_1159 BB_1153->BB_1154 BB_1154->BB_1157
+[32mVERIFY[0m BB_1155: BB_1155->BB_1160 BB_1160->BB_1161 BB_1155->BB_1156 BB_1156->BB_1157
+[32mVERIFY[0m BB_1157: BB_1157->BB_1155 BB_1157->BB_1158
+[32mVERIFY[0m BB_1158: BB_1158->BB_1155
+[32mVERIFY[0m BB_1159: BB_1159->BB_1169 BB_1159->BB_1160 BB_1160->BB_1161
+[32mVERIFY[0m BB_1161: BB_1161->BB_1161 BB_1161->BB_1162 BB_1162->BB_1168 BB_1168->BB_1164 BB_1162->BB_1163
+[32mVERIFY[0m BB_1163: BB_1163->BB_1164
+[32mVERIFY[0m BB_1164: BB_1164->BB_1166 BB_1166->BB_1170 BB_1170->BB_1171 BB_1166->BB_1167 BB_1167->indirect BB_1164->BB_1165
+[32mVERIFY[0m BB_1165: BB_1165->BB_1166 BB_1166->BB_1170 BB_1170->BB_1171 BB_1166->BB_1167 BB_1167->indirect
+[32mVERIFY[0m BB_1169: BB_1169->BB_1160 BB_1160->BB_1161
+[32mVERIFY[0m BB_1171: BB_1171->BB_1172
+[32mVERIFY[0m BB_1172: BB_1172->BB_1172 BB_1172->BB_1173 BB_1173->BB_1174
+[32mVERIFY[0m BB_1174: BB_1174->BB_1174 BB_1174->BB_1175 BB_1175->BB_1181 BB_1175->BB_1176 BB_1176->BB_1179 BB_1176->BB_1177 BB_1177->BB_1261
+[32mVERIFY[0m BB_1179: BB_1179->BB_1178 BB_1178->BB_1258 BB_1258->BB_1181 BB_1178->BB_1179 BB_1179->BB_1180
+[32mVERIFY[0m BB_1180: BB_1180->BB_1181
+[32mVERIFY[0m BB_1181: BB_1181->BB_1187 BB_1181->BB_1182 BB_1182->BB_1185 BB_1182->BB_1183 BB_1183->BB_1263
+[32mVERIFY[0m BB_1185: BB_1185->BB_1184 BB_1184->BB_1257 BB_1257->BB_1187 BB_1184->BB_1185 BB_1185->BB_1186
+[32mVERIFY[0m BB_1186: BB_1186->BB_1187
+[32mVERIFY[0m BB_1187: BB_1187->BB_1188
+[32mVERIFY[0m BB_1188: BB_1188->BB_1193 BB_1188->BB_1189 BB_1189->BB_1192 BB_1189->BB_1190 BB_1190->BB_1243
+[32mVERIFY[0m BB_1192: BB_1192->BB_1191 BB_1191->BB_1240 BB_1191->BB_1192 BB_1192->BB_1193
+[32mVERIFY[0m BB_1193: BB_1193->BB_1198 BB_1193->BB_1194 BB_1194->BB_1197 BB_1194->BB_1195 BB_1195->BB_1242
+[32mVERIFY[0m BB_1197: BB_1197->BB_1196 BB_1196->BB_1241 BB_1196->BB_1197 BB_1197->BB_1198
+[32mVERIFY[0m BB_1198: BB_1198->BB_1188 BB_1198->BB_1199 BB_1199->BB_1205 BB_1199->BB_1200 BB_1200->BB_1203 BB_1200->BB_1201 BB_1201->BB_1264
+[32mVERIFY[0m BB_1203: BB_1203->BB_1202 BB_1202->BB_1259 BB_1259->BB_1205 BB_1202->BB_1203 BB_1203->BB_1204
+[32mVERIFY[0m BB_1204: BB_1204->BB_1205
+[32mVERIFY[0m BB_1205: BB_1205->BB_1211 BB_1205->BB_1206 BB_1206->BB_1209 BB_1206->BB_1207 BB_1207->BB_1262
+[32mVERIFY[0m BB_1209: BB_1209->BB_1208 BB_1208->BB_1256 BB_1256->BB_1211 BB_1208->BB_1209 BB_1209->BB_1210
+[32mVERIFY[0m BB_1210: BB_1210->BB_1211
+[32mVERIFY[0m BB_1211: BB_1211->BB_1255 BB_1211->BB_1212
+[32mVERIFY[0m BB_1212: BB_1212->BB_1254 BB_1212->BB_1213
+[32mVERIFY[0m BB_1213: BB_1213->BB_1253 BB_1213->BB_1214 BB_1214->BB_1217 BB_1214->BB_1215 BB_1215->BB_1216
+[32mVERIFY[0m BB_1216: BB_1216->BB_1216 BB_1216->BB_1217
+[32mVERIFY[0m BB_1217: BB_1217->BB_1228 BB_1217->BB_1218 BB_1218->BB_1219
+[32mVERIFY[0m BB_1219: BB_1219->BB_1226 BB_1219->BB_1220 BB_1220->BB_1244 BB_1220->BB_1221 BB_1221->BB_1222
+[32mVERIFY[0m BB_1222: BB_1222->BB_1222 BB_1222->BB_1223 BB_1223->BB_1224
+[32mVERIFY[0m BB_1224: BB_1224->BB_1224 BB_1224->BB_1225 BB_1225->BB_1221 BB_1221->BB_1222 BB_1225->BB_1226
+[32mVERIFY[0m BB_1226: BB_1226->BB_1260 BB_1260->BB_1228 BB_1226->BB_1227
+[32mVERIFY[0m BB_1227: BB_1227->BB_1219 BB_1227->BB_1228
+[32mVERIFY[0m BB_1228: BB_1228->BB_1229
+[32mVERIFY[0m BB_1229: BB_1229->BB_1236 BB_1229->BB_1230 BB_1230->BB_1246 BB_1230->BB_1231 BB_1231->BB_1232
+[32mVERIFY[0m BB_1232: BB_1232->BB_1232 BB_1232->BB_1233 BB_1233->BB_1234
+[32mVERIFY[0m BB_1234: BB_1234->BB_1234 BB_1234->BB_1235 BB_1235->BB_1231 BB_1231->BB_1232 BB_1235->BB_1236
+[32mVERIFY[0m BB_1236: BB_1236->BB_1248 BB_1248->BB_1238 BB_1236->BB_1237
+[32mVERIFY[0m BB_1237: BB_1237->BB_1238
+[32mVERIFY[0m BB_1238: BB_1238->BB_1249 BB_1249->BB_1251 BB_1251->BB_1265 BB_1265->BB_1266 BB_1251->BB_1252 BB_1252->indirect BB_1249->BB_1250 BB_1238->BB_1239 BB_1239->BB_1229
+[32mVERIFY[0m BB_1240: BB_1240->BB_1193
+[32mVERIFY[0m BB_1241: BB_1241->BB_1198
+[32mVERIFY[0m BB_1242: BB_1242->BB_1198
+[32mVERIFY[0m BB_1243: BB_1243->BB_1193
+[32mVERIFY[0m BB_1244: BB_1244->BB_1244 BB_1244->BB_1245 BB_1245->BB_1226
+[32mVERIFY[0m BB_1246: BB_1246->BB_1246 BB_1246->BB_1247 BB_1247->BB_1236
+[32mVERIFY[0m BB_1250: BB_1250->BB_1251 BB_1251->BB_1265 BB_1265->BB_1266 BB_1251->BB_1252 BB_1252->indirect
+[32mVERIFY[0m BB_1253: BB_1253->BB_1214 BB_1214->BB_1217 BB_1214->BB_1215 BB_1215->BB_1216
+[32mVERIFY[0m BB_1254: BB_1254->BB_1213
+[32mVERIFY[0m BB_1255: BB_1255->BB_1212
+[32mVERIFY[0m BB_1261: BB_1261->BB_1181
+[32mVERIFY[0m BB_1262: BB_1262->BB_1211
+[32mVERIFY[0m BB_1263: BB_1263->BB_1187
+[32mVERIFY[0m BB_1264: BB_1264->BB_1205
+[32mVERIFY[0m BB_1266: BB_1266->BB_1302 BB_1266->BB_1267
+[32mVERIFY[0m BB_1267: BB_1267->BB_1301 BB_1267->BB_1268
+[32mVERIFY[0m BB_1268: BB_1268->BB_1300 BB_1268->BB_1269
+[32mVERIFY[0m BB_1269: BB_1269->BB_1299 BB_1269->BB_1270
+[32mVERIFY[0m BB_1270: BB_1270->BB_1273
+[32mVERIFY[0m BB_1272: BB_1272->BB_1303 BB_1303->BB_1284 BB_1272->BB_1273
+[32mVERIFY[0m BB_1273: BB_1273->BB_1280 BB_1280->BB_1272 BB_1280->BB_1281 BB_1281->BB_1276 BB_1273->BB_1274 BB_1274->BB_1283 BB_1283->BB_1284 BB_1274->BB_1275
+[32mVERIFY[0m BB_1275: BB_1275->BB_1276
+[32mVERIFY[0m BB_1276: BB_1276->BB_1277
+[32mVERIFY[0m BB_1277: BB_1277->BB_1271 BB_1271->BB_1272 BB_1277->BB_1278 BB_1278->BB_1282 BB_1278->BB_1279 BB_1279->BB_1277
+[32mVERIFY[0m BB_1282: BB_1282->BB_1272
+[32mVERIFY[0m BB_1284: BB_1284->BB_1289 BB_1289->BB_1293 BB_1284->BB_1285 BB_1285->BB_1287
+[32mVERIFY[0m BB_1287: BB_1287->BB_1286 BB_1286->BB_1289 BB_1289->BB_1293 BB_1286->BB_1287 BB_1287->BB_1288
+[32mVERIFY[0m BB_1288: BB_1288->BB_1289 BB_1289->BB_1293
+[32mVERIFY[0m BB_1291: BB_1291->BB_1295 BB_1295->BB_1297 BB_1297->BB_1304 BB_1304->BB_1305 BB_1297->BB_1298 BB_1298->indirect BB_1295->BB_1296 BB_1291->BB_1292 BB_1292->BB_1293
+[32mVERIFY[0m BB_1293: BB_1293->BB_1290 BB_1290->BB_1291 BB_1293->BB_1294
+[32mVERIFY[0m BB_1294: BB_1294->BB_1291
+[32mVERIFY[0m BB_1296: BB_1296->BB_1297 BB_1297->BB_1304 BB_1304->BB_1305 BB_1297->BB_1298 BB_1298->indirect
+[32mVERIFY[0m BB_1299: BB_1299->BB_1270
+[32mVERIFY[0m BB_1300: BB_1300->BB_1269
+[32mVERIFY[0m BB_1301: BB_1301->BB_1268
+[32mVERIFY[0m BB_1302: BB_1302->BB_1267
+[32mVERIFY[0m BB_1305: BB_1305->BB_1342 BB_1342->BB_1316 BB_1316->BB_1317 BB_1317->BB_1321 BB_1321->BB_1324 BB_1317->BB_1318 BB_1318->BB_1320 BB_1305->BB_1306 BB_1306->BB_1340 BB_1306->BB_1307 BB_1307->BB_1341 BB_1307->BB_1308 BB_1308->BB_1326 BB_1326->BB_1310 BB_1308->BB_1309
+[32mVERIFY[0m BB_1309: BB_1309->BB_1339 BB_1309->BB_1310
+[32mVERIFY[0m BB_1310: BB_1310->BB_1311 BB_1311->BB_1332 BB_1332->BB_1335 BB_1335->BB_1333 BB_1335->BB_1336 BB_1311->BB_1312 BB_1312->BB_1314
+[32mVERIFY[0m BB_1314: BB_1314->BB_1313 BB_1313->BB_1331 BB_1331->BB_1332 BB_1332->BB_1335 BB_1335->BB_1333 BB_1335->BB_1336 BB_1313->BB_1314 BB_1314->BB_1315 BB_1315->BB_1316 BB_1316->BB_1317 BB_1317->BB_1321 BB_1321->BB_1324 BB_1317->BB_1318 BB_1318->BB_1320
+[32mVERIFY[0m BB_1319: BB_1319->BB_1321 BB_1321->BB_1324 BB_1319->BB_1320
+[32mVERIFY[0m BB_1320: BB_1320->BB_1319 BB_1320->BB_1321 BB_1321->BB_1324
+[32mVERIFY[0m BB_1323: BB_1323->BB_1327 BB_1327->BB_1329 BB_1329->BB_1343 BB_1343->BB_1344 BB_1329->BB_1330 BB_1330->indirect BB_1327->BB_1328 BB_1323->BB_1324
+[32mVERIFY[0m BB_1324: BB_1324->BB_1322 BB_1322->BB_1323 BB_1324->BB_1325
+[32mVERIFY[0m BB_1325: BB_1325->BB_1323
+[32mVERIFY[0m BB_1328: BB_1328->BB_1329 BB_1329->BB_1343 BB_1343->BB_1344 BB_1329->BB_1330 BB_1330->indirect
+[32mVERIFY[0m BB_1333: BB_1333->BB_1334
+[32mVERIFY[0m BB_1334: BB_1334->BB_1338 BB_1334->BB_1335 BB_1335->BB_1333 BB_1335->BB_1336
+[32mVERIFY[0m BB_1336: BB_1336->BB_1334 BB_1336->BB_1337
+[32mVERIFY[0m BB_1337: BB_1337->BB_1335 BB_1335->BB_1333 BB_1335->BB_1336 BB_1337->BB_1338
+[32mVERIFY[0m BB_1338: BB_1338->BB_1311 BB_1311->BB_1332 BB_1332->BB_1335 BB_1335->BB_1333 BB_1335->BB_1336 BB_1311->BB_1312 BB_1312->BB_1314 BB_1338->BB_1339
+[32mVERIFY[0m BB_1339: BB_1339->BB_1317 BB_1317->BB_1321 BB_1321->BB_1324 BB_1317->BB_1318 BB_1318->BB_1320
+[32mVERIFY[0m BB_1340: BB_1340->BB_1316 BB_1316->BB_1317 BB_1317->BB_1321 BB_1321->BB_1324 BB_1317->BB_1318 BB_1318->BB_1320
+[32mVERIFY[0m BB_1341: BB_1341->BB_1316 BB_1316->BB_1317 BB_1317->BB_1321 BB_1321->BB_1324 BB_1317->BB_1318 BB_1318->BB_1320
+[32mVERIFY[0m BB_1344: BB_1344->BB_1345
+[32mVERIFY[0m BB_1345: BB_1345->BB_1346 BB_1346->BB_1366 BB_1346->BB_1347
+[32mVERIFY[0m BB_1347: BB_1347->BB_1346 BB_1346->BB_1366 BB_1346->BB_1347 BB_1347->BB_1348 BB_1348->BB_1345 BB_1348->BB_1349 BB_1349->BB_1351
+[32mVERIFY[0m BB_1351: BB_1351->BB_1350 BB_1350->BB_1359 BB_1359->BB_1389 BB_1359->BB_1360 BB_1360->BB_1364 BB_1350->BB_1351 BB_1351->BB_1352 BB_1352->BB_1354 BB_1352->BB_1353
+[32mVERIFY[0m BB_1353: BB_1353->BB_1354
+[32mVERIFY[0m BB_1354: BB_1354->BB_1371 BB_1371->BB_1372 BB_1354->BB_1355 BB_1355->BB_1356
+[32mVERIFY[0m BB_1356: BB_1356->BB_1356 BB_1356->BB_1357 BB_1357->BB_1358
+[32mVERIFY[0m BB_1358: BB_1358->BB_1351 BB_1358->BB_1359 BB_1359->BB_1389 BB_1359->BB_1360 BB_1360->BB_1364
+[32mVERIFY[0m BB_1361: BB_1361->BB_1368 BB_1368->BB_1370 BB_1368->BB_1369 BB_1361->BB_1362
+[32mVERIFY[0m BB_1362: BB_1362->BB_1374 BB_1374->BB_1375 BB_1375->BB_1379 BB_1362->BB_1363 BB_1363->BB_1392 BB_1363->BB_1364
+[32mVERIFY[0m BB_1364: BB_1364->BB_1361 BB_1364->BB_1365
+[32mVERIFY[0m BB_1365: BB_1365->BB_1361
+[32mVERIFY[0m BB_1366: BB_1366->BB_1346 BB_1346->BB_1366 BB_1346->BB_1347 BB_1366->BB_1367
+[32mVERIFY[0m BB_1367: BB_1367->BB_1348 BB_1348->BB_1345 BB_1348->BB_1349 BB_1349->BB_1351
+[32mVERIFY[0m BB_1369: BB_1369->BB_1370
+[32mVERIFY[0m BB_1370: BB_1370->BB_1362
+[32mVERIFY[0m BB_1372: BB_1372->BB_1372 BB_1372->BB_1373 BB_1373->BB_1358
+[32mVERIFY[0m BB_1377: BB_1377->BB_1381 BB_1381->BB_1383 BB_1381->BB_1382 BB_1377->BB_1378 BB_1378->BB_1379
+[32mVERIFY[0m BB_1379: BB_1379->BB_1376 BB_1376->BB_1377 BB_1379->BB_1380
+[32mVERIFY[0m BB_1380: BB_1380->BB_1377
+[32mVERIFY[0m BB_1382: BB_1382->BB_1383
+[32mVERIFY[0m BB_1383: BB_1383->BB_1385 BB_1385->BB_1387 BB_1387->BB_1401 BB_1401->BB_1402 BB_1387->BB_1388 BB_1388->indirect BB_1385->BB_1386 BB_1383->BB_1384
+[32mVERIFY[0m BB_1384: BB_1384->BB_1385 BB_1385->BB_1387 BB_1387->BB_1401 BB_1401->BB_1402 BB_1387->BB_1388 BB_1388->indirect BB_1385->BB_1386
+[32mVERIFY[0m BB_1386: BB_1386->BB_1387 BB_1387->BB_1401 BB_1401->BB_1402 BB_1387->BB_1388 BB_1388->indirect
+[32mVERIFY[0m BB_1389: BB_1389->BB_1400 BB_1389->BB_1390
+[32mVERIFY[0m BB_1390: BB_1390->BB_1398 BB_1398->BB_1397 BB_1398->BB_1399 BB_1390->BB_1391
+[32mVERIFY[0m BB_1391: BB_1391->BB_1375 BB_1375->BB_1379
+[32mVERIFY[0m BB_1392: BB_1392->BB_1375 BB_1375->BB_1379 BB_1392->BB_1393 BB_1393->BB_1395 BB_1395->BB_1397 BB_1395->BB_1396 BB_1393->BB_1394
+[32mVERIFY[0m BB_1394: BB_1394->BB_1395 BB_1395->BB_1397 BB_1395->BB_1396
+[32mVERIFY[0m BB_1396: BB_1396->BB_1397
+[32mVERIFY[0m BB_1397: BB_1397->BB_1391
+[32mVERIFY[0m BB_1399: BB_1399->BB_1397
+[32mVERIFY[0m BB_1400: BB_1400->BB_1390
+[32mVERIFY[0m BB_1402: BB_1402->BB_1409 BB_1409->BB_1411 BB_1411->indirect BB_1409->BB_1410 BB_1402->BB_1403 BB_1403->BB_1407 BB_1403->BB_1404 BB_1404->BB_1406 BB_1404->BB_1405
+[32mVERIFY[0m BB_1405: BB_1405->BB_1405 BB_1405->BB_1406
+[32mVERIFY[0m BB_1406: BB_1406->BB_1407
+[32mVERIFY[0m BB_1407: BB_1407->BB_1411 BB_1411->indirect BB_1407->BB_1408
+[32mVERIFY[0m BB_1408: BB_1408->indirect
+[32mVERIFY[0m BB_1410: BB_1410->indirect
+[32mVERIFY[0m BB_1412: BB_1412->BB_1419 BB_1419->indirect BB_1412->BB_1413 BB_1413->BB_1415 BB_1415->BB_1414 BB_1415->BB_1416 BB_1416->BB_1418 BB_1416->BB_1417
+[32mVERIFY[0m BB_1414: BB_1414->BB_1419 BB_1419->indirect BB_1414->BB_1415 BB_1415->BB_1414 BB_1415->BB_1416 BB_1416->BB_1418 BB_1416->BB_1417
+[32mVERIFY[0m BB_1417: BB_1417->BB_1417 BB_1417->BB_1418
+[32mVERIFY[0m BB_1418: BB_1418->indirect
+[32mVERIFY[0m BB_1430: BB_1430->BB_1430 BB_1430->BB_1431 BB_1431->indirect
+[32mVERIFY[0m BB_1433: BB_1433->BB_3 BB_3->BB_390 BB_390->BB_363
+[32mVERIFY[0m BB_1434: BB_1434->indirect
+[32mVERIFY[0m BB_1435: BB_1435->indirect
+[32mVERIFY[0m BB_1436: BB_1436->BB_1440 BB_1440->indirect BB_1436->BB_1437 BB_1437->BB_1439 BB_1437->BB_1438
+[32mVERIFY[0m BB_1438: BB_1438->BB_1439
+[32mVERIFY[0m BB_1439: BB_1439->indirect
+[32mVERIFY[0m BB_1441: BB_1441->BB_1445 BB_1445->indirect BB_1441->BB_1442 BB_1442->BB_1444 BB_1442->BB_1443
+[32mVERIFY[0m BB_1443: BB_1443->indirect
+[32mVERIFY[0m BB_1444: BB_1444->indirect
+[32mVERIFY[0m BB_1446: BB_1446->BB_3 BB_3->BB_390 BB_390->BB_363
+[32mVERIFY[0m BB_1449: BB_1449->indirect
+[32mVERIFY[0m BB_1450: BB_1450->indirect
+[32mVERIFY[0m BB_1458: BB_1458->BB_1503 BB_1503->BB_1504 BB_1458->BB_1459
+[32mVERIFY[0m BB_1459: BB_1459->BB_1504 BB_1459->BB_1460 BB_1460->BB_1461
+[32mVERIFY[0m BB_1461: BB_1461->BB_1483 BB_1483->BB_1486 BB_1483->BB_1484 BB_1484->BB_1530 BB_1484->BB_1485 BB_1461->BB_1462
+[32mVERIFY[0m BB_1462: BB_1462->BB_1474 BB_1462->BB_1463
+[32mVERIFY[0m BB_1463: BB_1463->BB_1476 BB_1476->BB_1480 BB_1480->BB_1461 BB_1480->BB_1481 BB_1476->BB_1477 BB_1463->BB_1464 BB_1464->BB_1505 BB_1505->BB_1509 BB_1505->BB_1506 BB_1464->BB_1465 BB_1465->BB_1512 BB_1512->BB_1516 BB_1512->BB_1513 BB_1465->BB_1466
+[32mVERIFY[0m BB_1466: BB_1466->BB_1461 BB_1466->BB_1467 BB_1467->BB_1471 BB_1467->BB_1468
+[32mVERIFY[0m BB_1468: BB_1468->BB_1528 BB_1468->BB_1469
+[32mVERIFY[0m BB_1469: BB_1469->BB_1528 BB_1469->BB_1470
+[32mVERIFY[0m BB_1470: BB_1470->BB_1468 BB_1470->BB_1471
+[32mVERIFY[0m BB_1471: BB_1471->BB_1461 BB_1471->BB_1472
+[32mVERIFY[0m BB_1472: BB_1472->BB_1461 BB_1472->BB_1473
+[32mVERIFY[0m BB_1473: BB_1473->BB_1461
+[32mVERIFY[0m BB_1474: BB_1474->BB_1463 BB_1474->BB_1475 BB_1475->BB_1461
+[32mVERIFY[0m BB_1477: BB_1477->BB_1520 BB_1477->BB_1478
+[32mVERIFY[0m BB_1478: BB_1478->BB_1520 BB_1478->BB_1479
+[32mVERIFY[0m BB_1479: BB_1479->BB_1477 BB_1479->BB_1480 BB_1480->BB_1461 BB_1480->BB_1481
+[32mVERIFY[0m BB_1481: BB_1481->BB_1461 BB_1481->BB_1482 BB_1482->BB_1473
+[32mVERIFY[0m BB_1485: BB_1485->BB_1486
+[32mVERIFY[0m BB_1486: BB_1486->BB_1490 BB_1490->BB_1494 BB_1494->BB_1500 BB_1500->BB_1502 BB_1500->BB_1501 BB_1494->BB_1495 BB_1495->BB_1496 BB_1490->BB_1491 BB_1491->BB_1493 BB_1491->BB_1492 BB_1486->BB_1487 BB_1487->BB_1489 BB_1487->BB_1488
+[32mVERIFY[0m BB_1488: BB_1488->BB_1489
+[32mVERIFY[0m BB_1489: BB_1489->BB_1490 BB_1490->BB_1494 BB_1494->BB_1500 BB_1500->BB_1502 BB_1500->BB_1501 BB_1494->BB_1495 BB_1495->BB_1496 BB_1490->BB_1491 BB_1491->BB_1493 BB_1491->BB_1492
+[32mVERIFY[0m BB_1492: BB_1492->BB_1493
+[32mVERIFY[0m BB_1493: BB_1493->BB_1494 BB_1494->BB_1500 BB_1500->BB_1502 BB_1500->BB_1501 BB_1494->BB_1495 BB_1495->BB_1496
+[32mVERIFY[0m BB_1496: BB_1496->BB_1511 BB_1511->BB_1498 BB_1498->BB_1532 BB_1498->BB_1499 BB_1499->indirect BB_1496->BB_1497
+[32mVERIFY[0m BB_1497: BB_1497->BB_1498 BB_1498->BB_1532 BB_1498->BB_1499 BB_1499->indirect
+[32mVERIFY[0m BB_1501: BB_1501->BB_1502
+[32mVERIFY[0m BB_1502: BB_1502->BB_1495 BB_1495->BB_1496
+[32mVERIFY[0m BB_1504: BB_1504->BB_1496
+[32mVERIFY[0m BB_1506: BB_1506->BB_1522 BB_1506->BB_1507
+[32mVERIFY[0m BB_1507: BB_1507->BB_1522 BB_1507->BB_1508
+[32mVERIFY[0m BB_1508: BB_1508->BB_1506 BB_1508->BB_1509
+[32mVERIFY[0m BB_1509: BB_1509->BB_1461 BB_1509->BB_1510
+[32mVERIFY[0m BB_1510: BB_1510->BB_1481
+[32mVERIFY[0m BB_1513: BB_1513->BB_1525 BB_1513->BB_1514
+[32mVERIFY[0m BB_1514: BB_1514->BB_1525 BB_1514->BB_1515
+[32mVERIFY[0m BB_1515: BB_1515->BB_1513 BB_1515->BB_1516
+[32mVERIFY[0m BB_1516: BB_1516->BB_1461 BB_1516->BB_1517
+[32mVERIFY[0m BB_1517: BB_1517->BB_1461 BB_1517->BB_1518 BB_1518->BB_1473
+[32mVERIFY[0m BB_1520: BB_1520->BB_1480 BB_1480->BB_1461 BB_1480->BB_1481 BB_1520->BB_1521
+[32mVERIFY[0m BB_1521: BB_1521->BB_1480 BB_1480->BB_1461 BB_1480->BB_1481
+[32mVERIFY[0m BB_1522: BB_1522->BB_1509 BB_1522->BB_1523
+[32mVERIFY[0m BB_1523: BB_1523->BB_1509
+[32mVERIFY[0m BB_1525: BB_1525->BB_1516 BB_1525->BB_1526
+[32mVERIFY[0m BB_1526: BB_1526->BB_1461 BB_1526->BB_1527
+[32mVERIFY[0m BB_1527: BB_1527->BB_1517
+[32mVERIFY[0m BB_1528: BB_1528->BB_1471 BB_1528->BB_1529
+[32mVERIFY[0m BB_1529: BB_1529->BB_1471
+[32mVERIFY[0m BB_1530: BB_1530->BB_1486
+
+..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................X.......................................................................................................................................
++MMMMMMMMMM+MMMMMMMMMMMMMM+MMM+++++++++++++++++MM
+[000009FFFFFFFFFFFFFFFFFFFFFFFFFF][000401FFFFFFFFFFFFFFFFFFFFFFFFFF][00220023000000000005000000040000][42600044E25904001403050030523006][60050034000700000540000590400000][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF][FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF]
+
+-----------------------------------------------
+mode                  = Linux ELF executable
+input_binary          = ./nbench
+output_binary         = a.out
+num_patched           = 793 / 794 (99.87%)
+num_patched_B2        = 15 / 794 (1.89%)
+num_patched_T0        = 703 / 794 (88.54%)
+num_patched_T1        = 14 / 794 (1.76%)
+num_patched_T2        = 0 / 794 (0.00%)
+num_patched_T3        = 1 / 794 (0.13%)
+num_virtual_mappings  = 49
+num_physical_mappings = 20 (40.82%)
+num_virtual_bytes     = 200704
+num_physical_bytes    = 81920 (40.82%)
+input_file_size       = 73344
+output_file_size      = 209130 (285.14%)
+time_elapsed          = 13ms
+memory_used           = 4812KB
+-----------------------------------------------

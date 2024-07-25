@@ -1,0 +1,20 @@
+./install/e9tool -M 'plugin("install/e9AFLPlugin.so").match()' -P 'plugin("install/e9AFLPlugin.so").patch()' --plugin="install/e9AFLPlugin.so":--debug nbench
+
+-----------------------------------------------
+mode                  = Linux ELF executable
+input_binary          = /home/khadd/1.projects/1.oblivium/obliviume9patch/nbench
+output_binary         = (null)
+num_patched           = 0 / 0 (-nan%)
+num_patched_B2        = 0 / 0 (-nan%)
+num_patched_T1        = 0 / 0 (-nan%)
+num_patched_T2        = 0 / 0 (-nan%)
+num_patched_T3        = 0 / 0 (-nan%)
+num_virtual_mappings  = 0
+num_physical_mappings = 0 (-nan%)
+num_virtual_bytes     = 0
+num_physical_bytes    = 0 (-nan%)
+input_file_size       = 0
+output_file_size      = 0 (-nan%)
+time_elapsed          = 1ms
+memory_used           = 3532KB
+-----------------------------------------------
