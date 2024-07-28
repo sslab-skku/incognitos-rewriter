@@ -40,7 +40,8 @@
 enum Option { OPTION_NEVER, OPTION_DEFAULT, OPTION_ALWAYS };
 Option option_debug = OPTION_DEFAULT;
 Option option_Oselect = OPTION_DEFAULT;
-Option option_Oblock = OPTION_DEFAULT;
+// Option option_Oblock = OPTION_DEFAULT;
+Option option_Oblock = OPTION_ALWAYS;
 CallABI option_abi = CallABI::ABI_CLEAN;
 size_t option_Obblen = 0;
 
@@ -187,7 +188,7 @@ extern void e9_plugin_event(const Context *cxt, Event event) {
                 (j->second.bad && !j->second.optimized
                      ? " [\33[31mUNOPTIMIZED\33[0m]"
                      : ""));
-        if (j->second.bad && j->second.optimized)
+        if (j->second.optimized)
           num_opt++;
         fprintf(stderr, "# size = %zu\n", j->second.len);
         fprintf(stderr, "# preds = ");
@@ -230,12 +231,12 @@ extern void e9_plugin_event(const Context *cxt, Event event) {
         fprintf(stderr, "%lx: %s\n", I->address, I->string.instr);
     }
 
-      fprintf(stderr, "Optimized blocks: %zu\n", num_opt);
+    fprintf(stderr, "Optimized blocks: %zu\n", num_opt);
     for (int i = 0; i < MAX_BB_SIZE; i++) {
       fprintf(stderr, "size[%d]: %d\n", i, bb_sizes[i]);
     }
-    if (option_debug == OPTION_ALWAYS)
-      verify(cfg);
+    // if (option_debug == OPTION_ALWAYS)
+    //   verify(cfg);
   }
   default:
     break;

@@ -1,9 +1,6 @@
 .cache/clangd/index
-e9patch-96c76bb4cc9d8284a5b7ff9e1553587b3a9d023b
 *.o
-e9patch-2af20197b8060de8eb682db595d7714a0ef34df7/contrib
-e9patch-2af20197b8060de8eb682db595d7714a0ef34df7.zip
 install
 a.out
-e9patch-2af20197b8060de8eb682db595d7714a0ef34df7
 trampoline
+e9patch-2af20197b8060de8eb682db595d7714a0ef34df7.zip

@@ -3,6 +3,7 @@
 #include "e9tool.h"
 #include <cassert>
 #include <set>
+#include <vector>
 
 /*
  * Options.
@@ -172,8 +173,29 @@ static void optimizePaths(CFG &cfg, BasicBlock *pred_bb, BasicBlock *succ_bb,
                           Paths &paths) {
   auto i = paths.find(succ_bb);
   if (i != paths.end()) {
+    // fprintf(stderr, "No of path:%zu\n", paths.size());
     // Multiple paths to succ_bb;
     BasicBlock *unopt_bb = nullptr;
+    // std::vector<BasicBlock *> candidate;
+    // if (pred_bb != nullptr)
+    //   candidate.push_back(pred_bb);
+    // if (i->second != nullptr)
+    //   candidate.push_back(i->second);
+    //
+    // for (auto bb : candidate) {
+    //   if (bb->preds.size() > 1) {
+    //     fprintf(stderr, "Prioritziing multisink BB_%d %zu\n", bb->id,
+    //             bb->preds.size());
+    //     unopt_bb = bb;
+    //   }
+    // }
+    // if (unopt_bb == nullptr)
+    //   unopt_bb = candidate.back();
+
+    // for(bb: paths){
+    //
+    // }
+
     if (pred_bb != nullptr)
       unopt_bb = pred_bb;
     else if (i->second != nullptr)
@@ -326,15 +348,32 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     auto j = cfg.find(bb);
     assert(j != cfg.end());
     j->second.instrument = target;
+    // j->second.optimized = ((j->second.len < option_Obblen);
+
+    // bool should_optimize = true;
+    // should_optimize = j->second.len < option_Obblen;
+    // should_optimize = should_optimize && ((kind & TARGET_DIRECT) == 0);
+    // should_optimize = should_optimize && ((kind & TARGET_DIRECT) == 0);
+    // should_optimize = should_optimize && (j->second.preds.size() == 1);
+    // fprintf(stderr, "opt %d\n", should_optimize);
+
+    // j->second.optimized = should_optimize;
+    // j->second.bad = should_optimize;
+
+    // j->second.optimized = j->second.len < option_Obblen;
+    // j->second.optimized && = (kind & TARGET_DIRECT) == 0;
+    // j->second.optimized = (j->second.preds.size() == 1);
 
     // j->second.bad = (target_size < /*sizeof(jmpq)=*/5);
+    // // INCOGNITOS: Mark as bad if bb len is too short
+    // j->second.bad |= (j->second.len < option_Obblen);
+    //
+    // // INCOGNITOS: Mark as bad if in-degree == 1 && not an
+    // j->second.bad |= (j->second.preds.size() == 1);
+    // j->second.bad = j->second.bad && (kind & TARGET_INDIRECT) == 0;
 
-    // INCOGNITOS: Mark as bad if bb len is too short 
-    j->second.bad |= (j->second.len < option_Obblen);
-
-    // INCOGNITOS: Mark as bad if in-degree == 1 && not an
-    j->second.bad |= j->second.preds.size() == 1;
-
+    // j->second.bad |= (kind & TARGET_INDIRECT) == 0
+    // j->second.optimized = (j->second.bad && (kind & TARGET_INDIRECT) == 0);
     switch (option_Oblock) {
     case OPTION_NEVER:
       j->second.optimized = false;
@@ -344,6 +383,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
       j->second.optimized = (j->second.bad && (kind & TARGET_INDIRECT) == 0);
       break;
     case OPTION_ALWAYS:
+      // j->second.optimized = (j->second.bad && (kind & TARGET_INDIRECT) == 0);
       j->second.optimized = j->second.bad;
       break;
     }

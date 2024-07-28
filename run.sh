@@ -9,7 +9,7 @@ addopt() {
 	CMD="$CMD --plugin=$PLUGIN:'$OPT'"
 }
 
-CMD="./$E9TOOL -O3 -CFR -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
+CMD="./$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 # CMD="./$E9TOOL  -M  -P 'plugin($PLUGIN).patch()'"
 
 addopt "--debug"
