@@ -4,3 +4,4 @@ install
 a.out
 trampoline
 e9patch-2af20197b8060de8eb682db595d7714a0ef34df7.zip
+compile_commands.json
