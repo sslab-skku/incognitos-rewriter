@@ -364,7 +364,11 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     // j->second.optimized && = (kind & TARGET_DIRECT) == 0;
     // j->second.optimized = (j->second.preds.size() == 1);
 
+    // NOTE: Without this, it has VERY high overheads (on normal Linux) due to
+    // page faults
+    //
     // j->second.bad = (target_size < /*sizeof(jmpq)=*/5);
+    //
     // // INCOGNITOS: Mark as bad if bb len is too short
     // j->second.bad |= (j->second.len < option_Obblen);
     //
