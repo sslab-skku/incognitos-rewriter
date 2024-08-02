@@ -21,6 +21,7 @@
 #include <cstdlib>
 #include <map>
 #include <set>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -41,31 +42,34 @@ enum Option { OPTION_NEVER, OPTION_DEFAULT, OPTION_ALWAYS };
 Option option_debug = OPTION_DEFAULT;
 Option option_Oselect = OPTION_DEFAULT;
 // Option option_Oblock = OPTION_DEFAULT;
-Option option_Oblock = OPTION_ALWAYS;
+Option option_Oblock = OPTION_NEVER;
 CallABI option_abi = CallABI::ABI_CLEAN;
 size_t option_Obblen = 0;
 
-static Option parseOption(const char *str) {
-  if (strcmp(str, "never") == 0)
-    return OPTION_NEVER;
-  if (strcmp(str, "default") == 0)
-    return OPTION_DEFAULT;
-  if (strcmp(str, "always") == 0)
-    return OPTION_ALWAYS;
-  error("bad option value \"%s\"; expected one of {\"never\", \"default\", "
-        "\"always\"}",
-        str);
+static Option parseOption(const char *str)
+{
+	if (strcmp(str, "never") == 0)
+		return OPTION_NEVER;
+	if (strcmp(str, "default") == 0)
+		return OPTION_DEFAULT;
+	if (strcmp(str, "always") == 0)
+		return OPTION_ALWAYS;
+	error(
+	    "bad option value \"%s\"; expected one of {\"never\", \"default\", "
+	    "\"always\"}",
+	    str);
 }
 
-static CallABI parseABI(const char *str) {
-  if (strcmp(str, "naked") == 0)
-    return CallABI::ABI_NAKED;
-  return CallABI::ABI_CLEAN;
+static CallABI parseABI(const char *str)
+{
+	if (strcmp(str, "naked") == 0)
+		return CallABI::ABI_NAKED;
+	return CallABI::ABI_CLEAN;
 }
 
 struct PluginContext {
-  const Call *call;
-  CFG cfg;
+	const Call *call;
+	CFG cfg;
 } PluginContext;
 
 /*
@@ -83,76 +87,93 @@ static std::set<intptr_t> instrument;
  * Options.
  */
 enum {
-  OPTION_OBLOCK,
-  OPTION_OSELECT,
-  OPTION_DEBUG,
-  OPTION_PATH,
-  OPTION_ABI,
-  OPTION_OBBLEN,
+	OPTION_OBLOCK,
+	OPTION_OSELECT,
+	OPTION_DEBUG,
+	OPTION_PATH,
+	OPTION_ABI,
+	OPTION_OBBLEN,
 };
 
 /*
  * Initialization.
  */
-extern void *e9_plugin_init(const Context *cxt) {
-  static const struct option long_options[] = {
-      {"Oblock", required_argument, nullptr, OPTION_OBLOCK},
-      {"Oselect", required_argument, nullptr, OPTION_OSELECT},
-      {"debug", no_argument, nullptr, OPTION_DEBUG},
-      {"path", required_argument, nullptr, OPTION_PATH},
-      {"abi", required_argument, nullptr, OPTION_ABI},
-      {"Obblen", required_argument, nullptr, OPTION_OBBLEN},
-      {nullptr, no_argument, nullptr, 0}};
+extern void *e9_plugin_init(const Context *cxt)
+{
+	static const struct option long_options[] = {
+	    {"Oblock", required_argument, nullptr, OPTION_OBLOCK},
+	    {"Oselect", required_argument, nullptr, OPTION_OSELECT},
+	    {"debug", no_argument, nullptr, OPTION_DEBUG},
+	    {"path", required_argument, nullptr, OPTION_PATH},
+	    {"abi", required_argument, nullptr, OPTION_ABI},
+	    {"Obblen", required_argument, nullptr, OPTION_OBBLEN},
+	    {nullptr, no_argument, nullptr, 0}};
 
-  std::string option_path(".");
-  optind = 1;
-  char *const *argv = cxt->argv->data();
-  int argc = (int)cxt->argv->size();
-  while (true) {
-    int idx;
-    int opt = getopt_long_only(argc, argv, "Po:v", long_options, &idx);
-    if (opt < 0)
-      break;
-    switch (opt) {
-    case OPTION_OBLOCK:
-      option_Oblock = parseOption(optarg);
-      break;
-    case OPTION_OSELECT:
-      option_Oselect = parseOption(optarg);
-      break;
-    case OPTION_OBBLEN:
-      fprintf(stderr, "%s, %d\n", optarg, atoi(optarg));
-      option_Obblen = atoi(optarg);
-      break;
-    case OPTION_DEBUG:
-      option_debug = OPTION_ALWAYS;
-      break;
-    case OPTION_PATH:
-      option_path = optarg;
-      break;
-    case OPTION_ABI:
-      option_abi = parseABI(optarg);
-      break;
-    default:
-      error("invalid command-line options for %s", argv[0]);
-    }
-  }
-  if (option_Oblock == OPTION_ALWAYS)
-    warning("always removing AFL instrumentation for bad blocks; coverage "
-            "may be incomplete");
+	std::string option_path(".");
+	optind = 1;
+	char *const *argv = cxt->argv->data();
+	int argc = (int)cxt->argv->size();
+	while (true) {
+		int idx;
+		int opt =
+		    getopt_long_only(argc, argv, "Po:v", long_options, &idx);
+		if (opt < 0)
+			break;
+		switch (opt) {
+		case OPTION_OBLOCK:
+			option_Oblock = parseOption(optarg);
+			break;
+		case OPTION_OSELECT:
+			option_Oselect = parseOption(optarg);
+			break;
+		case OPTION_OBBLEN:
+			fprintf(stderr, "%s, %d\n", optarg, atoi(optarg));
+			option_Obblen = atoi(optarg);
+			break;
+		case OPTION_DEBUG:
+			option_debug = OPTION_ALWAYS;
+			break;
+		case OPTION_PATH:
+			option_path = optarg;
+			break;
+		case OPTION_ABI:
+			option_abi = parseABI(optarg);
+			break;
+		default:
+			error("invalid command-line options for %s", argv[0]);
+		}
+	}
+	if (option_Oblock == OPTION_ALWAYS)
+		warning("always removing AFL instrumentation for bad blocks; "
+			"coverage "
+			"may be incomplete");
 
-  const char *filename = getELFFilename(cxt->elf);
+	const char *filename = getELFFilename(cxt->elf);
 
-  std::string path(option_path);
-  path += "/trampoline";
-  std::vector<ArgumentKind> sig;
-  const Call &call = makeCall(cxt->elf, path.c_str(), "trampoline", option_abi,
-                              CallJump::JUMP_NONE, PatchPos::POS_REPLACE, sig);
+	std::stringstream code;
+	unsigned trampoline_addr = 0x30000000;
+	// push rax
+	// mov rax 0x30000
+	// call rax
+	// pop rax
+	//
+	code << 0x50 << ',';
+	code << 0x48 << ',' << 0xc7 << ',' << 0xc0
+	     << ",{\"int32\":" << trampoline_addr << "},";
+	code << 0xff << ',' << 0xd0 << ',';
+	code << 0x58 << ',';
 
-  sendCallTrampolineMessage(cxt->out, "$afl", call);
-  PluginContext.call = &call;
+	sendTrampolineMessage(cxt->out, "$afl", code.str().c_str());
+	// std::string path(option_path);
+	// path += "/trampoline";
+	// std::vector<ArgumentKind> sig;
+	// const Call &call = makeCall(cxt->elf, path.c_str(), "trampoline", option_abi,
+	//                             CallJump::JUMP_NONE, PatchPos::POS_REPLACE, sig);
+	//
+	// sendCallTrampolineMessage(cxt->out, "$afl", call);
+	// PluginContext.call = &call;
 
-  return nullptr;
+	return nullptr;
 }
 #define MAX_BB_SIZE 100
 
@@ -161,111 +182,128 @@ int bb_sizes[MAX_BB_SIZE] = {0};
 /*
  * Events.
  */
-extern void e9_plugin_event(const Context *cxt, Event event) {
-  switch (event) {
-  case EVENT_DISASSEMBLY_COMPLETE: {
-    Targets targets;
-    e9tool::buildTargets(cxt->elf, cxt->Is->data(), cxt->Is->size(), targets);
-    calcInstrumentPoints(cxt->elf, cxt->Is->data(), cxt->Is->size(), targets,
-                         instrument, PluginContext.cfg);
-    break;
-  }
+extern void e9_plugin_event(const Context *cxt, Event event)
+{
+	switch (event) {
+	case EVENT_DISASSEMBLY_COMPLETE: {
+		Targets targets;
+		e9tool::buildTargets(cxt->elf, cxt->Is->data(), cxt->Is->size(),
+				     targets);
+		calcInstrumentPoints(cxt->elf, cxt->Is->data(), cxt->Is->size(),
+				     targets, instrument, PluginContext.cfg);
+		break;
+	}
 
-  case EVENT_PATCHING_COMPLETE: {
-    // Setp #5: Print debugging information (if necessary)
-    size_t num_opt = 0;
-    CFG &cfg = PluginContext.cfg;
-    size_t size = cfg.size();
-    for (size_t i = 0; (option_debug == OPTION_ALWAYS) && i < size; i++) {
-      InstrInfo I0, *I = &I0;
-      e9tool::getInstrInfo(cxt->elf, cxt->Is->data() + i, I);
+	case EVENT_PATCHING_COMPLETE: {
+		// Setp #5: Print debugging information (if necessary)
+		size_t num_opt = 0;
+		CFG &cfg = PluginContext.cfg;
+		size_t size = cfg.size();
+		for (size_t i = 0; (option_debug == OPTION_ALWAYS) && i < size;
+		     i++) {
+			InstrInfo I0, *I = &I0;
+			e9tool::getInstrInfo(cxt->elf, cxt->Is->data() + i, I);
 
-      auto j = cfg.find(I->address);
-      if (j != cfg.end()) {
+			auto j = cfg.find(I->address);
+			if (j != cfg.end()) {
 
-        fprintf(stderr, "\n# \33[32mBB_%d\33[0m%s%s\n", cfg[I->address].id,
-                (j->second.bad ? " [\33[31mBAD\33[0m]" : ""),
-                (j->second.bad && !j->second.optimized
-                     ? " [\33[31mUNOPTIMIZED\33[0m]"
-                     : ""));
-        if (j->second.optimized)
-          num_opt++;
-        fprintf(stderr, "# size = %zu\n", j->second.len);
-        fprintf(stderr, "# preds = ");
-        if (j->second.len < MAX_BB_SIZE)
-          bb_sizes[j->second.len]++;
-        int count = 0;
-        for (auto pred : j->second.preds) {
-          if (count++ != 0)
-            putc(',', stderr);
-          if (pred == BB_INDIRECT) {
-            fprintf(stderr, "indirect");
-            continue;
-          }
-          auto l = cfg.find(pred);
-          if (l != cfg.end())
-            fprintf(stderr, "BB_%u", l->second.id);
-          else
-            fprintf(stderr, "%p", (void *)pred);
-        }
-        fprintf(stderr, "\n# succs = ");
-        count = 0;
-        for (auto succ : j->second.succs) {
-          if (count++ != 0)
-            putc(',', stderr);
-          if (succ == BB_INDIRECT) {
-            fprintf(stderr, "indirect");
-            continue;
-          }
-          auto l = cfg.find(succ);
-          if (l != cfg.end())
-            fprintf(stderr, "BB_%u", l->second.id);
-          else
-            fprintf(stderr, "%p", (void *)succ);
-        }
-        putc('\n', stderr);
-      }
-      if (instrument.find(I->address) != instrument.end())
-        fprintf(stderr, "%lx: \33[33m%s\33[0m\n", I->address, I->string.instr);
-      else
-        fprintf(stderr, "%lx: %s\n", I->address, I->string.instr);
-    }
+				fprintf(stderr, "\n# \33[32mBB_%d\33[0m%s%s\n",
+					cfg[I->address].id,
+					(j->second.bad ? " [\33[31mBAD\33[0m]"
+						       : ""),
+					(j->second.bad && !j->second.optimized
+					     ? " [\33[31mUNOPTIMIZED\33[0m]"
+					     : ""));
+				if (j->second.optimized)
+					num_opt++;
+				fprintf(stderr, "# size = %zu\n",
+					j->second.len);
+				fprintf(stderr, "# preds = ");
+				if (j->second.len < MAX_BB_SIZE)
+					bb_sizes[j->second.len]++;
+				int count = 0;
+				for (auto pred : j->second.preds) {
+					if (count++ != 0)
+						putc(',', stderr);
+					if (pred == BB_INDIRECT) {
+						fprintf(stderr, "indirect");
+						continue;
+					}
+					auto l = cfg.find(pred);
+					if (l != cfg.end())
+						fprintf(stderr, "BB_%u",
+							l->second.id);
+					else
+						fprintf(stderr, "%p",
+							(void *)pred);
+				}
+				fprintf(stderr, "\n# succs = ");
+				count = 0;
+				for (auto succ : j->second.succs) {
+					if (count++ != 0)
+						putc(',', stderr);
+					if (succ == BB_INDIRECT) {
+						fprintf(stderr, "indirect");
+						continue;
+					}
+					auto l = cfg.find(succ);
+					if (l != cfg.end())
+						fprintf(stderr, "BB_%u",
+							l->second.id);
+					else
+						fprintf(stderr, "%p",
+							(void *)succ);
+				}
+				putc('\n', stderr);
+			}
+			if (instrument.find(I->address) != instrument.end())
+				fprintf(stderr, "%lx: \33[33m%s\33[0m\n",
+					I->address, I->string.instr);
+			else
+				fprintf(stderr, "%lx: %s\n", I->address,
+					I->string.instr);
+		}
 
-    fprintf(stderr, "Optimized blocks: %zu\n", num_opt);
-    for (int i = 0; i < MAX_BB_SIZE; i++) {
-      fprintf(stderr, "size[%d]: %d\n", i, bb_sizes[i]);
-    }
-    // if (option_debug == OPTION_ALWAYS)
-    //   verify(cfg);
-  }
-  default:
-    break;
-  }
+		fprintf(stderr, "Optimized blocks: %zu\n", num_opt);
+		for (int i = 0; i < MAX_BB_SIZE; i++) {
+			fprintf(stderr, "size[%d]: %d\n", i, bb_sizes[i]);
+		}
+		// if (option_debug == OPTION_ALWAYS)
+		//   verify(cfg);
+	}
+	default:
+		break;
+	}
 }
 
 /*
  * Matching.  Return `true' iff we should instrument this instruction.
  */
-extern intptr_t e9_plugin_match(const Context *cxt) {
-  return (instrument.find(cxt->I->address) != instrument.end());
+extern intptr_t e9_plugin_match(const Context *cxt)
+{
+	return (instrument.find(cxt->I->address) != instrument.end());
 }
 
 /*
  * Patch template.
  */
-extern void e9_plugin_code(const Context *cxt) { fputs("\"$afl\",", cxt->out); }
+extern void e9_plugin_code(const Context *cxt)
+{
+	fputs("\"$afl\",", cxt->out);
+}
 
 /*
  * Patching.
  */
-extern void e9_plugin_patch(const Context *cxt) {
-  if (instrument.find(cxt->I->address) == instrument.end())
-    return;
+extern void e9_plugin_patch(const Context *cxt)
+{
+	if (instrument.find(cxt->I->address) == instrument.end())
+		return;
 
-  std::vector<Argument> args;
-  if (!PluginContext.call) {
-    error("call not initialized\n");
-  }
-  sendCallMetadata(cxt->out, "$afl", cxt->elf, *PluginContext.call, args,
-                   cxt->id, *cxt->Is, cxt->idx, cxt->I);
+	// std::vector<Argument> args;
+	// if (!PluginContext.call) {
+	// 	error("call not initialized\n");
+	// }
+	// 	sendCallMetadata(cxt->out, "$afl", cxt->elf, *PluginContext.call, args,
+	// 			 cxt->id, *cxt->Is, cxt->idx, cxt->I);
 }

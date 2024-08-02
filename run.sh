@@ -9,12 +9,14 @@ addopt() {
 	CMD="$CMD --plugin=$PLUGIN:'$OPT'"
 }
 
-CMD="./$E9TOOL -Os --option=--loader-base=0x3000 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
+CMD="./$E9TOOL -O3 --debug --option=--tactic-B2=false  --option=--loader-base=0xe9e9000 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
+# CMD="./$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 # CMD="./$E9TOOL  -M  -P 'plugin($PLUGIN).patch()'"
 
 addopt "--debug"
 addopt "--abi=naked"
 addopt "--Obblen=5"
+addopt "--Oblock=always"
 
 CMD="$CMD $TARGET"
 
