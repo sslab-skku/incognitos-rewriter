@@ -22,12 +22,15 @@
 #include <map>
 #include <set>
 #include <sstream>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string>
 #include <vector>
 
 #include <getopt.h>
 
 #include "CFG.h"
+#include "e9codegen.h"
 #include "e9elf.h"
 #include "e9plugin.h"
 #include "e9tool.h"
@@ -45,6 +48,7 @@ Option option_Oselect = OPTION_DEFAULT;
 Option option_Oblock = OPTION_NEVER;
 CallABI option_abi = CallABI::ABI_CLEAN;
 size_t option_Obblen = 0;
+unsigned long option_call_addr = NULL;
 
 static Option parseOption(const char *str)
 {
@@ -93,6 +97,7 @@ enum {
 	OPTION_PATH,
 	OPTION_ABI,
 	OPTION_OBBLEN,
+	OPTION_CALL_ADDR,
 };
 
 /*
@@ -107,6 +112,7 @@ extern void *e9_plugin_init(const Context *cxt)
 	    {"path", required_argument, nullptr, OPTION_PATH},
 	    {"abi", required_argument, nullptr, OPTION_ABI},
 	    {"Obblen", required_argument, nullptr, OPTION_OBBLEN},
+	    {"call-addr", required_argument, nullptr, OPTION_CALL_ADDR},
 	    {nullptr, no_argument, nullptr, 0}};
 
 	std::string option_path(".");
@@ -139,6 +145,12 @@ extern void *e9_plugin_init(const Context *cxt)
 		case OPTION_ABI:
 			option_abi = parseABI(optarg);
 			break;
+		case OPTION_CALL_ADDR:
+			fprintf(stderr, "%s, 0x%lx\n", optarg,
+				strtol(optarg, NULL, 0));
+			option_call_addr = strtol(optarg, NULL, 0);
+			break;
+
 		default:
 			error("invalid command-line options for %s", argv[0]);
 		}
@@ -151,27 +163,61 @@ extern void *e9_plugin_init(const Context *cxt)
 	const char *filename = getELFFilename(cxt->elf);
 
 	std::stringstream code;
-	unsigned trampoline_addr = 0x30000000;
-	// push rax
-	// mov rax 0x30000
-	// call rax
-	// pop rax
-	//
+	if (option_call_addr == NULL) {
+		error("call address is not specified\n");
+	}
+
+// push rax
+// 0:  48 b8 c0 cb 1c 10 00    movabs rax,{call_addr}
+// call rax
+// pop rax
+//
+#if 0
+	bool clean = true;
+	bool state = false;
+	bool conditional = false;
+	const int *rsave =
+	    getCallerSaveRegs(true, clean, state, conditional, 0);
+	sprintf(code, "%u,%u,%u,%u,{\"int32\":%d},", // lea -0x4000(%rsp),%rsp
+		0x48, 0x8d, 0xa4, 0x24, -0x4000);
+
+	Register rscratch = (clean || state ? REGISTER_RAX : REGISTER_INVALID);
+	int32_t offset = 0x4000;
+	int num_rsave = 0;
+	for (int i = 0; rsave[i] >= 0; i++, num_rsave++) {
+		sendPush(code, offset, true, getReg(rsave[i]), rscratch);
+		if (rsave[i] != RSP_IDX && rsave[i] != RIP_IDX)
+			offset += sizeof(int64_t);
+	}
+
 	code << 0x50 << ',';
-	code << 0x48 << ',' << 0xc7 << ',' << 0xc0
-	     << ",{\"int32\":" << trampoline_addr << "},";
+	code << 0x48 << ',' << 0xb8 << ",{\"int64\":" << option_call_addr
+	     << "},";
 	code << 0xff << ',' << 0xd0 << ',';
 	code << 0x58 << ',';
 
+	sprintf(code.str.c_str(),
+		"%u,%u,%u,%u,{\"int32\":%d},", // lea 0x4000(%rsp),%rsp
+		0x48, 0x8d, 0xa4, 0x24, 0x4000);
+
+	bool preserve_rax = (conditional || !clean);
+	int rmin = (conditional ? 1 : 0);
+	for (int i = num_rsave - 1; i >= rmin; i--) {
+		if (rsave[i] == RSP_IDX || rsave[i] == RIP_IDX)
+			continue;
+		sendPop(code, preserve_rax, getReg(rsave[i]));
+	}
 	sendTrampolineMessage(cxt->out, "$afl", code.str().c_str());
-	// std::string path(option_path);
-	// path += "/trampoline";
-	// std::vector<ArgumentKind> sig;
-	// const Call &call = makeCall(cxt->elf, path.c_str(), "trampoline", option_abi,
-	//                             CallJump::JUMP_NONE, PatchPos::POS_REPLACE, sig);
-	//
-	// sendCallTrampolineMessage(cxt->out, "$afl", call);
-	// PluginContext.call = &call;
+#endif
+	std::string path(option_path);
+	path += "/trampoline";
+	std::vector<ArgumentKind> sig;
+	const Call &call =
+	    makeCall(cxt->elf, path.c_str(), "trampoline", option_abi,
+		     CallJump::JUMP_NONE, PatchPos::POS_REPLACE, sig);
+
+	sendCallTrampolineMessage(cxt->out, "$afl", call);
+	PluginContext.call = &call;
 
 	return nullptr;
 }
@@ -300,10 +346,10 @@ extern void e9_plugin_patch(const Context *cxt)
 	if (instrument.find(cxt->I->address) == instrument.end())
 		return;
 
-	// std::vector<Argument> args;
-	// if (!PluginContext.call) {
-	// 	error("call not initialized\n");
-	// }
-	// 	sendCallMetadata(cxt->out, "$afl", cxt->elf, *PluginContext.call, args,
-	// 			 cxt->id, *cxt->Is, cxt->idx, cxt->I);
+	std::vector<Argument> args;
+	if (!PluginContext.call) {
+		error("call not initialized\n");
+	}
+	sendCallMetadata(cxt->out, "$afl", cxt->elf, *PluginContext.call, args,
+			 cxt->id, *cxt->Is, cxt->idx, cxt->I);
 }
