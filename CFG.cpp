@@ -13,6 +13,7 @@ extern Option option_debug;
 extern Option option_Oselect;
 extern Option option_Oblock;
 extern size_t option_Obblen;
+extern int option_inst_level;
 
 /*
  * Normalize a block address.
@@ -372,9 +373,11 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     // // INCOGNITOS: Mark as bad if bb len is too short
     // j->second.bad |= (j->second.len < option_Obblen);
     //
+    if (option_inst_level == 1) {
+	    j->second.bad |= (j->second.preds.size() == 1);
+	    j->second.bad = j->second.bad && (kind & TARGET_INDIRECT) == 0;
+    }
     // // INCOGNITOS: Mark as bad if in-degree == 1 && not an
-    // j->second.bad |= (j->second.preds.size() == 1);
-    // j->second.bad = j->second.bad && (kind & TARGET_INDIRECT) == 0;
 
     // j->second.bad |= (kind & TARGET_INDIRECT) == 0
     // j->second.optimized = (j->second.bad && (kind & TARGET_INDIRECT) == 0);
@@ -403,4 +406,5 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     if (!entry.second.optimized)
       instrument.insert(entry.second.instrument);
   }
+  fprintf(stderr, "Total Instrumented blocks: %zu\n", instrument.size());
 }

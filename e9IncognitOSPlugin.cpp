@@ -45,9 +45,12 @@ enum Option { OPTION_NEVER, OPTION_DEFAULT, OPTION_ALWAYS };
 Option option_debug = OPTION_DEFAULT;
 Option option_Oselect = OPTION_DEFAULT;
 // Option option_Oblock = OPTION_DEFAULT;
-Option option_Oblock = OPTION_NEVER;
+Option option_Oblock = OPTION_ALWAYS;
 CallABI option_abi = CallABI::ABI_CLEAN;
+
+int option_inst_level = 0;
 size_t option_Obblen = 0;
+
 unsigned long option_call_addr = NULL;
 
 static Option parseOption(const char *str)
@@ -98,6 +101,7 @@ enum {
 	OPTION_ABI,
 	OPTION_OBBLEN,
 	OPTION_CALL_ADDR,
+	OPTION_INST_LEVEL,
 };
 
 /*
@@ -113,6 +117,7 @@ extern void *e9_plugin_init(const Context *cxt)
 	    {"abi", required_argument, nullptr, OPTION_ABI},
 	    {"Obblen", required_argument, nullptr, OPTION_OBBLEN},
 	    {"call-addr", required_argument, nullptr, OPTION_CALL_ADDR},
+	    {"inst-level", required_argument, nullptr, OPTION_INST_LEVEL},
 	    {nullptr, no_argument, nullptr, 0}};
 
 	std::string option_path(".");
@@ -135,6 +140,10 @@ extern void *e9_plugin_init(const Context *cxt)
 		case OPTION_OBBLEN:
 			fprintf(stderr, "%s, %d\n", optarg, atoi(optarg));
 			option_Obblen = atoi(optarg);
+			break;
+		case OPTION_INST_LEVEL:
+			fprintf(stderr, "%s, %d\n", optarg, atoi(optarg));
+			option_inst_level = atoi(optarg);
 			break;
 		case OPTION_DEBUG:
 			option_debug = OPTION_ALWAYS;
@@ -310,14 +319,14 @@ extern void e9_plugin_event(const Context *cxt, Event event)
 		}
 
 		fprintf(stderr, "Optimized blocks: %zu\n", num_opt);
-		int sum=0;
-		int count=0;
+		int sum = 0;
+		int count = 0;
 		for (int i = 0; i < MAX_BB_SIZE; i++) {
 			sum += i * bb_sizes[i];
 			count += bb_sizes[i];
-			fprintf(stderr, "size[%d]: %d\n", i, bb_sizes[i]);
+			fprintf(stderr, "size[%d]: %d\t", i, bb_sizes[i]);
 		}
-		fprintf(stderr, "Average size: %d\n", sum / count);
+		fprintf(stderr, "\nAverage size: %d\n", sum / count);
 		// if (option_debug == OPTION_ALWAYS)
 		//   verify(cfg);
 	}

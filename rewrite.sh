@@ -46,6 +46,7 @@ add_patch_opt '--mem-mapping-size=32768'
 # add_plugin_opt "--Oblock=always"
 # add_plugin_opt "--call-addr=0x101cdbc0"
 add_plugin_opt "--call-addr=$ADDR"
+add_plugin_opt "$PLUGIN_FLAGS"
 
 CMD="$CMD $TARGET -o $OUTPUT"
 
