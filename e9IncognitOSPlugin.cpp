@@ -167,57 +167,46 @@ extern void *e9_plugin_init(const Context *cxt)
 		error("call address is not specified\n");
 	}
 
-// push rax
-// 0:  48 b8 c0 cb 1c 10 00    movabs rax,{call_addr}
-// call rax
-// pop rax
-//
-#if 0
+	//
 	bool clean = true;
 	bool state = false;
 	bool conditional = false;
-	const int *rsave =
-	    getCallerSaveRegs(true, clean, state, conditional, 0);
-	sprintf(code, "%u,%u,%u,%u,{\"int32\":%d},", // lea -0x4000(%rsp),%rsp
-		0x48, 0x8d, 0xa4, 0x24, -0x4000);
+	// const int *rsave =
+	//     getCallerSaveRegs(true, clean, state, conditional, 0);
+	// sprintf(code, "%u,%u,%u,%u,{\"int32\":%d},", // lea -0x4000(%rsp),%rsp
+	// 	0x48, 0x8d, 0xa4, 0x24, -0x4000);
 
 	Register rscratch = (clean || state ? REGISTER_RAX : REGISTER_INVALID);
 	int32_t offset = 0x4000;
 	int num_rsave = 0;
-	for (int i = 0; rsave[i] >= 0; i++, num_rsave++) {
-		sendPush(code, offset, true, getReg(rsave[i]), rscratch);
-		if (rsave[i] != RSP_IDX && rsave[i] != RIP_IDX)
-			offset += sizeof(int64_t);
-	}
 
+	// push rax
+	// 0:  48 b8 c0 cb 1c 10 00    movabs rax,{call_addr}
+	// call rax
+	// pop rax
 	code << 0x50 << ',';
 	code << 0x48 << ',' << 0xb8 << ",{\"int64\":" << option_call_addr
 	     << "},";
 	code << 0xff << ',' << 0xd0 << ',';
 	code << 0x58 << ',';
 
-	sprintf(code.str.c_str(),
-		"%u,%u,%u,%u,{\"int32\":%d},", // lea 0x4000(%rsp),%rsp
-		0x48, 0x8d, 0xa4, 0x24, 0x4000);
-
-	bool preserve_rax = (conditional || !clean);
-	int rmin = (conditional ? 1 : 0);
-	for (int i = num_rsave - 1; i >= rmin; i--) {
-		if (rsave[i] == RSP_IDX || rsave[i] == RIP_IDX)
-			continue;
-		sendPop(code, preserve_rax, getReg(rsave[i]));
-	}
+	// sprintf(code,
+	// 	"%u,%u,%u,%u,{\"int32\":%d},", // lea 0x4000(%rsp),%rsp
+	// 	0x48, 0x8d, 0xa4, 0x24, 0x4000);
+	//
+	// bool preserve_rax = (conditional || !clean);
+	// int rmin = (conditional ? 1 : 0);
 	sendTrampolineMessage(cxt->out, "$afl", code.str().c_str());
-#endif
-	std::string path(option_path);
-	path += "/trampoline";
-	std::vector<ArgumentKind> sig;
-	const Call &call =
-	    makeCall(cxt->elf, path.c_str(), "trampoline", option_abi,
-		     CallJump::JUMP_NONE, PatchPos::POS_REPLACE, sig);
-
-	sendCallTrampolineMessage(cxt->out, "$afl", call);
-	PluginContext.call = &call;
+	// #endif
+	// std::string path(option_path);
+	// path += "/trampoline";
+	// std::vector<ArgumentKind> sig;
+	// const Call &call =
+	//     makeCall(cxt->elf, path.c_str(), "trampoline", option_abi,
+	// 	     CallJump::JUMP_NONE, PatchPos::POS_REPLACE, sig);
+	//
+	// sendCallTrampolineMessage(cxt->out, "$afl", call);
+	// PluginContext.call = &call;
 
 	return nullptr;
 }
@@ -245,6 +234,18 @@ extern void e9_plugin_event(const Context *cxt, Event event)
 		size_t num_opt = 0;
 		CFG &cfg = PluginContext.cfg;
 		size_t size = cfg.size();
+
+		for (size_t i = 0; i < size; i++) {
+			InstrInfo I0, *I = &I0;
+			e9tool::getInstrInfo(cxt->elf, cxt->Is->data() + i, I);
+
+			auto j = cfg.find(I->address);
+			if (j != cfg.end()) {
+				if (j->second.len < MAX_BB_SIZE)
+					bb_sizes[j->second.len]++;
+			}
+		}
+
 		for (size_t i = 0; (option_debug == OPTION_ALWAYS) && i < size;
 		     i++) {
 			InstrInfo I0, *I = &I0;
@@ -265,8 +266,6 @@ extern void e9_plugin_event(const Context *cxt, Event event)
 				fprintf(stderr, "# size = %zu\n",
 					j->second.len);
 				fprintf(stderr, "# preds = ");
-				if (j->second.len < MAX_BB_SIZE)
-					bb_sizes[j->second.len]++;
 				int count = 0;
 				for (auto pred : j->second.preds) {
 					if (count++ != 0)
@@ -311,9 +310,14 @@ extern void e9_plugin_event(const Context *cxt, Event event)
 		}
 
 		fprintf(stderr, "Optimized blocks: %zu\n", num_opt);
+		int sum=0;
+		int count=0;
 		for (int i = 0; i < MAX_BB_SIZE; i++) {
+			sum += i * bb_sizes[i];
+			count += bb_sizes[i];
 			fprintf(stderr, "size[%d]: %d\n", i, bb_sizes[i]);
 		}
+		fprintf(stderr, "Average size: %d\n", sum / count);
 		// if (option_debug == OPTION_ALWAYS)
 		//   verify(cfg);
 	}
@@ -347,9 +351,9 @@ extern void e9_plugin_patch(const Context *cxt)
 		return;
 
 	std::vector<Argument> args;
-	if (!PluginContext.call) {
-		error("call not initialized\n");
-	}
-	sendCallMetadata(cxt->out, "$afl", cxt->elf, *PluginContext.call, args,
-			 cxt->id, *cxt->Is, cxt->idx, cxt->I);
+	// if (!PluginContext.call) {
+	// 	error("call not initialized\n");
+	// }
+	// sendCallMetadata(cxt->out, "$afl", cxt->elf, *PluginContext.call, args,
+	// 		 cxt->id, *cxt->Is, cxt->idx, cxt->I);
 }
