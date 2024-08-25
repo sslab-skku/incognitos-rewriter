@@ -23,28 +23,49 @@ add_patch_opt() {
 	CMD="$CMD --option='$OPT'"
 }
 
+add_tool_opt() {
+	OPT=$1
+	CMD="$CMD $OPT"
+}
+
 CMD="$E9TOOL -Os -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
+
 # CMD="./$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 # CMD="./$E9TOOL  -M  -P 'plugin($PLUGIN).patch()'"
 
-add_patch_opt "--loader-base=0xe9e9000"
-# Avoid overflowing to direct-maped area
-# add_patch_opt "--mem-lb=-0x70000000"
-# NOTE: While higher values  might work, We set this to a conservative value to avoid overwriting addresses that may be reserved
-add_patch_opt "--mem-lb=-0x30000000"
-add_patch_opt "--mem-ub=-0x08000000"
-# add_patch_opt "--debug"
-#
-#
-# add_patch_opt '-Oscratch-stack=true'
-add_patch_opt '--batch=true'
-add_patch_opt '--mem-mapping-size=32768'
+# E9tool option
+# Less compression results in significantly less virtual mappings but bloat the
+# binary size
+add_tool_opt "--compression=0"
 
+# E9patch options
+# The default value is too high
+add_patch_opt "--loader-base=0xe9e9000"
+# add_patch_opt "--loader-base=0x00e9000"
+# add_patch_opt "--loader-base=0x1000000"
+
+# Restricting the address ranges for the trampoline to avoid confliting with
+# other address spaces like direct-mapped. While higher values might work, we set this to a conservative
+# value
+add_patch_opt "--mem-lb=-0x20000000"
+add_patch_opt "--mem-ub=-0x10000000"
+
+add_patch_opt "--loader-static=true"
+
+# Turn on all optimization options (see e9patch --help)
+# add-patch-opt '-c=0'
+add_patch_opt '-OCFR=true'
+add_patch_opt '-Oscratch-stack=true'
+add_patch_opt '-Oorder=true'
+add_patch_opt '--batch=true'
+add-patch-opt '--mem-granularity=4096'
+
+# TODO: have a better way to pass these options from other scripts
+# Our plugin options
 # add_plugin_opt "--debug"
 # add_plugin_opt "--abi=naked"
 # add_plugin_opt "--Obblen=5"
 # add_plugin_opt "--Oblock=always"
-# add_plugin_opt "--call-addr=0x101cdbc0"
 add_plugin_opt "--call-addr=$ADDR"
 add_plugin_opt "$PLUGIN_FLAGS"
 
