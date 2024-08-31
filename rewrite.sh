@@ -58,7 +58,7 @@ add_patch_opt '-OCFR=true'
 add_patch_opt '-Oscratch-stack=true'
 add_patch_opt '-Oorder=true'
 add_patch_opt '--batch=true'
-add-patch-opt '--mem-granularity=4096'
+add_patch_opt '--mem-granularity=4096'
 
 # TODO: have a better way to pass these options from other scripts
 # Our plugin options
