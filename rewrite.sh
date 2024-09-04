@@ -28,7 +28,7 @@ add_tool_opt() {
 	CMD="$CMD $OPT"
 }
 
-CMD="$E9TOOL -Os -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
+CMD="$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 
 # CMD="./$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 # CMD="./$E9TOOL  -M  -P 'plugin($PLUGIN).patch()'"
@@ -37,20 +37,23 @@ CMD="$E9TOOL -Os -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 # Less compression results in significantly less virtual mappings but bloat the
 # binary size
 add_tool_opt "--compression=0"
+add_tool_opt "--Dsync=512"
+# add_tool_opt "--debug"
 
 # E9patch options
 # The default value is too high
-add_patch_opt "--loader-base=0xe9e9000"
+# add_patch_opt "--loader-base=0xe9e9000"
 # add_patch_opt "--loader-base=0x00e9000"
-# add_patch_opt "--loader-base=0x1000000"
+add_patch_opt "--loader-base=0x1000000"
 
 # Restricting the address ranges for the trampoline to avoid confliting with
 # other address spaces like direct-mapped. While higher values might work, we set this to a conservative
 # value
-add_patch_opt "--mem-lb=-0x20000000"
-add_patch_opt "--mem-ub=-0x10000000"
+add_patch_opt "--mem-lb=0x00000000"
+add_patch_opt "--mem-ub=0x01000000"
+# add_patch_opt "--debug"
 
-add_patch_opt "--loader-static=true"
+# add_patch_opt "--loader-static=true"
 
 # Turn on all optimization options (see e9patch --help)
 # add-patch-opt '-c=0'
