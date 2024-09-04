@@ -45,7 +45,8 @@ enum Option { OPTION_NEVER, OPTION_DEFAULT, OPTION_ALWAYS };
 Option option_debug = OPTION_DEFAULT;
 Option option_Oselect = OPTION_DEFAULT;
 // Option option_Oblock = OPTION_DEFAULT;
-Option option_Oblock = OPTION_ALWAYS;
+// Option option_Oblock = OPTION_ALWAYS;
+Option option_Oblock = OPTION_NEVER;
 CallABI option_abi = CallABI::ABI_CLEAN;
 
 int option_inst_level = 0;
