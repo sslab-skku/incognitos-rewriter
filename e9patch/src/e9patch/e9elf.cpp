@@ -692,7 +692,7 @@ size_t emitElf(Binary *B, const MappingSet &mappings, size_t mapping_size)
     memcpy(data + size, &config_rel32, sizeof(config_rel32));
     size += sizeof(config_rel32);
     entry_size = size - entry_size;
-    fprintf(stderr, "ENTRY SIZE:%d\n", entry_size);
+    // fprintf(stderr, "ENTRY SIZE:%d\n", entry_size);
     // Fallthrough to _init() ...
 
     if (fini != 0x0)
