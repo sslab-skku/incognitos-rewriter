@@ -32,21 +32,21 @@ fi
 
 set -e
 
-VERSION=2af20197b8060de8eb682db595d7714a0ef34df7
+# VERSION=2af20197b8060de8eb682db595d7714a0ef34df7
 PLUGIN="e9IncognitOSPlugin"
 
 # STEP (1): install e9patch if necessary:
-if [ ! -x e9patch-$VERSION/e9patch ]; then
-	if [ ! -f e9patch-$VERSION.zip ]; then
-		echo -e "${GREEN}$0${OFF}: downloading e9patch-$VERSION.zip..."
-		wget -O e9patch-$VERSION.zip https://github.com/GJDuck/e9patch/archive/$VERSION.zip
-	fi
-
-	echo -e "${GREEN}$0${OFF}: extracting e9patch-$VERSION.zip..."
-	unzip e9patch-$VERSION.zip
+if [ ! -x e9patch/e9patch ]; then
+	# if [ ! -f e9patch-$VERSION.zip ]; then
+	# 	echo -e "${GREEN}$0${OFF}: downloading e9patch-$VERSION.zip..."
+	# 	wget -O e9patch-$VERSION.zip https://github.com/GJDuck/e9patch/archive/$VERSION.zip
+	# fi
+	#
+	# echo -e "${GREEN}$0${OFF}: extracting e9patch-$VERSION.zip..."
+	# unzip e9patch-$VERSION.zip
 
 	echo -e "${GREEN}$0${OFF}: building e9patch..."
-	cd e9patch-$VERSION
+	cd e9patch
 	./build.sh
 	cd ..
 	echo -e "${GREEN}$0${OFF}: e9patch has been built..."
@@ -57,7 +57,7 @@ fi
 # STEP (2): build the E9Tool plugin:
 echo -e "${GREEN}$0${OFF}: building the e9afl plugin..."
 
-CMD="g++ -std=c++11 -fPIC -shared -o $PLUGIN.so -O2 $PLUGIN.cpp CFG.cpp -I e9patch-$VERSION/src/e9tool/"
+CMD="g++ -std=c++11 -fPIC -shared -o $PLUGIN.so -O2 $PLUGIN.cpp CFG.cpp -I e9patch/src/e9tool/"
 echo "$CMD"
 eval "$CMD"
 
@@ -67,11 +67,10 @@ chmod a-x $PLUGIN.so
 # STEP (5): build the installation package:
 rm -rf install
 mkdir -p install
-cp e9patch-$VERSION/e9patch install
-cp e9patch-$VERSION/e9tool install
-cp e9patch-$VERSION/e9compile.sh install
+cp e9patch/e9patch install
+cp e9patch/e9tool install
+cp e9patch/e9compile.sh install
 mv $PLUGIN.so install
-
 
 E9COMPILE="install/e9compile.sh"
 
