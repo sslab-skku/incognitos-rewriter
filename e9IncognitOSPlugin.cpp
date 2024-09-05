@@ -42,11 +42,12 @@
  * Options.
  */
 enum Option { OPTION_NEVER, OPTION_DEFAULT, OPTION_ALWAYS };
+// Option option_debug = OPTION_DEFAULT;
 Option option_debug = OPTION_DEFAULT;
 Option option_Oselect = OPTION_DEFAULT;
 // Option option_Oblock = OPTION_DEFAULT;
-// Option option_Oblock = OPTION_ALWAYS;
-Option option_Oblock = OPTION_NEVER;
+Option option_Oblock = OPTION_ALWAYS;
+// Option option_Oblock = OPTION_NEVER;
 CallABI option_abi = CallABI::ABI_CLEAN;
 
 int option_inst_level = 0;
@@ -183,26 +184,29 @@ extern void *e9_plugin_init(const Context *cxt)
 	bool conditional = false;
 	// const int *rsave =
 	//     getCallerSaveRegs(true, clean, state, conditional, 0);
-	// sprintf(code, "%u,%u,%u,%u,{\"int32\":%d},", // lea -0x4000(%rsp),%rsp
-	// 	0x48, 0x8d, 0xa4, 0x24, -0x4000);
 
 	Register rscratch = (clean || state ? REGISTER_RAX : REGISTER_INVALID);
 	int32_t offset = 0x4000;
 	int num_rsave = 0;
 
+	// lea -0x4000(%rsp),%rsp
+	code << 0x48 << ',' << 0x8d << ',' << 0xa4 << ',' << 0x24 << ',' << 0x00
+	     << ',' << 0xc0 << ',' << 0xff << ',' << 0xff << ',';
+
 	// push rax
 	// 0:  48 b8 c0 cb 1c 10 00    movabs rax,{call_addr}
 	// call rax
 	// pop rax
+	//
 	code << 0x50 << ',';
 	code << 0x48 << ',' << 0xb8 << ",{\"int64\":" << option_call_addr
 	     << "},";
 	code << 0xff << ',' << 0xd0 << ',';
 	code << 0x58 << ',';
 
-	// sprintf(code,
-	// 	"%u,%u,%u,%u,{\"int32\":%d},", // lea 0x4000(%rsp),%rsp
-	// 	0x48, 0x8d, 0xa4, 0x24, 0x4000);
+	// lea 0x4000(%rsp),%rsp
+	code << 0x48 << ',' << 0x8d << ',' << 0xa4 << ',' << 0x24 << ',' << 0x00
+	     << ',' << 0x40 << ',' << 0x00 << ',' << 0x00;
 	//
 	// bool preserve_rax = (conditional || !clean);
 	// int rmin = (conditional ? 1 : 0);
@@ -256,6 +260,17 @@ extern void e9_plugin_event(const Context *cxt, Event event)
 			}
 		}
 
+		for (size_t i = 0;  i < size;
+		     i++) {
+			InstrInfo I0, *I = &I0;
+			e9tool::getInstrInfo(cxt->elf, cxt->Is->data() + i, I);
+
+			auto j = cfg.find(I->address);
+			if (j != cfg.end()) {
+				if (j->second.optimized)
+					num_opt++;
+			}
+		}
 		for (size_t i = 0; (option_debug == OPTION_ALWAYS) && i < size;
 		     i++) {
 			InstrInfo I0, *I = &I0;
@@ -271,8 +286,6 @@ extern void e9_plugin_event(const Context *cxt, Event event)
 					(j->second.bad && !j->second.optimized
 					     ? " [\33[31mUNOPTIMIZED\33[0m]"
 					     : ""));
-				if (j->second.optimized)
-					num_opt++;
 				fprintf(stderr, "# size = %zu\n",
 					j->second.len);
 				fprintf(stderr, "# preds = ");
@@ -341,7 +354,42 @@ extern void e9_plugin_event(const Context *cxt, Event event)
  */
 extern intptr_t e9_plugin_match(const Context *cxt)
 {
+
+#if JMP_INSTR
+	switch (cxt->I->mnemonic) {
+	case MNEMONIC_RET:
+		return 1;
+	case MNEMONIC_JB:
+	case MNEMONIC_JBE:
+	case MNEMONIC_JCXZ:
+	case MNEMONIC_JECXZ:
+	case MNEMONIC_JKNZD:
+	case MNEMONIC_JKZD:
+	case MNEMONIC_JL:
+	case MNEMONIC_JLE:
+	case MNEMONIC_JMP:
+	case MNEMONIC_JNB:
+	case MNEMONIC_JNBE:
+	case MNEMONIC_JNL:
+	case MNEMONIC_JNLE:
+	case MNEMONIC_JNO:
+	case MNEMONIC_JNP:
+	case MNEMONIC_JNS:
+	case MNEMONIC_JNZ:
+	case MNEMONIC_JO:
+	case MNEMONIC_JP:
+	case MNEMONIC_JRCXZ:
+	case MNEMONIC_JS:
+	case MNEMONIC_JZ:
+		return 2;
+	case MNEMONIC_CALL:
+		return 3;
+	default:
+		return 0;
+	}
+#else
 	return (instrument.find(cxt->I->address) != instrument.end());
+#endif
 }
 
 /*
@@ -357,8 +405,10 @@ extern void e9_plugin_code(const Context *cxt)
  */
 extern void e9_plugin_patch(const Context *cxt)
 {
+#if !JMP_INSTR
 	if (instrument.find(cxt->I->address) == instrument.end())
 		return;
+#endif
 
 	std::vector<Argument> args;
 	// if (!PluginContext.call) {
