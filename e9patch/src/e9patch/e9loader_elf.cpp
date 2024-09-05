@@ -361,27 +361,31 @@ void *e9init(int argc, char **argv, char **envp, const e9_config_s *config)
     }
 
     // Step (2): Find & open the binary:
-    char* buf;
-    buf = (char*) e9syscall(450, loader_base);
+#define __UNIKRAFT 1
+#ifdef __UNIKRAFT
+    char *buf;
+    buf = (char *)e9syscall(450, loader_base);
 
     if (!buf)
 	    e9panic("syscall get_curr_file returns 0");
-    // char buf[BUFSIZ];
-    // const char *path = "/proc/self/exe";
-    // if ((config->flags & E9_FLAG_EXE) == 0)
-    // {
-    //     // This is a shared object, so use the /proc/self/map_files/
-    //     // method to find the binary.
-    //     char *str = buf;
-    //     str = e9write_format(str, "/proc/self/map_files/%X-%X", loader_base,
-    //         loader_end);
-    //     str = e9write_char(str, '\0');
-    //     path = buf;
-    // }
-    // ssize_t len = (ssize_t)e9syscall(SYS_readlink, path, buf, sizeof(buf));
-    // if (len < 0)
-    //     e9panic("readlink(path=\"%s\") failed (errno=%u)", buf, -len);
-    // buf[len] = '\0';
+#else
+    char buf[BUFSIZ];
+    const char *path = "/proc/self/exe";
+    if ((config->flags & E9_FLAG_EXE) == 0) {
+	    // This is a shared object, so use the /proc/self/map_files/
+	    // method to find the binary.
+	    char *str = buf;
+	    str = e9write_format(str, "/proc/self/map_files/%X-%X", loader_base,
+				 loader_end);
+	    str = e9write_char(str, '\0');
+	    path = buf;
+    }
+    ssize_t len = (ssize_t)e9syscall(SYS_readlink, path, buf, sizeof(buf));
+    if (len < 0)
+	    e9panic("readlink(path=\"%s\") failed (errno=%u)", buf, -len);
+    buf[len] = '\0';
+
+#endif
     int fd = (int)e9syscall(SYS_open, buf, O_RDONLY, 0);
     if (fd < 0)
         e9panic("open(path=\"%s\") failed (errno=%u)", buf, -fd);
