@@ -37,13 +37,13 @@ CMD="$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 # Less compression results in significantly less virtual mappings but bloat the
 # binary size
 add_tool_opt "--compression=0"
-add_tool_opt "--Dsync=512"
+add_tool_opt "--Dsync=4096"
 # add_tool_opt "--debug"
 
 # E9patch options
 # The default value is too high
 # add_patch_opt "--loader-base=0xe9e9000"
-# add_patch_opt "--loader-base=0x00e9000"
+# add_patch_opt "--loader-base=0x0fff000"
 add_patch_opt "--loader-base=0x1000000"
 
 # Restricting the address ranges for the trampoline to avoid confliting with
@@ -60,8 +60,9 @@ add_patch_opt "--mem-ub=0x01000000"
 add_patch_opt '-OCFR=true'
 add_patch_opt '-Oscratch-stack=true'
 add_patch_opt '-Oorder=true'
-add_patch_opt '--batch=true'
+# add_patch_opt '--batch=true'
 add_patch_opt '--mem-granularity=4096'
+# add_patch_opt '--OCFR-hacks=true'
 
 # TODO: have a better way to pass these options from other scripts
 # Our plugin options
@@ -72,7 +73,9 @@ add_patch_opt '--mem-granularity=4096'
 add_plugin_opt "--call-addr=$ADDR"
 add_plugin_opt "$PLUGIN_FLAGS"
 
-CMD="$CMD $TARGET -o $OUTPUT"
+
+
+CMD="$CMD $TARGET $EXTRA_FLAGS -o $OUTPUT"
 
 echo "$CMD"
 rm -rf log
