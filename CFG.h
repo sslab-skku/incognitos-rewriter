@@ -36,6 +36,6 @@ void buildCFG(const ELF *elf, const Instr *Is, size_t size,
 void optimizeBlock(CFG &cfg, BasicBlock &bb);
 void verify(CFG &cfg);
 void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
-                                 Targets &targets,
-                                 std::set<intptr_t> &instrument, CFG &cfg) ;
+			  Targets &targets,
+			  std::map<intptr_t, size_t> &instrument, CFG &cfg);
 #endif /* _CFG_H */

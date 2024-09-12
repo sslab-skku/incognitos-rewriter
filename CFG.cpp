@@ -171,56 +171,40 @@ void buildCFG(const ELF *elf, const Instr *Is, size_t size,
  * Attempt to optimize away a bad block.
  */
 static void optimizePaths(CFG &cfg, BasicBlock *pred_bb, BasicBlock *succ_bb,
-                          Paths &paths) {
-  auto i = paths.find(succ_bb);
-  if (i != paths.end()) {
-    // fprintf(stderr, "No of path:%zu\n", paths.size());
-    // Multiple paths to succ_bb;
-    BasicBlock *unopt_bb = nullptr;
-    // std::vector<BasicBlock *> candidate;
-    // if (pred_bb != nullptr)
-    //   candidate.push_back(pred_bb);
-    // if (i->second != nullptr)
-    //   candidate.push_back(i->second);
-    //
-    // for (auto bb : candidate) {
-    //   if (bb->preds.size() > 1) {
-    //     fprintf(stderr, "Prioritziing multisink BB_%d %zu\n", bb->id,
-    //             bb->preds.size());
-    //     unopt_bb = bb;
-    //   }
-    // }
-    // if (unopt_bb == nullptr)
-    //   unopt_bb = candidate.back();
+    Paths &paths)
+{
+    auto i = paths.find(succ_bb);
+    if (i != paths.end())
+    {
+        // Multiple paths to succ_bb;
+        BasicBlock *unopt_bb = nullptr;
+        if (pred_bb != nullptr)
+            unopt_bb = pred_bb;
+        else if (i->second != nullptr)
+            unopt_bb = i->second;
 
-    // for(bb: paths){
-    //
-    // }
-
-    if (pred_bb != nullptr)
-      unopt_bb = pred_bb;
-    else if (i->second != nullptr)
-      unopt_bb = i->second;
-
-    // Note: (unopt_bb == nullptr) can happen in degenerate cases, e.g.:
-    // jne .Lnext; .Lnext: ...
-    if (unopt_bb != nullptr) {
-      unopt_bb->optimized = false;
-      optimizeBlock(cfg, *unopt_bb);
+        // Note: (unopt_bb == nullptr) can happen in degenerate cases, e.g.:
+        // jne .Lnext; .Lnext: ...
+        if (unopt_bb != nullptr)
+        {
+            unopt_bb->optimized = false;
+            optimizeBlock(cfg, *unopt_bb);
+        }
+        return;
     }
-    return;
-  }
-  paths.insert({succ_bb, pred_bb});
-  if (succ_bb == nullptr || !succ_bb->optimized)
-    return;
+    paths.insert({succ_bb, pred_bb});
+    if (succ_bb == nullptr || !succ_bb->optimized)
+        return;
 
-  pred_bb = succ_bb;
-  for (auto succ : succ_bb->succs) {
-    auto i = cfg.find(succ);
-    succ_bb = (i == cfg.end() ? nullptr : &i->second);
-    optimizePaths(cfg, pred_bb, succ_bb, paths);
-  }
+    pred_bb = succ_bb;
+    for (auto succ: succ_bb->succs)
+    {
+        auto i = cfg.find(succ);
+        succ_bb = (i == cfg.end()? nullptr: &i->second);
+        optimizePaths(cfg, pred_bb, succ_bb, paths);
+    }
 }
+
 void optimizeBlock(CFG &cfg, BasicBlock &bb) {
   if (bb.optimized)
     return;
@@ -275,7 +259,7 @@ void verify(CFG &cfg) {
  * Calculate all instrumentation points.
  */
 void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
-                          Targets &targets, std::set<intptr_t> &instrument,
+                          Targets &targets, std::map<intptr_t,size_t> &instrument,
                           CFG &cfg) {
   // Step #1: build the CFG:
   buildCFG(elf, Is, size, targets, cfg);
@@ -349,6 +333,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     auto j = cfg.find(bb);
     assert(j != cfg.end());
     j->second.instrument = target;
+
     // j->second.optimized = ((j->second.len < option_Obblen);
 
     // bool should_optimize = true;
@@ -371,12 +356,12 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     // j->second.bad = (target_size < /*sizeof(jmpq)=*/5);
     //
     // // INCOGNITOS: Mark as bad if bb len is too short
-    // j->second.bad |= (j->second.len < option_Obblen);
+    // j->second.optimized |= (j->second.len < option_Obblen);
     //
-    if (option_inst_level == 1) {
-	    j->second.bad |= (j->second.preds.size() == 1);
-	    j->second.bad = j->second.bad && (kind & TARGET_INDIRECT) == 0;
-    }
+    // if (option_inst_level == 1)
+    //  j->second.optimized |= (j->second.preds.size() == 1);
+    //  j->second.optimized = j->second.bad && (kind & TARGET_INDIRECT) == 0;
+    // }
     // // INCOGNITOS: Mark as bad if in-degree == 1 && not an
 
     // j->second.bad |= (kind & TARGET_INDIRECT) == 0
@@ -404,7 +389,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
   // Step #4: Collect final instrumentation points.
   for (auto &entry : cfg) {
     if (!entry.second.optimized)
-      instrument.insert(entry.second.instrument);
+      instrument.insert({entry.second.instrument, entry.second.len});
   }
   fprintf(stderr, "Total Instrumented blocks: %zu\n", instrument.size());
 }

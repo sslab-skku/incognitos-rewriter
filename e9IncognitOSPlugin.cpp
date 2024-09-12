@@ -90,7 +90,9 @@ struct PluginContext {
 /*
  * All instrumentation points.
  */
-static std::set<intptr_t> instrument;
+// static std::set<intptr_t> instrument;
+
+static std::map<intptr_t, size_t> instrument;
 
 /*
  * Options.
@@ -194,14 +196,21 @@ extern void *e9_plugin_init(const Context *cxt)
 	     << ',' << 0xc0 << ',' << 0xff << ',' << 0xff << ',';
 
 	// push rax
+	// push rdi
 	// 0:  48 b8 c0 cb 1c 10 00    movabs rax,{call_addr}
+	// mov rdi,{basic block size}
 	// call rax
+	// pop rdi
 	// pop rax
 	//
 	code << 0x50 << ',';
+	code << 0x57 << ',';
+	code << 0x48 << ',' << 0xc7 << ',' << 0xc7 << ",\"$bb_size\",";
 	code << 0x48 << ',' << 0xb8 << ",{\"int64\":" << option_call_addr
 	     << "},";
+
 	code << 0xff << ',' << 0xd0 << ',';
+	code << 0x5f << ',';
 	code << 0x58 << ',';
 
 	// lea 0x4000(%rsp),%rsp
@@ -249,24 +258,15 @@ extern void e9_plugin_event(const Context *cxt, Event event)
 		CFG &cfg = PluginContext.cfg;
 		size_t size = cfg.size();
 
+		// Analysis over CFG
 		for (size_t i = 0; i < size; i++) {
 			InstrInfo I0, *I = &I0;
 			e9tool::getInstrInfo(cxt->elf, cxt->Is->data() + i, I);
-
 			auto j = cfg.find(I->address);
 			if (j != cfg.end()) {
 				if (j->second.len < MAX_BB_SIZE)
 					bb_sizes[j->second.len]++;
-			}
-		}
 
-		for (size_t i = 0;  i < size;
-		     i++) {
-			InstrInfo I0, *I = &I0;
-			e9tool::getInstrInfo(cxt->elf, cxt->Is->data() + i, I);
-
-			auto j = cfg.find(I->address);
-			if (j != cfg.end()) {
 				if (j->second.optimized)
 					num_opt++;
 			}
@@ -406,14 +406,13 @@ extern void e9_plugin_code(const Context *cxt)
 extern void e9_plugin_patch(const Context *cxt)
 {
 #if !JMP_INSTR
-	if (instrument.find(cxt->I->address) == instrument.end())
+	auto I = instrument.find(cxt->I->address);
+	if (I == instrument.end())
 		return;
+	// printf("%lu\t", I->second);
+
+	fprintf(cxt->out, "\"$bb_size\":{\"int32\":\"%ld\"},", I->second);
 #endif
 
 	std::vector<Argument> args;
-	// if (!PluginContext.call) {
-	// 	error("call not initialized\n");
-	// }
-	// sendCallMetadata(cxt->out, "$afl", cxt->elf, *PluginContext.call, args,
-	// 		 cxt->id, *cxt->Is, cxt->idx, cxt->I);
 }
