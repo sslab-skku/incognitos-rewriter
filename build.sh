@@ -36,23 +36,20 @@ set -e
 PLUGIN="e9IncognitOSPlugin"
 
 # STEP (1): install e9patch if necessary:
-if [ ! -x e9patch/e9patch ]; then
-	# if [ ! -f e9patch-$VERSION.zip ]; then
-	# 	echo -e "${GREEN}$0${OFF}: downloading e9patch-$VERSION.zip..."
-	# 	wget -O e9patch-$VERSION.zip https://github.com/GJDuck/e9patch/archive/$VERSION.zip
-	# fi
-	#
-	# echo -e "${GREEN}$0${OFF}: extracting e9patch-$VERSION.zip..."
-	# unzip e9patch-$VERSION.zip
+# if [ ! -f e9patch-$VERSION.zip ]; then
+# 	echo -e "${GREEN}$0${OFF}: downloading e9patch-$VERSION.zip..."
+# 	wget -O e9patch-$VERSION.zip https://github.com/GJDuck/e9patch/archive/$VERSION.zip
+# fi
+#
+# echo -e "${GREEN}$0${OFF}: extracting e9patch-$VERSION.zip..."
+# unzip e9patch-$VERSION.zip
 
-	echo -e "${GREEN}$0${OFF}: building e9patch..."
-	cd e9patch
-	./build.sh
-	cd ..
-	echo -e "${GREEN}$0${OFF}: e9patch has been built..."
-else
-	echo -e "${GREEN}$0${OFF}: using existing e9patch..."
-fi
+echo -e "${GREEN}$0${OFF}: building e9patch..."
+cd e9patch
+make clean
+./build.sh
+cd ..
+echo -e "${GREEN}$0${OFF}: e9patch has been built..."
 
 # STEP (2): build the E9Tool plugin:
 echo -e "${GREEN}$0${OFF}: building the e9afl plugin..."

@@ -5,13 +5,20 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 PLUGIN="\"$SCRIPT_DIR/install/e9IncognitOSPlugin.so\""
 E9TOOL="$SCRIPT_DIR/install/e9tool"
 
-TARGET=$1
-OUTPUT=$2
-ADDR=$3
+usage() {
+	echo "$0 [options] <input file>"
+	echo "Available <commands>:"
+	echo " -o                 output"
+	echo " -P		  add plugin flag ($PLUGIN)"
+	echo " -t		  add e9tool flag"
+	echo " -p		  add e9patch flag"
+	echo " -A		  trampoline address"
+	exit 1
+}
 
-[[ "${TARGET}" != "" ]] || echo "Target or output not specified"
-[[ "${OUTPUT}" != "" ]] || echo "Target or output not specified"
-[[ "${ADDR}" != "" ]] || echo "Trampline address not specified"
+CMD="$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
+
+# [[ "${ADDR}" != "" ]] || echo "Trampline address not specified"
 
 add_plugin_opt() {
 	OPT=$1
@@ -28,7 +35,40 @@ add_tool_opt() {
 	CMD="$CMD $OPT"
 }
 
-CMD="$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
+while [ -n "$1" ]; do
+	case "$1" in
+	-o)
+		OUTPUT="$2"
+		shift
+		;;
+	-P)
+		add_plugin_opt "$2"
+		shift
+		;;
+	-p)
+		add_patch_opt "$2"
+		shift
+		;;
+	-t)
+		add_tool_opt "$2"
+		shift
+		;;
+	-A)
+		ADDR="$2"
+		shift
+		;;
+	-h)
+		usage
+		;;
+	*)
+		TARGET=$1
+		;;
+	esac
+	shift
+done
+
+[[ "${TARGET}" != "" ]] || echo "Target not specified" || exit 1
+[[ "${OUTPUT}" != "" ]] || echo "Output not specified" || exit 1
 
 # CMD="./$E9TOOL -O3 -M 'plugin($PLUGIN).match()' -P 'plugin($PLUGIN).patch()'"
 # CMD="./$E9TOOL  -M  -P 'plugin($PLUGIN).patch()'"
@@ -70,12 +110,9 @@ add_patch_opt '--mem-granularity=4096'
 # add_plugin_opt "--abi=naked"
 # add_plugin_opt "--Obblen=5"
 # add_plugin_opt "--Oblock=always"
-add_plugin_opt "--call-addr=$ADDR"
-add_plugin_opt "$PLUGIN_FLAGS"
+[[ "${ADDR}" != "" ]] && add_plugin_opt "--call-addr=$ADDR"
 
-
-
-CMD="$CMD $TARGET $EXTRA_FLAGS -o $OUTPUT"
+CMD="$CMD $TARGET -o $OUTPUT"
 
 echo "$CMD"
 rm -rf log
