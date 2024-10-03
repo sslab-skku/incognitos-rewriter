@@ -388,7 +388,12 @@ extern intptr_t e9_plugin_match(const Context *cxt)
 		return 0;
 	}
 #else
-	return (instrument.find(cxt->I->address) != instrument.end());
+	auto I = instrument.find(cxt->I->address);
+
+	if (I != instrument.end() && I->second < INT32_MAX)
+		return true;
+	return false;
+	// return (instrument.find(cxt->I->address) != instrument.end());
 #endif
 }
 
@@ -407,11 +412,12 @@ extern void e9_plugin_patch(const Context *cxt)
 {
 #if !JMP_INSTR
 	auto I = instrument.find(cxt->I->address);
-	if (I == instrument.end())
-		return;
-	// printf("%lu\t", I->second);
+	if (I != instrument.end() && I->second < INT32_MAX)
+		fprintf(cxt->out, "\"$bb_size\":{\"int32\":\"%ld\"},",
+			I->second);
 
-	fprintf(cxt->out, "\"$bb_size\":{\"int32\":\"%ld\"},", I->second);
+		// printf("%lu\t", I->second);
+
 #endif
 
 	std::vector<Argument> args;
