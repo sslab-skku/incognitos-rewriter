@@ -362,7 +362,7 @@ void *e9init(int argc, char **argv, char **envp, const e9_config_s *config)
 
     // Step (2): Find & open the binary:
 #define __UNIKRAFT 1
-#ifdef __UNIKRAFT
+#if __UNIKRAFT
     char *buf;
     buf = (char *)e9syscall(450, loader_base);
 
