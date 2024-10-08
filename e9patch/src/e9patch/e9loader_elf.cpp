@@ -190,7 +190,7 @@ static NO_INLINE void e9load_maps(const e9_map_s *maps, uint32_t num_maps,
         int prot = (maps[i].r? PROT_READ: 0x0) |
                    (maps[i].w? PROT_WRITE: 0x0) |
                    (maps[i].x? PROT_EXEC: 0x0);
-        int flags = MAP_FIXED | MAP_PRIVATE;
+        int flags = MAP_FIXED | MAP_PRIVATE | MAP_POPULATE;
 // #if 0
         e9debug("mmap(addr=%p,size=%U,offset=+%U,prot=%c%c%c)",
             addr, len, offset,
