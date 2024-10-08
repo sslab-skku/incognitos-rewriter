@@ -162,6 +162,7 @@ void buildCFG(const ELF *elf, const Instr *Is, size_t size,
     }
   }
 
+
   int id = 0;
   for (auto &entry : cfg)
     entry.second.id = id++;
@@ -355,36 +356,88 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     //
     // j->second.bad = (target_size < /*sizeof(jmpq)=*/5);
     //
-    // // INCOGNITOS: Mark as bad if bb len is too short
-    j->second.bad |= (j->second.len <= option_Obblen);
-    //
-    // if (option_inst_level == 1)
-    //  j->second.optimized |= (j->second.preds.size() == 1);
-    //  j->second.optimized = j->second.bad && (kind & TARGET_INDIRECT) == 0;
-    // }
-    // // INCOGNITOS: Mark as bad if in-degree == 1 && not an
-
-    // j->second.bad |= (kind & TARGET_INDIRECT) == 0
-    // j->second.optimized = (j->second.bad && (kind & TARGET_INDIRECT) == 0);
-    switch (option_Oblock) {
-    case OPTION_NEVER:
-      j->second.optimized = false;
-      break;
-    case OPTION_DEFAULT:
-      // To be refined in Step #3
-      j->second.optimized = (j->second.bad && (kind & TARGET_INDIRECT) == 0);
-      break;
-    case OPTION_ALWAYS:
-      // j->second.optimized = (j->second.bad && (kind & TARGET_INDIRECT) == 0);
-      j->second.optimized = j->second.bad;
-      break;
+    // INCOGNITOS: Mark as bad if bb len is too short
+    if (j->second.len <= option_Obblen) {
+	    j->second.optimized = true;
+	    j->second.len = 0;
     }
+
+#define COMBINE 1
+#if COMBINE
+    // Combine straight-line blocks
+    else if (j->second.succs.size() == 1 && j->second.preds.size() == 1) {
+	    auto succ = j->second.succs.front();
+	    auto pred = j->second.preds.front();
+
+	    if (succ != -1) {
+		    // printf("succ: %lx\n", succ);
+		    auto next = cfg.find(succ);
+		    next->second.len += j->second.len;
+		    j->second.optimized = true;
+		    j->second.len = 0;
+		    // printf("new size: %zu\n", next->second.len);
+		    // printf("BB%d new size: %zu\t", next->second.id,
+		    // next->second.len);
+	    } else if (pred != -1) {
+		    // printf("pred: %lx\n", pred);
+		    auto next = cfg.find(pred);
+		    next->second.len += j->second.len;
+		    j->second.len = 0;
+		    j->second.optimized = true;
+		    // printf("new size: %zu\n", next->second.len);
+		    //
+		    // printf("BB%d new size: %zu\t", next->second.id,
+		    // next->second.len);
+	    }
+    }
+#endif
+
+#define SPLIT 1
+#if SPLIT
+    // Combine straight-line blocks
+    else if (j->second.succs.size() == 1 && j->second.preds.size() > 1) {
+	    // auto succ = j->second.succs.front();
+	    bool skip = false;
+	    for (auto p : j->second.preds) {
+		    if (p == -1) {
+			    skip = true;
+		    }
+	    }
+	    if (!skip) {
+
+		    for (auto p : j->second.preds) {
+			    auto next = cfg.find(p);
+			    next->second.len += j->second.len;
+			    j->second.optimized = true;
+			    // printf("BB%d new size: %zu\t", next->second.id,
+			    // next->second.len);
+		    }
+		    j->second.len = 0;
+	    }
+
+	    // if (succ != -1) {
+	    //  // printf("succ: %lx\n", succ);
+	    //  auto next = cfg.find(succ);
+	    //  next->second.len += j->second.len;
+	    //  j->second.optimized = true;
+	    // } else if (pred != -1) {
+	    //  // printf("pred: %lx\n", pred);
+	    //  auto next = cfg.find(pred);
+	    //  next->second.len += j->second.len;
+	    //  j->second.optimized = true;
+	    //  // printf("new size: %zu\n", next->second.len);
+	    // }
+    }
+#endif
+    // if (j->second.succs.size() == 1 && j->second.preds.size() >= 1) {
+    //
+    // }
   }
 
   // Step #3: Optimize away bad blocks:
-  if (option_Oblock == OPTION_DEFAULT)
-    for (auto &entry : cfg)
-      optimizeBlock(cfg, entry.second);
+  // if (option_Oblock == OPTION_DEFAULT)
+  //   for (auto &entry : cfg)
+  //     optimizeBlock(cfg, entry.second);
 
   // Step #4: Collect final instrumentation points.
   for (auto &entry : cfg) {

@@ -42,7 +42,7 @@
  * Options.
  */
 enum Option { OPTION_NEVER, OPTION_DEFAULT, OPTION_ALWAYS };
-// Option option_debug = OPTION_DEFAULT;
+// Option option_debug = OPTION_ALWAYS;
 Option option_debug = OPTION_DEFAULT;
 Option option_Oselect = OPTION_DEFAULT;
 // Option option_Oblock = OPTION_DEFAULT;
@@ -233,7 +233,7 @@ extern void *e9_plugin_init(const Context *cxt)
 
 	return nullptr;
 }
-#define MAX_BB_SIZE 100
+#define MAX_BB_SIZE 200
 
 int bb_sizes[MAX_BB_SIZE] = {0};
 
@@ -338,7 +338,9 @@ extern void e9_plugin_event(const Context *cxt, Event event)
 		for (int i = 0; i < MAX_BB_SIZE; i++) {
 			sum += i * bb_sizes[i];
 			count += bb_sizes[i];
-			fprintf(stderr, "size[%d]: %d\t", i, bb_sizes[i]);
+			if (bb_sizes[i] != 0)
+				fprintf(stderr, "size[%d]: %d\t", i,
+					bb_sizes[i]);
 		}
 		fprintf(stderr, "\nAverage size: %d\n", sum / count);
 		// if (option_debug == OPTION_ALWAYS)
@@ -354,6 +356,7 @@ extern void e9_plugin_event(const Context *cxt, Event event)
  */
 extern intptr_t e9_plugin_match(const Context *cxt)
 {
+#define JUMP_INSTR 0
 
 #if JMP_INSTR
 	switch (cxt->I->mnemonic) {
