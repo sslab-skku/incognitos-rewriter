@@ -91,7 +91,8 @@ add_patch_opt "--loader-base=0x1000000"
 # value
 add_patch_opt "--mem-lb=0x00000000"
 #define BASE_STEP 0x2000000UL
-add_patch_opt "--mem-ub=0x02000000"
+# add_patch_opt "--mem-ub=0x02000000"
+add_patch_opt "--mem-ub=0x04000000"
 
 # add_patch_opt "--debug"
 
