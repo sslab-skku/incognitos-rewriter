@@ -346,7 +346,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     // j->second.optimized = should_optimize;
     // j->second.bad = should_optimize;
 
-    j->second.bad = j->second.len <= 1;
+    // j->second.bad = j->second.len <= 1;
     // j->second.optimized && = (kind & TARGET_DIRECT) == 0;
     // j->second.optimized = (j->second.preds.size() == 1);
 
@@ -356,7 +356,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     // j->second.bad = (target_size < /*sizeof(jmpq)=*/5);
     //
     // // INCOGNITOS: Mark as bad if bb len is too short
-    // j->second.optimized |= (j->second.len < option_Obblen);
+    j->second.bad |= (j->second.len <= option_Obblen);
     //
     // if (option_inst_level == 1)
     //  j->second.optimized |= (j->second.preds.size() == 1);

@@ -90,7 +90,9 @@ add_patch_opt "--loader-base=0x1000000"
 # other address spaces like direct-mapped. While higher values might work, we set this to a conservative
 # value
 add_patch_opt "--mem-lb=0x00000000"
-add_patch_opt "--mem-ub=0x10000000"
+#define BASE_STEP 0x2000000UL
+add_patch_opt "--mem-ub=0x02000000"
+
 # add_patch_opt "--debug"
 
 # add_patch_opt "--loader-static=true"
@@ -108,7 +110,7 @@ add_patch_opt '--OCFR-hacks=true'
 # Our plugin options
 # add_plugin_opt "--debug"
 # add_plugin_opt "--abi=naked"
-# add_plugin_opt "--Obblen=5"
+add_plugin_opt "--Obblen=1"
 # add_plugin_opt "--Oblock=always"
 [[ "${ADDR}" != "" ]] && add_plugin_opt "--call-addr=$ADDR"
 
