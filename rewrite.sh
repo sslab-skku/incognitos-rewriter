@@ -90,19 +90,19 @@ add_patch_opt "--loader-base=0x1000000"
 # other address spaces like direct-mapped. While higher values might work, we set this to a conservative
 # value
 add_patch_opt "--mem-lb=0x00000000"
-add_patch_opt "--mem-ub=0x01000000"
+add_patch_opt "--mem-ub=0x10000000"
 # add_patch_opt "--debug"
 
 # add_patch_opt "--loader-static=true"
 
 # Turn on all optimization options (see e9patch --help)
 # add-patch-opt '-c=0'
-add_patch_opt '-OCFR=true'
+# add_patch_opt '-OCFR=false'
 add_patch_opt '-Oscratch-stack=true'
 add_patch_opt '-Oorder=true'
 # add_patch_opt '--batch=true'
 add_patch_opt '--mem-granularity=4096'
-# add_patch_opt '--OCFR-hacks=true'
+add_patch_opt '--OCFR-hacks=true'
 
 # TODO: have a better way to pass these options from other scripts
 # Our plugin options
