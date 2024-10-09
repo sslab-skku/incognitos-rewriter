@@ -400,7 +400,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 
 #define SPLIT 1
 #if SPLIT
-    // Combine straight-line blocks
+    // Distributing ticks to sucessors
     else if (j->second.preds.size() > 1) {
 	    // auto succ = j->second.succs.front();
 	    bool skip = false;
