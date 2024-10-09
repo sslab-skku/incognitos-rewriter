@@ -256,6 +256,9 @@ void verify(CFG &cfg) {
   putc('\n', stderr);
 }
 
+size_t straightline_optimized = 0;
+size_t split_optimzied = 0;
+size_t size_optimized = 0;
 /*
  * Calculate all instrumentation points.
  */
@@ -360,6 +363,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     if (j->second.len <= option_Obblen) {
 	    j->second.optimized = true;
 	    j->second.len = 0;
+	    size_optimized++;
     }
 
 #define COMBINE 1
@@ -369,16 +373,17 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 	    auto succ = j->second.succs.front();
 	    auto pred = j->second.preds.front();
 
-	    if (succ != -1) {
+	    if (succ != -1 && succ != j->first) {
 		    // printf("succ: %lx\n", succ);
 		    auto next = cfg.find(succ);
 		    next->second.len += j->second.len;
 		    j->second.optimized = true;
 		    j->second.len = 0;
 		    // printf("new size: %zu\n", next->second.len);
-		    // printf("BB%d new size: %zu\t", next->second.id,
+		    // printf("BB%d new size: %zu\n", next->second.id,
 		    // next->second.len);
-	    } else if (pred != -1) {
+		    straightline_optimized++;
+	    } else if (pred != -1 && succ != j->first) {
 		    // printf("pred: %lx\n", pred);
 		    auto next = cfg.find(pred);
 		    next->second.len += j->second.len;
@@ -388,6 +393,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 		    //
 		    // printf("BB%d new size: %zu\t", next->second.id,
 		    // next->second.len);
+		    straightline_optimized++;
 	    }
     }
 #endif
@@ -395,16 +401,23 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 #define SPLIT 1
 #if SPLIT
     // Combine straight-line blocks
-    else if (j->second.succs.size() == 1 && j->second.preds.size() > 1) {
+    else if (j->second.preds.size() > 1) {
 	    // auto succ = j->second.succs.front();
 	    bool skip = false;
 	    for (auto p : j->second.preds) {
 		    if (p == -1) {
+			    // printf("BB%d: Skipping indirect\n", j->second.id);
 			    skip = true;
 		    }
+		    if (p == j->first) {
+			    // printf("BB%d: Skipping self jumping\n",
+			    // j->second.id);
+			    skip = true;
+		    }
+		    if (skip == true)
+			    break;
 	    }
 	    if (!skip) {
-
 		    for (auto p : j->second.preds) {
 			    auto next = cfg.find(p);
 			    next->second.len += j->second.len;
@@ -413,6 +426,8 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 			    // next->second.len);
 		    }
 		    j->second.len = 0;
+		    // printf("\n");
+		    split_optimzied++;
 	    }
 
 	    // if (succ != -1) {
@@ -433,6 +448,9 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
     //
     // }
   }
+  printf("size_optimized: %zu\n", size_optimized);
+  printf("straightline_optimized: %zu\n", straightline_optimized);
+  printf("split_optimized: %zu\n", split_optimzied);
 
   // Step #3: Optimize away bad blocks:
   // if (option_Oblock == OPTION_DEFAULT)
