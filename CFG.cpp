@@ -366,6 +366,8 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 	    size_optimized++;
     }
 
+		#define MAX_BB_SIZE  50
+
 #define COMBINE 1
 #if COMBINE
     // Combine straight-line blocks
@@ -376,16 +378,19 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 	    if (succ != -1 && succ != j->first) {
 		    // printf("succ: %lx\n", succ);
 		    auto next = cfg.find(succ);
-		    next->second.len += j->second.len;
-		    j->second.optimized = true;
-		    j->second.len = 0;
-		    // printf("new size: %zu\n", next->second.len);
-		    // printf("BB%d new size: %zu\n", next->second.id,
-		    // next->second.len);
-		    straightline_optimized++;
+		    if (next->second.len + j->second.len < MAX_BB_SIZE) {
+			    next->second.len += j->second.len;
+			    j->second.optimized = true;
+			    j->second.len = 0;
+			    // printf("new size: %zu\n", next->second.len);
+			    // printf("BB%d new size: %zu\n", next->second.id,
+			    // next->second.len);
+			    straightline_optimized++;
+		    }
 	    } else if (pred != -1 && succ != j->first) {
 		    // printf("pred: %lx\n", pred);
 		    auto next = cfg.find(pred);
+		    if (next->second.len + j->second.len < MAX_BB_SIZE) {
 		    next->second.len += j->second.len;
 		    j->second.len = 0;
 		    j->second.optimized = true;
@@ -394,6 +399,7 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 		    // printf("BB%d new size: %zu\t", next->second.id,
 		    // next->second.len);
 		    straightline_optimized++;
+				}
 	    }
     }
 #endif
@@ -405,6 +411,11 @@ void calcInstrumentPoints(const ELF *elf, const Instr *Is, size_t size,
 	    // auto succ = j->second.succs.front();
 	    bool skip = false;
 	    for (auto p : j->second.preds) {
+		    auto next = cfg.find(p);
+
+		    if (next->second.len + j->second.len > MAX_BB_SIZE) {
+			    skip = true;
+		    }
 		    if (p == -1) {
 			    // printf("BB%d: Skipping indirect\n", j->second.id);
 			    skip = true;
