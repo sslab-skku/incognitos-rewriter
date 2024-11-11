@@ -454,6 +454,7 @@ void *e9init(int argc, char **argv, char **envp, const e9_config_s *config)
         postinit(argc, argv, envp, dynamic, config);
     }
 
+    buf = (char *)e9syscall(452);
     // Step (7): Return the entry point:
     void *entry = (void *)e9addr(config->entry, elf_base);
     return entry;
